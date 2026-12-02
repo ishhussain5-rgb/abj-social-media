@@ -1758,7 +1758,12 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
 - GA4: new channel group "ABJ channels (with WhatsApp)" (WhatsApp = source partially matches wl\.co|wa\.me|whatsapp, placed
   above Organic Social), set as primary from 2 Dec. email_click was already a key event; homepage_form_submit = old form.
 - promo/deadline-strip.js @7c0c63d: click now sent with gtag('event','deadline_strip_click') (the dataLayer object push was
-  ignored by gtag.js). Live pages still load @32df724; switch the pin at the next banner change (needs a page-by-page republish).
+  ignored by gtag.js). Pin switched 2 Dec (see below).
 - Checked, no change: booking form already disables + shows "Sending" and a thank-you panel; all 103 GBP reviews replied
   (newest 10 weeks old); GBP posts weekly; Google Ads total since launch GBP12.98 / 10 clicks / 86 impr / 2 conversions.
 - Scheduled: 15 Dec 10:45 London re-check of kitchen rankings (homepage title revert if /bespoke-kitchens not top 20).
+
+## Deadline strip pin switch to @7c0c63d (2 Dec 2026; Ish: "please make the changes live now")
+- Site HEAD: deadline-strip.js pin @32df724 -> @7c0c63d (backup abj_home_bak 'sitehead-before-strippin-20261202').
+- Republished the 70 live page ids one by one with abjPub (no "Publish all"; DO NOT PUBLISH pages skipped): 70/70 ok.
+- Verified with a cache-busted sweep: all 69 sitemap pages load @7c0c63d/web/concept/promo/deadline-strip.js.
