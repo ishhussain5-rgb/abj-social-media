@@ -27,7 +27,7 @@
       d.classList.remove('on'); setTimeout(function(){ d.remove(); }, 400);
       try { localStorage.setItem(KEY, '1'); } catch (e) {}
     });
-    mob.addEventListener('click', function(){ try { (window.dataLayer = window.dataLayer || []).push({event:'deadline_strip_click'}); } catch (e) {} });
+    mob.addEventListener('click', function(){ try { if (typeof window.gtag === 'function') window.gtag('event', 'deadline_strip_click', {event_category: 'Offer'}); } catch (e) {} });
     document.body.appendChild(d);
     function v(e){ if (!e) return false; var s = getComputedStyle(e); return s.visibility !== 'hidden' && s.display !== 'none' && parseFloat(s.opacity) > 0.05 && e.offsetHeight > 0; }
     function blocked(){
