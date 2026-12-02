@@ -1788,3 +1788,28 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   had abjImgFix / FOOTFIT: images over 100 kB (12 of 18), no width/height (82 of 83), footer links, skipped headings.
   Plus heavy hero images on /sliding-wardrobes, /walk-in-wardrobes, /cabinet-makers-peterborough, both cost guides;
   4 titles over 60 chars (/, /3d-designs, /pl, sloping-ceilings post); /gallery same photo twice.
+- 2 Dec ~13:10-14:00 (Ish signed back into Tilda: "fix all issues you are able to and re run the scanner"):
+  - Checker SAVED to page 347729303 (abjRec tag checks-20261202; old code in IndexedDB abj_svc_bak
+    'live-347729303-5305637903-before-checks-20261202'), UI text + "services we don't offer, customer postcodes, finance terms".
+  - Shaker (DEV 381697803, live 381737303): "bring door and colour samples" -> "bring swatches of door styles and colours".
+  - Finance terms: case studies (DEV 373659003/373659103, live 343215603/343217603) and 5 Feeds posts (quartz fec1z8plv1,
+    renovation timeline, design survey 5a8cyly8d1, sloping zrfe5suhm1, media wall ideas cgv84t3451): "0% finance ... subject to
+    status" -> "... available on orders of £6,000 or more with a 50% deposit, subject to status". Feeds: posts_Edit body rewritten
+    in flight; old bodies in feeds.tilda.cc localStorage 'abj_feed_bak_<postuid>-before-fin-20261202' (the survey post's key was
+    overwritten by the media-wall body; its old text = same sentence without the £6,000 clause, linked "0% finance").
+  - abjImgFix (backup tag before-imgfix-20261202) on /design-your-room, /3d-designs, /pl, /lt, /ru, /walk-in-wardrobes,
+    /cabinet-makers-peterborough, both cost guides, /gallery: 21 heavy images -> Tilda WebP copies under 100 kB, width/height on
+    83 images. /sliding-wardrobes NOT run: its hero would need WebP quality 0.54 (666 kB desktop original) - left for a better crop.
+  - Footer on 8 template pages (/design-your-room, /3d-designs, /pl, /lt, /ru, Park Road, Budget planner, Kitchen fitters) +
+    DEV pl/lt/ru/design: column titles <h4> -> <div class="fh4" role="heading" aria-level="3"> with the same CSS/JS selectors
+    (H2 -> H4 skip gone; an <h3> picked up the site-wide desktop serif rule, so not used); Aftercare link added to the legal row
+    where missing. DEV /pl-dev-p1l5 compared with live at 390 and 1440: identical heading boxes, phone accordion opens.
+    Backups 'before-footfh4-20261202' (DEV pl also 'before-footh3-20261202').
+  - /gallery "Real jobs" cards used the same photos as the grid: Kings Road -> kc-kr-light-s, Park Road -> park-road-5544-l
+    (was a non-Park Road media wall), Handleless -> tila3831 island seating. Cambridge alt texts cut to 89/92 chars on /gallery
+    and /fitted-kitchens-bedrooms-cambridge (DEV 354172603 too). /design-your-room file input aria-label (DEV + live).
+  - Titles/descriptions: /3d-designs "3D Kitchen & Wardrobe Designs | ABJ, Peterborough" (was "... | Designed by ABJ,
+    Peterborough"); /pl "... | Po polsku | ABJ" (was "Mówimy po polsku"); sloping post SEO + FB title "Fitted Wardrobes for
+    Sloping Ceilings: Layout Ideas | ABJ"; /media-walls description "TV media wall units" -> "TV media walls" (153 chars).
+  - Left for Ish (homepage rule): homepage title 62 chars and description 157 chars; homepage room-panel video posters
+    (1656-1920 px shown at 219 px).
