@@ -1854,3 +1854,13 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
     "copy to other profiles" skipped.
   - Facebook + Instagram post published now (crossposted) with the 1080x1350 card and the full contact block; ad prompt
     declined.
+- 2 Dec (Ish: Christmas hours "Yes please" + "revisit Apple Maps"):
+  - Showroom page Christmas note (gold-edged line under "Plan your visit"): open 21-23 + 28-30 Dec, closed 24-27 Dec + 31 Dec-3 Jan,
+    back Mon 4 Jan. Inline script removes it after 4 Jan 2027. DEV 381331503 first (checked), then live 381512703 (checked, 1 copy).
+    Backups abj_svc_bak '<dev|live>-<pid>-<rec>-before-xmashours-20261202'.
+  - Bing Places: signed out; "Continue as Ish" (Google) opened no page in the tab group - holiday hours NOT added yet, needs Ish signed in.
+  - Apple Maps check: ABJ still NOT on Apple Maps (maps.apple.com search falls back to "abc kitchens" London / Peterborough Mews).
+    Apple Business signed out in Chrome. Gmail connector is ishhussain5@gmail.com, which holds no Apple emails (they go to info@/ish@).
+    Apple Business (renamed from Business Connect) needs 2 of: D-U-N-S, DNS TXT domain validation, documents (name + address together);
+    60 days to verify or the org is deleted (ish@ account made 13 Nov -> about 12 Jan 2027). An email domain already verified by
+    another Apple Business org can't be reused (info@ and ish@ share the domain). Outstanding list sent to Ish in chat.
