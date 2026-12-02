@@ -1739,3 +1739,26 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   no DEV links. Related-row links to the 9 pages now 3-5 each. "Cookie settings" link opens #abj-ck; hero plays;
   /tpost/ phone header present; no sideways scroll at 390. Mobile PageSpeed: / 94 (LCP 2.0 s, CLS 0, accessibility
   100), /bespoke-kitchens 93 (LCP 2.2 s, was 91 / 2.3 s).
+
+## Search Console + GA4 review and fixes (2 Dec 2026; Ish: "please action all items")
+- Review doc: "ABJ Kitchens: Search Console & GA4 review (Dec 2026)" https://claude.ai/artifact/Aky6EFnXRqETFAvf1QPjzL
+  (kitchen terms page 1 -> pages 3-4 after the Nov core update; GBP website-link impressions 2,138 -> 931, 3-16 vs 17-30 Nov).
+- /bespoke-kitchens (DEV 352648603 then live 73297273, rec backups abj_svc_bak '*-before-seofix-20261202'):
+  H1 "Bespoke kitchens..." -> "Fitted kitchens in Peterborough, made for the way you live"; intro "One team from first sketch..."
+  -> "Fitted kitchens from one Peterborough team, from first sketch..."; new <p> "Kitchen fitting and installation in
+  Peterborough" after the first "In detail" paragraph (4-6 wks make, 1-2 wks fit, old kitchen removal, plumbing/electrics).
+- /media-walls (DEV 352685103 then live 73279037): hero link "Explore the styles" (#kc-styles) -> "See media wall prices"
+  (#kc-cost). Checked at 390 on DEV and live.
+- Page settings (backup abj_svc_bak 'settings-<pid>-before-seofix-20261202'): /media-walls meta title "Media Walls & TV Media
+  Wall Units Peterborough | ABJ" + new description; homepage meta description "...design, make and install fitted kitchens...".
+- Feeds post suanpezv31 (under-stairs guide) SEO + social title -> "Under-Stairs Storage Ideas: Pull-Out Drawers and More | ABJ"
+  (old values in feeds IndexedDB abj_feed_bak 'suanpezv31-titles-before-20261202').
+- GSC: indexing requested for /, /bespoke-kitchens, /media-walls and guides under-stairs-storage-ideas,
+  fitted-wardrobes-sloping-ceilings, kitchen-renovation-timeline-peterborough.
+- GA4: new channel group "ABJ channels (with WhatsApp)" (WhatsApp = source partially matches wl\.co|wa\.me|whatsapp, placed
+  above Organic Social), set as primary from 2 Dec. email_click was already a key event; homepage_form_submit = old form.
+- promo/deadline-strip.js @7c0c63d: click now sent with gtag('event','deadline_strip_click') (the dataLayer object push was
+  ignored by gtag.js). Live pages still load @32df724; switch the pin at the next banner change (needs a page-by-page republish).
+- Checked, no change: booking form already disables + shows "Sending" and a thank-you panel; all 103 GBP reviews replied
+  (newest 10 weeks old); GBP posts weekly; Google Ads total since launch GBP12.98 / 10 clicks / 86 impr / 2 conversions.
+- Scheduled: 15 Dec 10:45 London re-check of kitchen rankings (homepage title revert if /bespoke-kitchens not top 20).
