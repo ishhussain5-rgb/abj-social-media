@@ -1813,3 +1813,7 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
     Sloping Ceilings: Layout Ideas | ABJ"; /media-walls description "TV media wall units" -> "TV media walls" (153 chars).
   - Left for Ish (homepage rule): homepage title 62 chars and description 157 chars; homepage room-panel video posters
     (1656-1920 px shown at 219 px).
+  - /ru title "... | Говорим по-русски | ABJ" -> "... | По-русски | ABJ" (582 px). Plaky item added (Done, 2 Dec).
+  - Re-runs: 13:35 **84/100**, 13:42 **88/100** (77 URLs, all 5 areas). Left: homepage title/description/posters (Ish's OK),
+    /sliding-wardrobes phone hero 161 kB (needs a better crop/encode than q0.54), Large HTML on 20 pages (structural, Low),
+    /ru title (live copy already fixed; scan read the 10-minute Cloudflare copy).
