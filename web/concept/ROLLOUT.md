@@ -1817,3 +1817,26 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   - Re-runs: 13:35 **84/100**, 13:42 **88/100** (77 URLs, all 5 areas). Left: homepage title/description/posters (Ish's OK),
     /sliding-wardrobes phone hero 161 kB (needs a better crop/encode than q0.54), Large HTML on 20 pages (structural, Low),
     /ru title (live copy already fixed; scan read the 10-minute Cloudflare copy).
+- 2 Dec ~13:50-14:10 (Ish: "action" title/duplicates/sliding photo; OK on extra GBP categories; add Google Ads keywords; sync with Bing):
+  - /sliding-wardrobes phone hero: sliding-hero-m.webp (1080x2000, 161 kB) -> sliding-hero-m2.webp (6% tighter centre crop,
+    900x1667, WebP q75, 93 kB) on branch web-media-t @f331a62; block img src + width/height swapped (abjRec tag
+    herom2-20261202). Checked at 390 px: loads m2, object-fit cover, no sideways scroll.
+  - Google Ads (account ABJ Kitchens and Bedrooms LTD, campaign "Search - Kitchens Peterborough - GBP75 month cap", budget
+    unchanged £2.46/day): 38 -> 60 keywords. Wardrobes +8 ("fitted wardrobes near me", "fitted sliding wardrobes near me",
+    "walk in wardrobes peterborough", "fitted wardrobes for sloping ceilings", "made to measure wardrobes peterborough",
+    "built in wardrobes near me", [sliding wardrobes peterborough], [bespoke wardrobes peterborough]); Media walls +8
+    ("tv media wall unit", "media wall specialist", "media wall near me", "media wall installers", "tv entertainment wall unit",
+    "media wall with fireplace", "bespoke media wall peterborough", [media walls peterborough]); Ad group 1 (kitchens) +6
+    ("kitchen installation peterborough" + exact, "kitchen renovation peterborough", "independent kitchen companies
+    peterborough", "luxury kitchens peterborough", "kitchen makers peterborough"). Search terms from Search Console.
+  - GBP categories: profile already has the maximum 10 (Kitchen Renovator primary + Joiner, Carpenter, Cabinet maker,
+    Furniture maker, Interior designer, Furniture Manufacturer, Bedroom furniture store, Kitchen Furniture Shop, Fitted
+    furniture supplier). Nothing added; a swap needs Ish's pick.
+  - GBP duplicate photos: after reload the owner media tool lists 1,740 photos and none of today's 12 uploads (still in
+    Google's review), so the 3 extra copies can't be selected yet. Delete once they appear.
+  - Bing Webmaster Tools (signed in with the main Google account): 77 URLs submitted (69 sitemap + 8 guides; quota
+    10,000/day); sitemap.xml and sitemap-feeds.xml resubmitted (Processing). Bing's "identical titles" report (47) is an old
+    scan pairing live pages with their noindex DEV copies (and the old homepage title); DEV pages are noindex, so no change.
+    Old http://.../sitemap.xml entry (Jan, 34 URLs) still listed - remove only with Ish's OK.
+  - Homepage title NOT changed: the suggested "ABJ Kitchens & Bedrooms Peterborough | Wardrobes, Media Walls" is 61 chars /
+    ~594 px, still over both limits (60 / 561 px). Options sent to Ish.
