@@ -1864,3 +1864,10 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
     Apple Business (renamed from Business Connect) needs 2 of: D-U-N-S, DNS TXT domain validation, documents (name + address together);
     60 days to verify or the org is deleted (ish@ account made 13 Nov -> about 12 Jan 2027). An email domain already verified by
     another Apple Business org can't be reused (info@ and ish@ share the domain). Outstanding list sent to Ish in chat.
+- 2 Dec 17:00 Plaky catch-up (Ish: "make sure you are updating plaky on all of the items"): board checked (Website group 341 -> 353).
+  Already there for 2 Dec: scanner, GBP photos, 58 GBP posts, banner tracking, GSC/GA4 fixes. Added 12 (Ish, Dec 2): Done -
+  homepage title + sliding photo + scan round 2 (88/100); Google Ads 38 -> 60 keywords; Bing Webmaster sync; Christmas hours
+  (GBP, FB/IG, showroom page); November exec summary; WhatsApp slat panel reply; Apple Maps check. To do - Apple Business
+  sign-in (verify by ~12 Jan); delete 3 GBP duplicate photos; GBP category swap OK; Bing Places sign-in for holiday hours;
+  homepage description + old Bing http sitemap OK. Items can be created by replaying the app's own POST
+  /workspaces/236692/boards/296280/items (status-1: 1 To do, 2 In progress, 3 Done; person-1 id 528714 = Ish; group 1010921).
