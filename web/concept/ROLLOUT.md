@@ -1767,3 +1767,24 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
 - Site HEAD: deadline-strip.js pin @32df724 -> @7c0c63d (backup abj_home_bak 'sitehead-before-strippin-20261202').
 - Republished the 70 live page ids one by one with abjPub (no "Publish all"; DO NOT PUBLISH pages skipped): 70/70 ok.
 - Verified with a cache-busted sweep: all 69 sitemap pages load @7c0c63d/web/concept/promo/deadline-strip.js.
+
+## Site health checker: 9 new checks + query-string fix (2 Dec 2026, Ish: "review the built in SEO scanner, add any items, run it")
+- New checks (sitehealth/health_more_1202.js @83246a8, notes sitehealth/health_patch_1202.md @8ec54cd):
+  pages that must stay offline (/free-door-samples + DEV, /page418622603.html signature page) return 200;
+  services ABJ doesn't offer (door samples, replacement kitchen/sliding doors, standalone TV mounting, office partitions,
+  kitchen spraying; skips "we don't..." and media-wall TV context); full postcodes other than PE1 2AZ (customer privacy);
+  /pl /lt /ru lang script + 5 hreflang (and homepage hreflang); pages on an older jsDelivr @version than most pages;
+  #kc-ck cookie banner not hidden; "0% finance" without the £6,000 minimum; links via abjinteriors.co.uk; old © year;
+  "17 years" added to the out-of-date facts.
+- Fix: norm() kept ?query, so the 18 /design-your-room?room=..&look=.. links on /3d-designs were crawled as 18 extra pages
+  (all canonical to /design-your-room) = ~850 false issues, score 37. Query strings are now dropped (Google folds them via
+  the canonical).
+- NOT SAVED YET: Tilda signed out in Chrome. Scan ran with the patched code loaded in the tab (document.write of the live
+  page + inserts). To save: abjRec(347729303, tf) with the 5 edits in health_patch_1202.md, then publish that page.
+- Run 2 Dec ~13:00 (all 5 areas, 77 URLs): **70/100**. New checks: 1 High (/shaker-kitchens-peterborough "bring door and
+  colour samples" -> should be swatches), 7 Medium (0% finance "subject to status" without £6,000 on 2 case studies +
+  5 blog posts). Everything else clean (offline pages 404, no postcodes, lang/hreflang OK, pins consistent, one banner).
+  Older checks: most remaining items are on the 5 newer pages (/design-your-room, /3d-designs, /pl, /lt, /ru) that never
+  had abjImgFix / FOOTFIT: images over 100 kB (12 of 18), no width/height (82 of 83), footer links, skipped headings.
+  Plus heavy hero images on /sliding-wardrobes, /walk-in-wardrobes, /cabinet-makers-peterborough, both cost guides;
+  4 titles over 60 chars (/, /3d-designs, /pl, sloping-ceilings post); /gallery same photo twice.
