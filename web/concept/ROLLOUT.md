@@ -1840,3 +1840,8 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
     Old http://.../sitemap.xml entry (Jan, 34 URLs) still listed - remove only with Ish's OK.
   - Homepage title NOT changed: the suggested "ABJ Kitchens & Bedrooms Peterborough | Wardrobes, Media Walls" is 61 chars /
     ~594 px, still over both limits (60 / 561 px). Options sent to Ish.
+  - Homepage title (Ish picked): "Wardrobes & Media Walls Peterborough | ABJ Kitchens" (51 chars, ~492 px; was "ABJ Kitchens &
+    Bedrooms Peterborough | Wardrobes & Media Walls", 62). Page settings > SEO, page 30601906 published alone, checked live.
+    Description (157) unchanged. Homepage + /sliding-wardrobes resubmitted to Bing.
+  - GBP categories: Ish chose "swap the weakest" - suggestion sent, nothing changed yet (category editor opened, cancelled;
+    the 10 categories checked unchanged after reload).
