@@ -1845,3 +1845,12 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
     Description (157) unchanged. Homepage + /sliding-wardrobes resubmitted to Bing.
   - GBP categories: Ish chose "swap the weakest" - suggestion sent, nothing changed yet (category editor opened, cancelled;
     the 10 categories checked unchanged after reload).
+- 2 Dec 15:20-15:30 Christmas hours (Laila via Ish: open 21-23 and 28-30 Dec, closed between, back 4 Jan, normal hours):
+  - GBP special hours (pending Google review at save): closed 24, 25, 26, 31 Dec, 1 and 2 Jan; 28 Dec (Boxing Day observed,
+    a bank holiday) set OPEN 08:00-18:00 so Google doesn't show it closed; Sundays already closed.
+  - Graphic: dark green / cream / gold card, Cormorant + DM Sans, logo roundel, no phone or email on it
+    (1080x1350 for Meta, 1200x900 for GBP; scratchpad xmas/card.html).
+  - GBP update post published now with the 1200x900 card, Book button -> /bookingform, no phone/email/links in the text;
+    "copy to other profiles" skipped.
+  - Facebook + Instagram post published now (crossposted) with the 1080x1350 card and the full contact block; ad prompt
+    declined.
