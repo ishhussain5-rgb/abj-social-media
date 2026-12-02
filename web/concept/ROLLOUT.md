@@ -1871,3 +1871,30 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   sign-in (verify by ~12 Jan); delete 3 GBP duplicate photos; GBP category swap OK; Bing Places sign-in for holiday hours;
   homepage description + old Bing http sitemap OK. Items can be created by replaying the app's own POST
   /workspaces/236692/boards/296280/items (status-1: 1 To do, 2 In progress, 3 Done; person-1 id 528714 = Ish; group 1010921).
+- 2 Dec 17:00-17:45 (Ish: "please kick ass and go for it" on the no-help list):
+  - Blog: nothing to change - every guide already has 2-4 in-text service links (raw post HTML), visible "Guide · <date>"
+    kicker, "By Ish Hussain" byline (.pmeta, 11px, uppercase), BlogPosting + BreadcrumbList. Old Plaky item (Oct 25) can close.
+  - Cambridge DEV 354172603 (abjRec tags camfaq-20261202, camfaq2-20261202): intro now "Fitted kitchens, wardrobes and bedrooms
+    ... across Cambridge and South Cambridgeshire ..."; FAQ +3 (cost: no price before the visit, surveyor rough idea, designer
+    full price, 0% finance £6,000+/50% deposit, link /kitchen-cost-peterborough; lead time 4-6 weeks make + 1-2 fit;
+    showroom near Cambridge: 3 Brassey Close, ~45 min, hours, link /kitchen-showroom-peterborough), FAQPage JSON-LD 6 -> 9.
+    Checked: 9 details (4 behind the "More questions" fold), JSON-LD valid, no sideways scroll at 390, hero button at 610px.
+    GSC 3 months: 3.31K impressions, 1 click, pos 32.3 (fitted kitchens cambridge 484 impr pos 28.6; ~800 impr on
+    Cambridgeshire terms, which the page mentioned once). LIVE copy 354172603 -> live page NOT changed (needs Ish's OK).
+  - Google Ads: search terms all-time = 34 terms, 10 clicks, £12.98, 2 conv; no junk. Worktop searches took £7.68 / 0 conv
+    (flagged to Ish, not blocked). Campaign negatives 33 -> 48: tv bracket, tv mount, tv mounting, wall mounting, office
+    partition, partitions, labour only, fitting only, freestanding, screwfix, toolstation, argos, dunelm, wayfair, spares.
+  - GBP: special hours live (no pending note). Profile attribute "Has repair services" is on although ABJ doesn't do repairs
+    - flagged, not changed. Duplicate photos still in review; send_later 3 Dec 10:15 to delete them + check the 09:00 post.
+  - Apple: D&B business directory has "AB JOINERY KITCHENS & BEDROOMS LIMITED", trading name "Abj Kitchens and Bedrooms",
+    Peterborough, 11-50 staff (current name, so no old-name problem). Claude Doc "Apple Business - Letter of Authorisation"
+    (https://claude.ai/artifact/FYZfE1HgCj1T9zjDbebRKx) for Kristine Belajeva to sign.
+  - Claude Doc "ABJ Kitchens: January-February plan" (https://claude.ai/artifact/Czvr3RhHPD8dc5hc9Vgq3N): offers from the
+    calendar, weekly rhythm, 4 decisions (strip says order by 12 Dec vs January Fit Voucher 23 Dec - Alex to pick).
+  - 8 Dec GSC/GA4 comparison already scheduled (trig_018th77PmQgsg2ua7VHGNkiN). The 15 Dec rankings task prompt still quotes
+    the old homepage title; current title since 2 Dec is "Wardrobes & Media Walls Peterborough | ABJ Kitchens".
+  - Site health re-scan 17:13: 97/100 (+9), 77 pages, 0 high priority, 100% images under 100 kB; left: Large HTML 20 pages,
+    homepage description 157 chars / >985 px (Ish's OK).
+  - Plaky (Website, Ish, Dec 2): +6 items (re-scan Done, Cambridge DEV In progress, Ads negatives Done, GBP check Done,
+    Apple groundwork Done, Jan-Feb plan Done); "Blog: add 2-4 in-text links" (item 7966303) -> Done; "strengthen Cambridge
+    page" (8131558) -> In progress. Status change = PATCH .../items/<id>/attributes/status-1 {"newValue":"3"}.
