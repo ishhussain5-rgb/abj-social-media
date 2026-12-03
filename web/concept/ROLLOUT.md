@@ -1950,3 +1950,8 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
     -willingham, -over) to /office-fit-out-peterborough.
   - Doc "3 Dec recheck" section corrected (hub already exists; Nov core update) and next steps updated.
   - Plaky: 8402598 pears -> Done; +8402669 (kitchens DEV, In progress), +8402670 (under-stairs/office, Done).
+- 10:20-10:45 scheduled GBP check: 09:00 post ("A modern shaker kitchen built for real family life", Book) Published;
+  Offerings shows "No repair services" with no pending note (approved). Duplicate 2 Dec photos still absent from the owner
+  media tool (newest listed is 1 week old) -> can't delete yet; Plaky 8402684 (Done), 8402685 (To do).
+  Pears: at 10:40 the cached copy expired and the origin still answered 404 for the exact URL (query versions 301), so
+  Tilda's side is still caching it; send_later recheck at ~12:40.
