@@ -1934,3 +1934,19 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   terms 11 -> 27.8; new design/fitters/showroom/cabinets pages 1,343 impr, 1 click, pos 23-35. "under stairs storage" 77.6
   (guide 472 impr pos 33.8). Office terms pos 24.5, 0 clicks, old page still preferred. "kitchen renovation peterborough"
   4.7 -> 40.7. Section "3 Dec recheck" added to the doc; Plaky item 8402620 (Done).
+- 10:15-10:45 (Ish: "yes please. please action" on the recheck next steps):
+  - Tilda 301 /shop/773196415144-pears -> / added + saved (236 redirects). Origin redirects (?v= cache-buster -> 301);
+    the exact URL still served a cached 404 (cf-cache-status HIT). Purging that URL in Ish's Cloudflare twice made no
+    difference, so the cache is probably Tilda's own CDN; it should expire by itself.
+  - Under-stairs: old feed URL suanpezv31-... redirects, guide /abjfeeds/tpost/under-stairs-storage-ideas is 200 and indexed,
+    service page links the guide and the guide links back -> nothing to change; indexing requested again.
+  - Kitchen hub: already in place (2 Dec seofix + earlier). DEV 352648603 rec 5644015603 (abjRec tag renov-20261203):
+    "We can take out your old kitchen..." -> "For a <a href=/abjfeeds/tpost/kitchen-renovation-timeline-peterborough>complete
+    kitchen renovation</a>, we can take out...". Link style matches siblings; text is in the hidden "In detail" paragraph.
+    LIVE 73297273 not changed (waiting on OK).
+  - Office merge NOT done: /bespoke-office-renovations is the home office page since 20 Nov ("Fitted Home Offices
+    Peterborough"), /office-fit-out-peterborough the business page. Option for Ish: repoint the 7 old office-renovations
+    redirects (/office-renovations, /bespoke-office-renovations-peterborough, -chettisham, -wyboston, -little-over,
+    -willingham, -over) to /office-fit-out-peterborough.
+  - Doc "3 Dec recheck" section corrected (hub already exists; Nov core update) and next steps updated.
+  - Plaky: 8402598 pears -> Done; +8402669 (kitchens DEV, In progress), +8402670 (under-stairs/office, Done).
