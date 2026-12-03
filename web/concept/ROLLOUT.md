@@ -1928,3 +1928,9 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
     (slatted media wall, corner wardrobes, window wardrobes, arched headboard, oak slatted coat wall).
   - Note: PinResource/create ignores scheduled_ts (publishes at once); scheduling only via the pin builder's
     "Publish at a later date". Pinterest Tag (conversion pixel) not installed.
+- 10:00 scheduled recheck (action 11, search gaps doc https://claude.ai/artifact/1dUFhFg2qo5R5WEedBWkwE), GSC 28 days, all new
+  site: 210 clicks / 24.9K impr / pos 23.2. GBP link 68 -> 82 clicks (pos 2.7). Sloping-ceiling terms pos 54 -> 36.3 (7d 28.7),
+  guide now one main URL (1,504 impr, 4 clicks). Peterborough kitchen terms pos ~15 -> 24.1 (7d 31.5), homepage for kitchen
+  terms 11 -> 27.8; new design/fitters/showroom/cabinets pages 1,343 impr, 1 click, pos 23-35. "under stairs storage" 77.6
+  (guide 472 impr pos 33.8). Office terms pos 24.5, 0 clicks, old page still preferred. "kitchen renovation peterborough"
+  4.7 -> 40.7. Section "3 Dec recheck" added to the doc; Plaky item 8402620 (Done).
