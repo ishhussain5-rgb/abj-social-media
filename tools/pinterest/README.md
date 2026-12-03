@@ -39,7 +39,19 @@ Link on Pinterest = `https://abjkitchensandbedrooms.co.uk<link>?utm_source=pinte
   out now.
 - Better if available: connect Pinterest in Metricool and schedule there like TikTok (only once Ish says Pinterest is allowed).
 
+## Rendering on Ish's Windows laptop
+`playwright` isn't installed there; `npm i playwright-core` in this folder and launch with `chromium.launch({channel:'msedge'})`
+(installed Edge, no browser download). Don't commit `node_modules`.
+
+## Video pins (first 3 scheduled 19-21 Dec 2026)
+- Source: the finished reels in Drive `ABJ/Content/TikTok Nov 2026/Videos` (`abj_tt_*`). Several share one backing track
+  (n10+n14, n04+n08+n09, n03+n12 match by audio fingerprint), so never pin two with the same track within 30 days.
+- Chrome's file upload takes at most 10 MB: re-encode two-pass x264 to ~9 MB, same frame rate, keep the audio.
+- Pin builder: same steps as photos. The date box can't be typed: open the calendar and click the day
+  ("Choose <weekday>, <d> December 2026"), then pick "07:00 PM" from the time list. The confirm dialog reads
+  "Schedule for <d> Dec at 19:00".
+
 ## Ideas not done yet
-Video pins from the finished reels (Pinterest is not covered by the TikTok no-repost rules), price/planning infographic pins
+Price/planning infographic pins
 linking the cost guides, January renovation-ideas push, board descriptions, profile cover, claim YouTube.
 No Pinterest Tag (only needed for ads; Ish wants free tools).

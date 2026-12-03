@@ -40,8 +40,11 @@ This repository is the home for ABJ Kitchens & Bedrooms social media scheduling.
 ## Pinterest (from 3 Dec 2026)
 - Business profile "ABJ Kitchens & Bedrooms Peterborough", website claimed, 11 boards. Everything needed is in
   `tools/pinterest/README.md` (template, render script, board ids, link tagging, how to schedule).
-- Record of every pin: `records/2026-12_pinterest_pins.json` (10 live 3 Dec, 5 scheduled 19:00 on 4-8 Dec). Next batch due
-  from 9 Dec: about 5 pins a week at 19:00, fresh photos only (check `records/used_source_files.txt`).
+- Record of every pin: `records/2026-12_pinterest_pins.json` (10 live 3 Dec; scheduled 19:00 daily 4-21 Dec: 15 photo pins
+  4-18 Dec and 3 video pins 19-21 Dec, scheduled 3 Dec). Next batch due from **22 Dec**: one pin a day at 19:00, fresh photos
+  only (check `records/used_source_files.txt`). Pinterest's "Scheduled Pins" list is on the profile's Created tab.
+- Metricool can't post pins yet: Pinterest isn't connected to brand 7831148, connecting it needs Ish's own sign-in, and the
+  free plan's 20 posts a month are shared with TikTok. So pins are scheduled in the pin builder (see the README).
 - Pin captions: UK English, no hashtags, no phone/email in the text; the link goes to the matching service page with
   `?utm_source=pinterest&utm_medium=social&utm_campaign=pins`.
 - Same rules as TikTok: don't schedule or publish pins Ish hasn't asked for; log the work on Plaky.
