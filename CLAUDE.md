@@ -37,6 +37,15 @@ This repository is the home for ABJ Kitchens & Bedrooms social media scheduling.
 - **Plaky:** log work on the "ABJ Kitchens & Bedrooms" board (Website group, status, date, person Ish Hussain). Batch it weekly; it needs Chrome on the user's laptop.
 - User-facing summaries use section headings with ✅ lines.
 
+## Pinterest (from 3 Dec 2026)
+- Business profile "ABJ Kitchens & Bedrooms Peterborough", website claimed, 11 boards. Everything needed is in
+  `tools/pinterest/README.md` (template, render script, board ids, link tagging, how to schedule).
+- Record of every pin: `records/2026-12_pinterest_pins.json` (10 live 3 Dec, 5 scheduled 19:00 on 4-8 Dec). Next batch due
+  from 9 Dec: about 5 pins a week at 19:00, fresh photos only (check `records/used_source_files.txt`).
+- Pin captions: UK English, no hashtags, no phone/email in the text; the link goes to the matching service page with
+  `?utm_source=pinterest&utm_medium=social&utm_campaign=pins`.
+- Same rules as TikTok: don't schedule or publish pins Ish hasn't asked for; log the work on Plaky.
+
 ## Brand style
 Dark green `#0E1B1A` / `#16302C`, cream `#F3EEE6`, gold `#C9A96E`, sage italic `#9FD3AE`. Fonts are Cormorant Garamond (headlines) and DM Sans (body), via `npm i @fontsource/cormorant-garamond @fontsource/dm-sans`. The logo roundel is in `assets/`. The gold letter-spaced kicker reads "ABJ KITCHENS & BEDROOMS".
 

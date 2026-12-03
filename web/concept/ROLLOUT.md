@@ -1955,3 +1955,6 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   media tool (newest listed is 1 week old) -> can't delete yet; Plaky 8402684 (Done), 8402685 (To do).
   Pears: at 10:40 the cached copy expired and the origin still answered 404 for the exact URL (query versions 301), so
   Tilda's side is still caching it; send_later recheck at ~12:40.
+- 10:30 (Ish: hand Pinterest over to the "ABJ Social Media Schedular" task): tools/pinterest/ (pin.html, render.js, README
+  with board ids, link tagging, scheduling notes), records/2026-12_pinterest_pins.json (15 pins, status, pin ids),
+  used_source_files.txt Pinterest section, CLAUDE.md "Pinterest" section. Render tested from the repo (oak coat wall pin).
