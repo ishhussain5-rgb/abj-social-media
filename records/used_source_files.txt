@@ -149,3 +149,17 @@ ABJ Kitchens & Bedrooms SMM/SMM Content/31.10.24 Eye Property/IMG_1103-Enhanced-
 abj_tt_n03_waterfall_island.mp4
 abj_tt_n06_drinks_cabinet.mp4
 abj_tt_n13_dressing_room.mp4
+
+# Pinterest pins 22-28 Dec 2026 (plus 31 Dec; see records/2026-12_pinterest_pins.json; paths relative to Drive ABJ/Content)
+ABJ Kitchens & Bedrooms Gallery/Bespoke Hallways/BespokeHallways3.jpg
+SMM Content/41A King's Road Shoot/IMG_2610.jpg
+SMM Content/31.10.24 Eye Property/IMG_1216.jpg
+ABJ Kitchens & Bedrooms Gallery/Bespoke Bedrooms/BespokeBedrooms23.jpg
+SMM Content/41A King's Road Shoot/IMG_2616.jpg
+SMM Content/18 Fendale Lane/DSC03530.jpg
+ABJ Kitchens & Bedrooms Gallery/Bespoke Under-Stair Solutions/UnderStair19.jpg
+ABJ Kitchens & Bedrooms Gallery/Bespoke Bedrooms/BespokeBedrooms27.jpg
+
+# Pinterest video pins 29-30 Dec 2026 (finished reels, Drive ABJ/Content/TikTok Nov 2026/Videos)
+abj_tt_n10_display_cabinet.mp4
+abj_tt_n09_wardrobe_interior.mp4
