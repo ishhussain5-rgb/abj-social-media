@@ -1958,3 +1958,6 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
 - 10:30 (Ish: hand Pinterest over to the "ABJ Social Media Schedular" task): tools/pinterest/ (pin.html, render.js, README
   with board ids, link tagging, scheduling notes), records/2026-12_pinterest_pins.json (15 pins, status, pin ids),
   used_source_files.txt Pinterest section, CLAUDE.md "Pinterest" section. Render tested from the repo (oak coat wall pin).
+- 12:25 recheck: /shop/773196415144-pears now 301 -> / (exact URL, no cache) - fixed. GBP media tool opened but Chrome stopped
+  returning screenshots (renderer unresponsive - laptop likely locked/asleep), so the 3 duplicate photos weren't checked;
+  Plaky 8402685 stays To do; retry 4 Dec 09:30.
