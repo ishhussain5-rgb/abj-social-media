@@ -46,6 +46,7 @@ This repository is the home for ABJ Kitchens & Bedrooms social media scheduling.
   Pins" list is on the profile's Created tab.
 - Metricool can't post pins yet: Pinterest isn't connected to brand 7831148, connecting it needs Ish's own sign-in, and the
   free plan's 20 posts a month are shared with TikTok. So pins are scheduled in the pin builder (see the README).
+- Decision (Ish, 3 Dec 2026): don't apply for the Pinterest API; keep scheduling pins in the pin builder in Chrome.
 - Pin captions: UK English, no hashtags, no phone/email in the text; the link goes to the matching service page with
   `?utm_source=pinterest&utm_medium=social&utm_campaign=pins`.
 - Same rules as TikTok: don't schedule or publish pins Ish hasn't asked for; log the work on Plaky.
