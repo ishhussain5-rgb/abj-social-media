@@ -1910,3 +1910,21 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   (AI images from your photos), AI post ideas + calendar, faster review replies, Gemini. His point: profile and website must
   back each other up + fast mobile site. Ends with a paid 1-to-1 pitch. No action now; set up Brand Kit when it reaches ABJ.
 - Plaky: 4 new items (Dec 3, Done); Cambridge DEV item 8395810 and Nov 11 item 8131558 -> Done.
+
+## 3 Dec 2026 09:20-10:00 (Search Console 404 email; Ish: "pinterest ... please sort everything")
+- GSC "Some fixes failed ... Not found (404)": 55 of the 60 URLs already 301 to live pages (Google hasn't recrawled). Still 404:
+  /shop/773196415144-pears (301 -> / proposed, waiting on Ish), and Tilda placeholders /abjfeeds/tpost/{{link@url}},
+  /{{link@url}}, /{{back-link}}, /tpost/ (harmless; validation will keep "failing" on these - emails can be ignored).
+- Pinterest (uk.pinterest.com, business profile):
+  - Profile: name "ABJ Kitchens & Bedrooms Peterborough", new 388-char bio, logo roundel replaced the old "AB Joinery" logo.
+  - Website claimed: Cloudflare DNS TXT @ pinterest-site-verification=c44008daabf63d46ec8e16298b3d4d78 -> "Connected".
+    (Homepage 30601906 head also has <meta name="p:domain_verify"> - harmless, left in; backup key
+    30601906-head-before-pinterest-20261203.)
+  - Boards renamed for search: TV Media Wall Ideas, Kitchen Storage Ideas (+ Living Room Storage, Bespoke Kitchen, Clever Home
+    Storage kept); new Fitted Wardrobe, Walk-in Wardrobe & Dressing Room, Fitted Bedroom, Under-Stairs Storage, Hallway
+    Storage Ideas. Accessories untouched.
+  - 15 branded 1000x1500 pins (media/2026-12/pinterest/), each with keyword title, description, alt text and a service-page
+    link tagged utm_source=pinterest&utm_medium=social&utm_campaign=pins. 10 live today; 5 scheduled 19:00 on 4-8 Dec
+    (slatted media wall, corner wardrobes, window wardrobes, arched headboard, oak slatted coat wall).
+  - Note: PinResource/create ignores scheduled_ts (publishes at once); scheduling only via the pin builder's
+    "Publish at a later date". Pinterest Tag (conversion pixel) not installed.
