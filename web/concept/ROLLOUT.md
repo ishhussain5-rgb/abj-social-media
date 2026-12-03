@@ -1898,3 +1898,15 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   - Plaky (Website, Ish, Dec 2): +6 items (re-scan Done, Cambridge DEV In progress, Ads negatives Done, GBP check Done,
     Apple groundwork Done, Jan-Feb plan Done); "Blog: add 2-4 in-text links" (item 7966303) -> Done; "strengthen Cambridge
     page" (8131558) -> In progress. Status change = PATCH .../items/<id>/attributes/status-1 {"newValue":"3"}.
+
+## 3 Dec 2026 07:30-08:10 (Ish: "please action" Cambridge live, block worktop searches, untick repair services; review a YouTube video)
+- Cambridge LIVE 241181303 rec 5657622403 (abjRec tag camfaq-live-20261203, dry run first): same intro + 3 FAQs + FAQPage 6 -> 9
+  as DEV. Checked page241181303.html: 9 details, JSON-LD valid, 0 DEV links, 1 H1, phone button 554-610 px at 390, no sideways
+  scroll. Search Console: indexing requested for /fitted-kitchens-bedrooms-cambridge.
+- Google Ads: no positive keyword contains worktop/granite/quartz; campaign negatives + worktop, worktops, granite, quartz (48 -> 52).
+- GBP: Offerings "Has repair services" Yes -> No (Google's toggle is Yes/No); pending review at save (shows "No repair services").
+- YouTube J0Bc0QMauro (Zanet Design, 2 Dec, "Inside the New Google Business Profile (First Look)"): Google "Business Home"
+  closed beta - one dashboard for GBP/Merchant Center/YouTube/Ads, search terms + seasonal trends, Brand Kit, Creative Labs
+  (AI images from your photos), AI post ideas + calendar, faster review replies, Gemini. His point: profile and website must
+  back each other up + fast mobile site. Ends with a paid 1-to-1 pitch. No action now; set up Brand Kit when it reaches ABJ.
+- Plaky: 4 new items (Dec 3, Done); Cambridge DEV item 8395810 and Nov 11 item 8131558 -> Done.
