@@ -1961,3 +1961,17 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
 - 12:25 recheck: /shop/773196415144-pears now 301 -> / (exact URL, no cache) - fixed. GBP media tool opened but Chrome stopped
   returning screenshots (renderer unresponsive - laptop likely locked/asleep), so the 3 duplicate photos weren't checked;
   Plaky 8402685 stays To do; retry 4 Dec 09:30.
+
+## 3 Dec 2026 16:35-17:05 Apple Maps (Ish: "focus on the apple maps issue", signed in to Apple Business with info@)
+- Found: the info@ org "AB Joinery Kitchens & Bedrooms Limited" (Org ID 619335226245, D-U-N-S 223545685) is already VERIFIED.
+  It just had no location, which is why ABJ wasn't on Apple Maps. The unverified ish@ org (13 Nov) isn't needed; Apple deletes
+  it automatically ~12 Jan. Letter of Authorisation not needed.
+- Added location "ABJ Kitchens & Bedrooms" (id 1549662922637053803): 3 Brassey Close, Peterborough PE1 2AZ, pin
+  52.593308,-0.257169 (postcode centre, on the right block), category Kitchen Contractor, +44 1733 686767,
+  https://abjkitchensandbedrooms.co.uk/ (Apple rejects URLs with UTM tags), Mon-Fri 08:00-18:00, Sat 10:00-14:00, Sun closed.
+  Brand "ABJ Kitchens & Bedrooms (GB)" created (owned). Sent for review 3 Dec (up to 5 working days).
+- Logo (roundel upscaled to 1024px, outputs/apple/abj-logo-1024.png), cover photo (arched headboard bedroom), About text
+  (made in our own Peterborough workshop, showroom, free 3D design visit, home offices/hallways/office fit-outs, ~80 miles,
+  12-month guarantee), 34 photos (Eye Property shoot + showroom, 2000px, near-duplicates left out). All In Review.
+- Christmas special hours not added: hours editor won't load while in review. send_later 10 Dec 10:30 to check approval,
+  add holiday hours and confirm on maps.apple.com.
