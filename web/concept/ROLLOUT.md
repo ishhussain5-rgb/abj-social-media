@@ -1975,3 +1975,8 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   12-month guarantee), 34 photos (Eye Property shoot + showroom, 2000px, near-duplicates left out). All In Review.
 - Christmas special hours not added: hours editor won't load while in review. send_later 10 Dec 10:30 to check approval,
   add holiday hours and confirm on maps.apple.com.
+- 4 Dec 08:15 (Ish: "check if apple business has updated", signed in again): location, logo, cover, About and 34 photos
+  still In Review; maps.apple.com search still falls back to Peterborough Mews (London). Hours editor loaded today, so added
+  Temporary (special) hours: 24-27 Dec and 31 Dec-3 Jan closed (closed = untick every day in the period). Saved; the
+  location now says "Sent for review on 4 Dec". The editor's phone preview said "Closed Today" after adding the
+  periods - re-check today's status once live. The 10 Dec check stands.
