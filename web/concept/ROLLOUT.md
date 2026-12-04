@@ -1980,3 +1980,13 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   Temporary (special) hours: 24-27 Dec and 31 Dec-3 Jan closed (closed = untick every day in the period). Saved; the
   location now says "Sent for review on 4 Dec". The editor's phone preview said "Closed Today" after adding the
   periods - re-check today's status once live. The 10 Dec check stands.
+
+## 4 Dec 2026 15:00 names.co.uk costs (Ish: "investigate if we can make it cheaper ... or give me a plan b")
+- Account PH766415: abjkitchensandbedrooms.co.uk = WePanel Premium (2y £545.79 ex VAT, new £608.79, due 20/2/2028),
+  Authenticated SMTP (2y £125.79, new £146.79, due 4/2/2027), Professional SSL OV (£189.99, new £205.99, due 18/2/2027),
+  .co.uk (£22.99, new £24.99, due 20/2/2027); blackseainvest.co.uk domain (£22.99, 1/11/2027) + LiteMail. All auto-renew.
+- 15 mailboxes on names.co.uk mail (MX athena/hermes.hosts.co.uk, SPF include:spf.hosts.co.uk). Website = Cloudflare->Tilda;
+  WePanel (lhwp1090.webapps.net) only holds an old WordPress site (public_html 9.7GB, db bt2oivde_wp737).
+- Paid Sectigo OV cert on the hosting expired 2023-03-05, never reinstalled -> SSL auto-renew turned OFF (Ish OK), expires 18/2/2027.
+- Decision (Ish): Plan B - move email to Krystal Ruby (own plan, not Cut & Edge's) in January, before SMTP renews.
+  Plaky: 8429965 (SSL, Done), 8429966-8429973 + 8429975 (email move steps 1-9), 8429974 (blackseainvest.co.uk question).
