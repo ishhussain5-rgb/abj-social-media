@@ -1990,3 +1990,9 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
 - Paid Sectigo OV cert on the hosting expired 2023-03-05, never reinstalled -> SSL auto-renew turned OFF (Ish OK), expires 18/2/2027.
 - Decision (Ish): Plan B - move email to Krystal Ruby (own plan, not Cut & Edge's) in January, before SMTP renews.
   Plaky: 8429965 (SSL, Done), 8429966-8429973 + 8429975 (email move steps 1-9), 8429974 (blackseainvest.co.uk question).
+
+## 4 Dec 2026: blackseainvest.co.uk cancelled
+- Checked: website shows a "Domain has been assigned" holding page; MX points to names.co.uk; the info@ mailbox holds 23 unread marketing emails (Feb 2024 to Sept 2025) and nothing sent. Not used.
+- names.co.uk billing: auto-renew turned OFF for the .co.uk domain blackseainvest.co.uk (set to expire 1 Nov 2027, saves £22.99 + VAT a year). No separate LiteMail renewal exists; the mailbox goes with the domain.
+- Can be switched back on in Billing > All Renewals any time before 1 Nov 2027.
+- Plaky item 8429974 set to Done.
