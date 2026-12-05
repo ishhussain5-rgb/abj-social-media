@@ -1996,3 +1996,33 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
 - names.co.uk billing: auto-renew turned OFF for the .co.uk domain blackseainvest.co.uk (set to expire 1 Nov 2027, saves £22.99 + VAT a year). No separate LiteMail renewal exists; the mailbox goes with the domain.
 - Can be switched back on in Billing > All Renewals any time before 1 Nov 2027.
 - Plaky item 8429974 set to Done.
+
+## 5 Dec 2026 07:50-08:45 (Ish: action items 1-9 from the Plaky list)
+- Email move 1/9: mailbox sizes read from each mailbox's webmail (names.co.uk dashboard "Login to webmail as", logging out between):
+  info 3.2 GB (66% of 4.9 GB), laila 730 MB (sends as laila.belajeva@), alex.belajevs 503 MB, violeta 283 MB, taz 179 MB,
+  vitalijus.abramovas 112 MB (sends as vit@), sales 33 MB (sends as contactus@), andrejs 31 MB, accounts 6.2 MB, ruslans.pavlovs
+  4.4 MB (only address ruslans@), enquiries 3.8 MB, ecommerce 3.2 MB, ish 0.4 MB, dmytroc 0.1 MB, julija <0.1 MB = 5.1 GB.
+  Krystal Ruby: 25 GB, 5 GB per mailbox (lower plans) -> fits; info@ is the one to watch. Annual/2-year billing 16%/25% cheaper.
+- Email move 3/9: Claude Doc "ABJ email move to Krystal: switch-over sheet" https://claude.ai/artifact/WDUrBK3WhdNuQrvAXeaeZf
+  (mailbox table with Krystal mailbox = current sending address + forwarders; checklist; switch weekend; iPhone/Android/Outlook
+  steps; contacts export; fallback). Krystal server name + webmail link to fill in once Ruby is ordered.
+- Plaky tidy: 8165858, 8199787, 8035641, 8249312 -> Done; 8152436 retitled (Apple claimed) -> Done; 8395605 retitled DUPLICATE
+  of 8402685 -> Done. Title edits: PUT /items/<id> {title, itemGroupId, ranking, parentId}.
+- Bing Webmaster: Site Explorer (POST /webmasters/api/siteexplorer/urls) still listed 36 DEV pages as indexed (last crawled
+  14-19 Nov). All 36 blocked: Configuration > Block URLs, Page, URL & Cache (POST /webmasters/api/configure/blockurl/add,
+  BlockType FullRemoval), 90 days; no live page blocked. Old http://.../sitemap.xml (Jan, 34 URLs) deleted (Ish OK).
+- /bespoke-kitchens LIVE 73297273 rec 5657531303 (abjRec tag renov-live-20261205, dry run first): "We can take out your old
+  kitchen" -> "For a <a href=/abjfeeds/tpost/kitchen-renovation-timeline-peterborough>complete kitchen renovation</a>, we can take
+  out your old kitchen". Checked live: 1 copy, link 200, no sideways scroll.
+- Tilda 301s: 7 office-renovations redirects (/office-renovations, /bespoke-office-renovations-peterborough, -chettisham,
+  -wyboston, -little-over, -willingham, -over) now -> /office-fit-out-peterborough (was /bespoke-office-renovations). Changed
+  data-url-to on those rows + redic_save(); 235 redirects kept. Backup in IndexedDB abj_svc_bak 'redirects-before-office-20261205'.
+  All 7 tested live (land on /office-fit-out-peterborough); /bespoke-office-renovations still 200.
+- Homepage 30601906 SEO description (meta_descr) 157 -> 140 chars (~906 px): "Independent Peterborough kitchen company: we design,
+  make and fit kitchens, wardrobes and media walls. Free 3D design visit. 4.9★ on Google." Page published alone; checked live.
+- GBP category: Furniture Manufacturer -> Interior fitting contractor (Google has no office fit-out category; searched office,
+  commercial, shopfit). Approved within ~20 min, live.
+- FAQ /faq-abj claims checked: "Gas Safe registered plumbers and NICEIC certified electricians" in the team, and "trusted
+  partners such as Egger, Kronospan and Cleaf" need Ish's confirmation (suggested safer wording sent); Cut & Edge answer OK.
+- Plaky: 8429966, 8429968, 8402669, 8406668, 8395673, 8395606 -> Done (retitled with results); 8112272 retitled (To do);
+  +8442448 (Bing DEV blocks, Done), +8442449 (Plaky tidy, Done). 63 items open after this.
