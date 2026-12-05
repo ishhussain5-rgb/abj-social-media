@@ -2044,3 +2044,7 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   8094153, 7966302, 7966312, 7966314, 8152439. Parents: 8442455 scheduled checks (8131560, 8402685, 8406185), 8442456 email
   move (7 steps), 8442457 Ish sign-ins (5), 8442458 Ish/Alex/team info + decisions (14), 8442459 Claude SEO programme (12),
   8442460 parked builds (10), 8442461 Social photos needed (2, Social group). Top-level open: 7.
+- 5 Dec 08:40 Bing Places (Ish clicked "Continue as Ish" himself): ABJ Kitchens listing already had the Christmas special hours
+  from the 3 Dec Google sync (closed 24/25/26/31 Dec, 1/2 Jan; 28 Dec open 08:00-18:00) - nothing to change. "Sync" pressed to
+  pull today's GBP category change (in progress at 08:45). Plaky 8395657 -> Done. Same account also shows Cut and Edge Express
+  (07791 290848, cutandedgexpress.co.uk, published), ABJ Accessories and "The SEO Hub" (both pending publish) - not touched.
