@@ -2063,3 +2063,18 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
 - Not done, reason: /bespoke-kitchens rebuild (needs Alex's price bands; restructuring a ranking page is a risk), case studies
   (need locations OK), area-page local reviews (no real reviews naming those towns - won't invent), sitewide ABJ family footer
   and fittings links (sitewide outbound links, no ranking gain - Ish to decide), YouTube reels (20 public uploads - Ish to OK).
+- 5 Dec 09:45-10:20 (Ish: do the rest, THEN run the scanner):
+  - /products-we-use internal links (no new text, existing hardware mention linked; DEV then live, abjRec tags pwu-<k|w|s>-20261205
+    and -live-): /bespoke-kitchens "GTV, Blum and Häfele hardware" (Make step), /bespoke-wardrobes + /bespoke-storage-solutions
+    "Soft-close runners" (list item 02). DEV 352648603/352674603/352693303, LIVE 73297273/73280437/73372439. Checked live: 1 link
+    each, 1 H1, target 200. /media-walls and /bespoke-bedrooms-abj have no hardware mention - left (no new text on ranking pages).
+    /products-we-use already carries the ABJ Accessories product + collection links. Plaky 7990230 Done.
+  - ABJ family footer: home footer already links abjaccessories.co.uk + abjcutandedge.co.uk -> 7990229 Done (other sites = other sessions).
+  - Area pages Huntingdon/Stamford/Cambridge already have travel time + Google reviews band -> 8071022 Done (local project waits on
+    job write-ups 8338787).
+  - Site health scan 10:17 (all 5 areas incl. phone layout): 97/100, 77 pages, 2 fixable Low (Large HTML 20 pages; images much
+    larger than shown on phone - homepage room posters 1656-1920px at 219px, wardrobes/bedrooms 1800px at 250px, /3d-designs,
+    /pl - new because phone layout was included), 0 high, 100% phone-friendly, 384 images all under 100 kB, avg 33 ms. Fixed since
+    last: meta description length. Plaky +item (Done).
+  - Still open in SEO programme: kitchens rebuild (needs price bands; restructuring a ranking page = risk), case studies (need
+    locations OK), YouTube reels (20 public uploads), wardrobe pages growth (ongoing).
