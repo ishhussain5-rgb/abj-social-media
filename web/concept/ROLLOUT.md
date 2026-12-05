@@ -2026,3 +2026,21 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   partners such as Egger, Kronospan and Cleaf" need Ish's confirmation (suggested safer wording sent); Cut & Edge answer OK.
 - Plaky: 8429966, 8429968, 8402669, 8406668, 8395673, 8395606 -> Done (retitled with results); 8112272 retitled (To do);
   +8442448 (Bing DEV blocks, Done), +8442449 (Plaky tidy, Done). 63 items open after this.
+
+## 5 Dec 2026 08:25-09:15 (Ish: FAQ rewording OK, Cleaf is used; "action any and all items ... get Plaky to single figures")
+- /faq-abj (DEV 354003103 rec 5644425603 first, then LIVE 107787436 rec 5657568403; abjRec tags faqclaims-20261205 /
+  faqclaims-live-20261205): "Our team includes expert fitters, Gas Safe registered plumbers and NICEIC certified electricians,
+  and we handle everything from removals and waste disposal to the final coat of paint." -> "We arrange plumbing, electrics and
+  removal of your old kitchen through qualified trades, all priced on your quote, and we handle everything from waste disposal
+  to the final coat of paint."; "materials from trusted partners such as" -> "materials from leading manufacturers such as"
+  (Egger, Kronospan, Cleaf). Both the visible answer and FAQPage JSON-LD. Checked live: 0 Gas Safe/NICEIC/partners, JSON-LD
+  valid, no sideways scroll. Sitemap scan (71 URLs incl. llms files): wording was only on /faq-abj.
+- Checks that closed items: 69 sitemap pages all link abjcutandedge.co.uk, no cutandedgexpress.com; phone numbers site-wide =
+  01733 686767 + WhatsApp 07479 219421 only (07820.. hit was a commit hash; 07700 900123 a sample); Facebook About same two;
+  Instagram/TikTok bios no number. TikTok bio typo "Media Walla" (social session's area - flagged to Ish).
+  GA4 key events already live (phone_call, whatsapp_click, generate_lead, email_click).
+- Bing Places: "Continue as Ish" (Google) still does nothing in the tab group - holiday hours not added; asked Ish to click it.
+- Plaky regrouped (subitem = PUT /items/<id> with parentId): Done 8112272, 8200730, 7617946, 7966311, 8220623; MERGED + Done
+  8094153, 7966302, 7966312, 7966314, 8152439. Parents: 8442455 scheduled checks (8131560, 8402685, 8406185), 8442456 email
+  move (7 steps), 8442457 Ish sign-ins (5), 8442458 Ish/Alex/team info + decisions (14), 8442459 Claude SEO programme (12),
+  8442460 parked builds (10), 8442461 Social photos needed (2, Social group). Top-level open: 7.
