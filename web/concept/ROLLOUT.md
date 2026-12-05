@@ -2078,3 +2078,4 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
     last: meta description length. Plaky +item (Done).
   - Still open in SEO programme: kitchens rebuild (needs price bands; restructuring a ranking page = risk), case studies (need
     locations OK), YouTube reels (20 public uploads), wardrobe pages growth (ongoing).
+- 5 Dec 09:36 fresh site health scan (Ish asked, all 5 areas): 97/100, 77 pages, same 2 Low items (Large HTML 20, images larger than shown 8), 0 high, 100% phone-friendly, 384 images under 100 kB, avg response 190 ms (33 ms at 09:28 - browser busy, not the site).
