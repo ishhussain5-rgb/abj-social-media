@@ -2048,3 +2048,18 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   from the 3 Dec Google sync (closed 24/25/26/31 Dec, 1/2 Jan; 28 Dec open 08:00-18:00) - nothing to change. "Sync" pressed to
   pull today's GBP category change (in progress at 08:45). Plaky 8395657 -> Done. Same account also shows Cut and Edge Express
   (07791 290848, cutandedgexpress.co.uk, published), ABJ Accessories and "The SEO Hub" (both pending publish) - not touched.
+
+## 5 Dec 2026 09:15-09:45 (Ish: "action the lot ... bear in mind the SEO side"; then run the built-in scanner)
+- GSC 28-day page baseline saved: records/2026-12-05_gsc_pages_28d_baseline.txt (top: GBP link 84c pos 2.7, / 41c 6,469i pos
+  24.8, /media-walls 25c pos 17.3, media wall ideas guide 11c pos 9.3; most service pages pos 17-37).
+- Titles: page-1 pages with 0 clicks (/case-study-handleless-island-kitchen pos 6.2, Spalding 10.5, bespoke-vs-off-the-shelf 10.1,
+  /upholstery 10.8) already have clean titles and only 60-105 impressions -> NOT changed (no evidence, ranking risk). Plaky
+  8071020 Done.
+- Style pages (Shaker, Handleless, Walk-in, Sliding) and Under-stairs + Utility pages are live and in GSC -> 8094149, 8094150 Done.
+- AI search re-test already done 26-27 Nov; next with 15 Dec review -> 8152442 Done.
+- GBP services: grouped per category, all with descriptions, spot check "Custom kitchen cabinet construction" = No price ->
+  7994644 Done. Nothing edited.
+- GBP duplicate photos left to the 8 Dec scheduled run (has the photo details; deletion is irreversible).
+- Not done, reason: /bespoke-kitchens rebuild (needs Alex's price bands; restructuring a ranking page is a risk), case studies
+  (need locations OK), area-page local reviews (no real reviews naming those towns - won't invent), sitewide ABJ family footer
+  and fittings links (sitewide outbound links, no ranking gain - Ish to decide), YouTube reels (20 public uploads - Ish to OK).
