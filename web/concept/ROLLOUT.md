@@ -2079,3 +2079,19 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   - Still open in SEO programme: kitchens rebuild (needs price bands; restructuring a ranking page = risk), case studies (need
     locations OK), YouTube reels (20 public uploads), wardrobe pages growth (ongoing).
 - 5 Dec 09:36 fresh site health scan (Ish asked, all 5 areas): 97/100, 77 pages, same 2 Low items (Large HTML 20, images larger than shown 8), 0 high, 100% phone-friendly, 384 images under 100 kB, avg response 190 ms (33 ms at 09:28 - browser busy, not the site).
+
+## AI search re-test (5 Dec 2026 12:45-13:15, Ish asked; + Gemini, Claude, Perplexity, Copilot)
+- ChatGPT (temporary, Unpersonalized; 26 Nov -> 5 Dec): kitchens 1st -> 1st ("best overall"); media walls 1st -> 1st; wardrobes
+  1st -> 1st; sloping 1st -> 1st; cost: national only -> now quotes ABJ guide (compact from £2,500); showroom 2nd (after Wren) ->
+  same; finance 5th/6 -> 4th row (Wren, Wickes, B&Q ahead; says ABJ term 1 year, 50%, £6,000); Stamford missing -> missing (Fitted
+  Furniture Co, QKS, White Kitchen Co...); Huntingdon missing -> 6th/7 ("best slightly further afield"); any good: yes; guarantee:
+  STILL "10-year" (claims About, Offers, bedrooms, FAQ pages) - stale copies, live site checked 0 x 10-year across 74 URLs.
+- Gemini: default "Deeper analysis (4 Neon)" model answered without search - invented firms, ABJ missing, wrong address (Maskew
+  Ave) + "10-15 year" guarantee. Auto + "Search the web": kitchens 1st (27 Nov 4th), media walls 1st, wardrobes 1st, guarantee
+  correct (12 months; notes a third-party directory says 10 years = ThreeBestRated), Stamford missing.
+- Claude (incognito): Peterborough kitchens/media walls/wardrobes -> ABJ "worth a look for all three" first, but says "10-year
+  furniture guarantee on wardrobes"; asked directly -> 12 months from current FAQ (correct). Stamford + Huntingdon: ABJ missing.
+- Perplexity (Ish's account, saves to his history): kitchens ABJ listed first; Stamford missing; guarantee correct (quotes terms).
+- Copilot: needs Microsoft sign-in (not done). Bing AI Performance: 6 citations in 3 months (to 2 Dec).
+- Bing URL Submission 13:11: 12 URLs (/about-abj, /offers, /bespoke-bedrooms-abj, /faq-abj, /bespoke-wardrobes, /terms-and-conditions,
+  /aftercare, /bespoke-kitchens, /bespoke-storage-solutions, Stamford, Huntingdon, /) to refresh stale "10-year" copies.
