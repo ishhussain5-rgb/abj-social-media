@@ -57,6 +57,13 @@
   + 'html.pr-home #kc .ws>.w>.rv>i,html.pr-home #kc .ws>.w>.rv>span:first-child{display:none!important}'
   + '#kc .ws .pr-si{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,169,110,.6);color:#C9A96E;background:#0E1B1A;position:relative;z-index:1;margin-bottom:14px}'
   + '#kc .ws .pr-si svg{width:22px;height:22px}'
+  /* finishes as a second tab of "Everywhere else in your home" */
+  + '#kc .pr-finbox.pr-fin{padding:0!important;background:none!important}'
+  + '#kc .pr-tabs{display:flex;gap:26px;margin-top:14px}'
+  + '#kc .pr-tabs button{background:none;border:0;padding:4px 0;cursor:pointer;font:500 11px/1.4 "DM Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8a8f8d;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}'
+  + '#kc .pr-tabs button[aria-selected="true"]{color:#1B2321;border-bottom-color:#C9A96E}'
+  + '#kc .pr-tabs button:hover{color:#1B2321}'
+  + 'html.pr-fintab #kc .rooms-more button[data-d]{visibility:hidden}'
   /* e less scrolling (desktop) */
   + '@media (min-width:1025px){'
   +   'html.pr-home #kc .intro{padding-top:40px!important;padding-bottom:40px!important}'
@@ -125,7 +132,25 @@
     });
   }
 
+  /* finishes: move the strip into the "Everywhere else" section behind a second tab */
+  function mergeFinishes() {
+    var more = document.querySelector('#kc .rooms-more'), fin = document.querySelector('#kc section.pr-fin');
+    if (!more || !fin) return; var rail = more.querySelector('.rail'), h2 = more.querySelector('h2'), ul = fin.querySelector('ul');
+    if (!rail || !h2 || !ul) return;
+    var box = document.createElement('div'); box.className = 'pr-finbox pr-fin'; box.hidden = true; box.id = 'pr-finbox'; box.setAttribute('role', 'tabpanel');
+    box.appendChild(ul); rail.parentNode.insertBefore(box, rail.nextSibling); fin.parentNode.removeChild(fin);
+    rail.id = rail.id || 'pr-rail'; rail.setAttribute('role', 'tabpanel');
+    var tabs = document.createElement('div'); tabs.className = 'pr-tabs'; tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Show rooms or finishes');
+    tabs.innerHTML = '<button type="button" role="tab" aria-selected="true" aria-controls="' + rail.id + '">Rooms</button><button type="button" role="tab" aria-selected="false" aria-controls="pr-finbox">Finishes up close</button>';
+    h2.parentNode.insertBefore(tabs, h2.nextSibling);
+    var b = tabs.querySelectorAll('button');
+    function show(f) { b[0].setAttribute('aria-selected', !f); b[1].setAttribute('aria-selected', f); rail.hidden = f; box.hidden = !f; de.classList.toggle('pr-fintab', f);
+      if (f) [].forEach.call(box.querySelectorAll('.pr-r'), function (x) { x.classList.add('pr-in'); }); }
+    b[0].onclick = function () { show(false); }; b[1].onclick = function () { show(true); };
+  }
+
   ready(function () {
+    if (home) mergeFinishes();
     var hero = document.querySelector('#kc .hero'); if (hero && !hero.querySelector('.pr-scrim')) { var sc = document.createElement('div'); sc.className = 'pr-scrim'; hero.insertBefore(sc, hero.querySelector('.w')); }
     chips(); loops(); if (home) workshop();
     var ch = document.querySelector('#kc .chs'); if (ch) new MutationObserver(function () { chips(ch); }).observe(ch, { childList: true, subtree: true });
