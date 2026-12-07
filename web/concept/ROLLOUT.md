@@ -2179,3 +2179,18 @@ Backups abj_svc_bak '...-before-premium2-dev-20261207', '-premium2-cap-', '-prem
   400x500 webp 6-19 KB each (media/premium/finish), desktop 6 across (620 px section), phones swipe row.
 Checked at 1440 and 390 (iframes): no sideways scroll, hero video plays (wide/phone), no broken images, thank-you OK.
 - 17:00 scheduled re-check: all 70 live page ids 4/4 fetches carry abjc-small. Cursor fix fully live.
+
+## Premium round 3 on DEV (7 Dec 2026 ~17:30-18:15; Ish feedback on round 2)
+premium3.js @71e6970 on the same 6 DEV pages (backup tag premium3-dev-20261207). Homepage-only rules under html.pr-home.
+- Header over hero film: soft top shade (.pr-scrim), nav text 12 px -> clamp(12.5px,.74vw,15px) with faint shadow
+  (Ish on a 34" ultrawide at 100%: buttons too faint).
+- Chooser: the 10 buttons are an even grid (5 across desktop, 3 at <=1180, 2 on phones) with thin gold line icons.
+- Carousels: next on the last card goes back to the first, previous on the first goes to the end (capture-phase click
+  handler on button[data-d]; tested 873 -> 0 -> 873).
+- Workshop: Cut/Edge/Make/Fit text list hidden (icons added to the film's chapter bar instead); the 4 process steps keep
+  their gold circles with icons instead of numbers and one short line each (full text kept in data-full).
+- Less scrolling: finishes strip became a second tab ("Finishes up close") of "Everywhere else in your home"; section
+  spacing tightened; media capped to the screen height (rooms, Seven details film, featured project, rail cards, workshop
+  film, booking image); duplicate brochure band hidden (brochure link stays in the intro).
+  Homepage height 1440x900: 9,431 -> 7,736 px (10.5 -> 8.6 screens); 2560x1080: 10,590 -> ~8,500 px.
+- Checked 1440 + 390: no sideways scroll, no broken images, no console errors.
