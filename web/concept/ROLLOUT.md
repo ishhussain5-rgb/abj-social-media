@@ -2126,3 +2126,32 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
 - 15:51 test: homepage republished (Tilda replied OK) but 30 s later no server had it: srv7/8/15 = 14:53:35 copy,
   srv3/5/13/22 = 14:27:56 copy. Tilda's publish pipeline appears stalled since ~14:56; no public status notice found.
   No client-side workaround: every script the old copy loads is pinned to a commit. Waiting on Tilda; 17:00 re-check.
+
+## Premium preview on DEV (7 Dec 2026; Ish: "do this from 1-6 in dev, i want to see it")
+DEV pages: home 350369803, kitchens 352648603, wardrobes 352674603, bedrooms 352674703, media walls 352685103
+(backups abj_svc_bak 'dev-<pid>-<rec>-before-premium-dev-20261207' and '...-before-premium-pin2-20261207').
+1. Grade: 56 still photos used by those 5 pages re-graded with premium/grade.py (partial grey-world white balance to warm
+   neutral, half-way exposure normalisation, soft S-curve, shadows toned to #16302C, highlights to cream, -5% saturation,
+   blues -12%), saved as media/premium/<path with _> @5294066, URLs swapped in the DEV page code. Video posters NOT graded
+   (poster/video colour would jump). The 3 Tilda-hosted handleless-island photos on home are not graded yet.
+2. Calm (premium.js): desktop January strip becomes a small corner card (bottom-right, serif line, underlined link);
+   snow button smaller/quieter and hidden while the cookie notice shows.
+3. Motion (premium.js): cross-document View Transitions (header pinned, 0.28 s out / 0.42 s in) between the 5 DEV pages;
+   reveal + slow photo settle below the first screen (IntersectionObserver, never on hero/header/menu/forms/chooser);
+   smooth anchor scroll; speculation-rules PREFETCH on hover (no prerender, so analytics/pixel don't fire early).
+   All off for prefers-reduced-motion.
+4. Type: text-wrap balance on headings, pretty on paragraphs, kerning + smoothing. Old-style figures tried and dropped
+   (Cormorant 1/0 read as i/o in "100+").
+5. Craft: workshop film (cut/edge/make/fit) already there; added under step 02 a small real 3D design visual (grey Shaker,
+   from /3d-designs, lazy) + "See real 3D designs" link. Team section NOT built: needs staff OK for names/photos.
+6. Wording: home copy already calm (only the January strip and finance lines are offer-like; finance text is regulatory).
+- premium.js @e53791c. Checked: desktop 1536 (22 graded imgs on home, 0 broken, no console errors, no sideways scroll),
+  home -> kitchens DEV transition works, phone 390 in an iframe (no sideways scroll).
+
+## Snow button vs phone bar fix (7 Dec 2026)
+- Found while testing: on phones the ❄ button sat over the "Call" button of the Call/WhatsApp/Book bar (live since 14:29).
+  snow.js @e53791c: button bottom offset follows the top of .mbar / #abj-dl.on when they sit under its corner.
+- Site HEAD pin f1ff8c1 -> e53791c (backup abj_home_bak 'sitehead-before-snowpin-20261207'); DEV home checked at 390
+  (button above the January band), then 70 live pages republished one by one (publishing healthy again by ~16:40).
+- Result 16:55: 70/70 published with 0 retries; sweep 4/4 fetches on every live page carry abjc-small (cursor) and
+  snow.js @e53791c, so the earlier Tilda server sync problem is cleared.
