@@ -62,6 +62,7 @@
   + '#kc .pr-tabs button[aria-selected="true"]{color:#1B2321;border-bottom-color:#C9A96E}'
   + '#kc .pr-tabs button:hover{color:#1B2321}'
   + 'html.pr-fintab #kc .rooms-more button[data-d]{visibility:hidden}#kc .rooms-more .rail[hidden],#kc .pr-finbox[hidden]{display:none!important}'
+  + 'html.pr-home #kc .brc{display:none!important}'
   /* e less scrolling (desktop) */
   + '@media (min-width:1025px){'
   +   'html.pr-home #kc .intro{padding-top:40px!important;padding-bottom:40px!important}'
@@ -82,7 +83,6 @@
   +   'html.pr-home #kc .ws>.w{padding-top:36px!important;padding-bottom:44px!important}'
   +   'html.pr-home #kc .rvw{padding-top:64px!important;padding-bottom:64px!important}'
   +   'html.pr-home #kc .gd{padding-bottom:56px!important}'
-  +   'html.pr-home #kc .brc{display:none!important}'
   +   'html.pr-home #kc .bk>figure,html.pr-home #kc .bk>figure img{height:clamp(440px,60vh,600px)!important;min-height:0!important;object-fit:cover}'
   +   'html.pr-home #kc .bk>.t{min-height:0!important;padding-top:32px!important;padding-bottom:32px!important}'
   +   'html.pr-home #kc .bk>.t>*{margin-top:0}html.pr-home #kc .bk>.t p.fin{max-width:none!important;margin-top:18px!important}'
