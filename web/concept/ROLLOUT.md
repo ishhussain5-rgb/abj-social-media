@@ -2199,3 +2199,8 @@ premium3.js @71e6970 on the same 6 DEV pages (backup tag premium3-dev-20261207).
   edged panels, stacked panels, finished kitchen) with slow alternating zoom + 0.6 s cross-fades, graded; Cehisa
   edgebander segment and handheld shake gone. aria-label updated. Scroll motion calmed (premium3 @bc3bf7e): 8 px lift,
   0.6 s fade, no slow photo zoom, 0.35 s image fade. Backups 'ws-calm-dev-20261207', 'premium3-pin2-20261207'.
+- 7 Dec ~18:35 (Ish: workshop frames "let the side down"): DEV home workshop band now plays films/premium/abj-rooms-reel.mp4
+  @6f7bc84 (12.3 s, 0.97 MB, 1280x720): walnut loft bedroom (bedrooms-A), hidden drinks cabinet reveal (storage-A),
+  LED-framed media wall (mediawalls-A), living room media wall + fire (decors-A); 3.6 s each, 0.7 s cross-fades, same grade
+  as the hero. None of these rooms appear elsewhere on the homepage. Cut/Edge/Make/Fit chapter bar hidden (premium3
+  @6f7bc84 on DEV home). aria-label updated. Backup 'ws-reel-dev-20261207'.
