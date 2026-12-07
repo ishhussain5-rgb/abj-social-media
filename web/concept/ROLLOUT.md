@@ -2178,3 +2178,4 @@ Backups abj_svc_bak '...-before-premium2-dev-20261207', '-premium2-cap-', '-prem
   homepage (timber slats, painted Shaker, glazed doors, wood-grain sliding, lit display, handleless media unit),
   400x500 webp 6-19 KB each (media/premium/finish), desktop 6 across (620 px section), phones swipe row.
 Checked at 1440 and 390 (iframes): no sideways scroll, hero video plays (wide/phone), no broken images, thank-you OK.
+- 17:00 scheduled re-check: all 70 live page ids 4/4 fetches carry abjc-small. Cursor fix fully live.
