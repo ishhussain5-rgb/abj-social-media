@@ -153,6 +153,18 @@
 
     document.body.appendChild(cvs); document.body.appendChild(btn);
     size();
+    /* keep the button clear of anything docked at the bottom (phone Call/WhatsApp/Book bar, January notice band) */
+    function place() {
+      var top = window.innerHeight;
+      [].forEach.call(document.querySelectorAll('.mbar,#abj-dl.on'), function (el) {
+        var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+        if (!r.height || cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) return;
+        if (r.left < 70 && r.top > window.innerHeight - 240 && r.top < top) top = r.top;   /* only things under the button's corner */
+      });
+      var gap = window.innerHeight - top;
+      btn.style.bottom = (gap > 0 ? gap + 10 : 14) + 'px';
+    }
+    place(); setInterval(place, 800); window.addEventListener('resize', place, { passive: true });
     window.addEventListener('resize', function () { size(); }, { passive: true });
     window.addEventListener('mousemove', function (e) { mouseX = e.clientX; mouseY = e.clientY; }, { passive: true });
     document.addEventListener('mouseleave', function () { mouseX = mouseY = -1e4; });

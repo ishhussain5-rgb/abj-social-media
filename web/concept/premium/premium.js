@@ -37,7 +37,7 @@
   + 'html.pr-m .pr-z img{transform:scale(1.06);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}'
   + 'html.pr-m .pr-z.pr-in img{transform:scale(1)}'
   /* 2 calm */
-  + 'button[aria-label$="snow off"],button[aria-label$="snow on"]{width:30px!important;height:30px!important;font-size:14px!important;left:18px!important;bottom:18px!important;opacity:.5!important;box-shadow:none!important;border-color:rgba(201,169,110,.35)!important}'
+  + 'button[aria-label$="snow off"],button[aria-label$="snow on"]{width:30px!important;height:30px!important;font-size:14px!important;opacity:.5!important;box-shadow:none!important;border-color:rgba(201,169,110,.35)!important}'
   + 'button[aria-label$="snow off"]:hover,button[aria-label$="snow on"]:hover{opacity:1!important}'
   + 'html.pr-ck button[aria-label$="snow off"],html.pr-ck button[aria-label$="snow on"]{opacity:0!important;pointer-events:none}'
   + '@media (min-width:1025px){'
