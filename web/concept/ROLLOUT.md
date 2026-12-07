@@ -2095,3 +2095,18 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
 - Copilot: needs Microsoft sign-in (not done). Bing AI Performance: 6 citations in 3 months (to 2 Dec).
 - Bing URL Submission 13:11: 12 URLs (/about-abj, /offers, /bespoke-bedrooms-abj, /faq-abj, /bespoke-wardrobes, /terms-and-conditions,
   /aftercare, /bespoke-kitchens, /bespoke-storage-solutions, Stamford, Huntingdon, /) to refresh stale "10-year" copies.
+
+## Snowfall effect (7 Dec 2026; Ish: "can i get the snowfall effect on the website please and make it super cool", then "please make live")
+- snow.js @f1ff8c1: canvas overlay (pointer-events none, z 9990), 3 layers (soft dots + spinning 6-arm crystals with dark
+  halo so they read on cream), wind + cursor swirl + scroll lift, pauses in hidden tabs, phones max 70 flakes, starts 1.5 s
+  after load + idle (no LCP/CLS effect, no text/DOM content for SEO). Season 1 Dec - 6 Jan only; ?snow=1 / ?snow=0;
+  off for prefers-reduced-motion, /abj-site-health*, /bookingform. Bottom-left ❄ toggle (localStorage abjSnowOff,
+  gtag 'snow_toggle').
+- 7 Dec: also checked earlier the same day by injecting it into the live homepage in Chrome only (Apple Maps check: still In Review).
+- DEV first: /home-dev-r7m3k (350369803 rec 5643988903) script appended (backup abj_svc_bak 'dev-350369803-5643988903-before-snow-dev-20261207'). Ish approved.
+- Live: site HEAD 40,121 -> 40,313 chars (backup IndexedDB abj_home_bak/b 'sitehead-before-snow-20261207'), one deferred
+  script line at the end. Homepage published + checked first, then the other 69 live ids one by one (no "Publish all").
+- Undo: delete the two "ABJ snowfall" lines at the end of Site settings > Insert code > HTML code for the HEAD, republish pages.
+- Result: 70/70 published, 0 errors. Cache-busted sweep: all 70 live page ids (69 sitemap + 404) load snow.js @f1ff8c1.
+  /media-walls: flakes over the hero, no sideways scroll; /bookingform: script present but no snow (skipped by design);
+  no console errors. Plain URLs switch over within Cloudflare's 10-minute HTML cache.
