@@ -63,6 +63,8 @@
   + '#kc .pr-tabs button:hover{color:#1B2321}'
   + 'html.pr-fintab #kc .rooms-more button[data-d]{visibility:hidden}#kc .rooms-more .rail[hidden],#kc .pr-finbox[hidden]{display:none!important}'
   + 'html.pr-home #kc .brc{display:none!important}'
+  /* workshop band now shows a finished-rooms reel: no Cut/Edge/Make/Fit chapter bar */
+  + 'html.pr-home #kc .ws .b2c,html.pr-home #kc .ws .b2v [class*="prog"],html.pr-home #kc .ws .b2v [class*="bar"]{display:none!important}'
   /* calmer motion (Ish: too much jitter): small lift, quicker fade, no slow photo zoom */
   + 'html.pr-m .pr-r{transform:translateY(8px)!important;transition:opacity .6s ease var(--pr-d,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--pr-d,0s)!important}'
   + 'html.pr-m .pr-r.pr-in{transform:none!important}'
