@@ -2194,3 +2194,8 @@ premium3.js @71e6970 on the same 6 DEV pages (backup tag premium3-dev-20261207).
   film, booking image); duplicate brochure band hidden (brochure link stays in the intro).
   Homepage height 1440x900: 9,431 -> 7,736 px (10.5 -> 8.6 screens); 2560x1080: 10,590 -> ~8,500 px.
 - Checked 1440 + 390: no sideways scroll, no broken images, no console errors.
+- 7 Dec ~18:20 (Ish: "a lot of jitter", black machine image not website-worthy): workshop film replaced on DEV home by
+  films/premium/abj-workshop-calm.mp4 @bc3bf7e (11.8 s, 0.9 MB): 4 steady frames from the board-to-home film (CNC sheet,
+  edged panels, stacked panels, finished kitchen) with slow alternating zoom + 0.6 s cross-fades, graded; Cehisa
+  edgebander segment and handheld shake gone. aria-label updated. Scroll motion calmed (premium3 @bc3bf7e): 8 px lift,
+  0.6 s fade, no slow photo zoom, 0.35 s image fade. Backups 'ws-calm-dev-20261207', 'premium3-pin2-20261207'.
