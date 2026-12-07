@@ -2110,3 +2110,11 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
 - Result: 70/70 published, 0 errors. Cache-busted sweep: all 70 live page ids (69 sitemap + 404) load snow.js @f1ff8c1.
   /media-walls: flakes over the hero, no sideways scroll; /bookingform: script present but no snow (skipped by design);
   no console errors. Plain URLs switch over within Cloudflare's 10-minute HTML cache.
+
+## Desktop cursor: smaller ring on buttons (7 Dec 2026; Ish: "the mouse cursor circle on the desktop is too large, it covers the whole button")
+- Link/button hover state was a 58px gold-tinted disc that hid short button labels. Now a 26px unfilled gold ring
+  (1.5px) with the centre dot kept visible. "View" disc on photos unchanged.
+- Live via site HEAD override `<style id="abjc-small">` (higher specificity than the per-page ABJ CURSOR blocks), so no
+  page blocks edited. HEAD 40,313 -> 40,626 (backup abj_home_bak 'sitehead-before-cursorsmall-20261207').
+  cursor.html updated to match for any new pages. DEV home checked first (26px, transparent, dot visible), then 70 live
+  ids republished one by one. Undo: delete the abjc-small lines from the site HEAD and republish.
