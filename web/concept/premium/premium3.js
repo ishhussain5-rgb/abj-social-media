@@ -63,6 +63,11 @@
   + '#kc .pr-tabs button:hover{color:#1B2321}'
   + 'html.pr-fintab #kc .rooms-more button[data-d]{visibility:hidden}#kc .rooms-more .rail[hidden],#kc .pr-finbox[hidden]{display:none!important}'
   + 'html.pr-home #kc .brc{display:none!important}'
+  /* calmer motion (Ish: too much jitter): small lift, quicker fade, no slow photo zoom */
+  + 'html.pr-m .pr-r{transform:translateY(8px)!important;transition:opacity .6s ease var(--pr-d,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--pr-d,0s)!important}'
+  + 'html.pr-m .pr-r.pr-in{transform:none!important}'
+  + 'html.pr-m .pr-z img,html.pr-m .pr-z.pr-in img{transform:none!important;transition:none!important}'
+  + 'html.pr-m img.pr-fade{transition:opacity .35s ease!important}'
   /* e less scrolling (desktop) */
   + '@media (min-width:1025px){'
   +   'html.pr-home #kc .intro{padding-top:40px!important;padding-bottom:40px!important}'
