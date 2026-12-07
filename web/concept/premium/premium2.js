@@ -1,7 +1,7 @@
 /* ABJ PREMIUM round 2 (7 Dec 2026, DEV preview). Loaded after premium.js. SEO-neutral: no text is removed or hidden
    from the page code; the new finishes strip and thank-you steps are additions.
    2 reviews one at a time (homepage .rvw)      3 blur-up placeholders for graded photos (all pages)
-   4 link/button details + gold keyboard focus  6 thank-you "what happens next" (booking page; preview with ?thanks=1)
+   4 link/button details + gold keyboard focus  6 thank-you: what to have ready + showroom invite (booking page; preview with ?thanks=1; next steps already in its left panel)
    7 finishes strip after "Everywhere else in your home" (homepage)
    Off/instant for prefers-reduced-motion. Undo: remove the script tag. */
 (function () {
@@ -19,12 +19,14 @@
   + '#kc .bt{transition:background-color .35s,color .35s,box-shadow .45s cubic-bezier(.2,.7,.2,1)}'
   + '#kc .bt:hover{box-shadow:inset 0 0 0 1px #C9A96E,0 10px 30px rgba(14,27,26,.18)}'
   + '#kc a:focus-visible,#kc button:focus-visible,#kc summary:focus-visible,#kc input:focus-visible,#kc select:focus-visible,#kc textarea:focus-visible{outline:1px solid #C9A96E!important;outline-offset:4px!important;box-shadow:none}'
+  + '#kc h1,#kc h2,#kc h3,#kc .ws strong{font-variant-numeric:lining-nums proportional-nums}'
   /* 3 blur-up */
   + 'img.pr-lq{background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#16302C}'
   + 'html.pr-m img.pr-fade{opacity:0;transition:opacity .9s ease}html.pr-m img.pr-fade.pr-ld{opacity:1}'
   /* 2 reviews */
   + '#kc .rvw.pr-one .rvg{display:grid!important;grid-template-columns:1fr!important;overflow:visible!important;gap:0!important;max-width:980px}'
   + '#kc .rvw.pr-one .rvg>figure{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s;border:0!important;padding:0!important;margin:0!important;width:auto!important;max-width:none!important}'
+  + '#kc .rvw.pr-one .rvg>figure{display:block!important;min-height:0!important;height:auto!important}#kc .rvw.pr-one .rvg>figure>div{min-height:0!important}'
   + '#kc .rvw.pr-one .rvg>figure.cur{opacity:1;visibility:visible;transition:opacity .9s ease .25s,visibility 0s}'
   + '#kc .rvw.pr-one blockquote{font:italic 400 clamp(22px,2.6vw,34px)/1.35 "Cormorant Garamond",Georgia,serif!important;letter-spacing:-.005em;margin:14px 0 22px!important}'
   + '#kc .rvw.pr-one figcaption{font-size:11px;letter-spacing:.18em;text-transform:uppercase}'
@@ -58,7 +60,7 @@
   + '#abj-ok .pr-next span{display:block;font-size:13.5px;line-height:1.55;opacity:.85}'
   + '#abj-ok .pr-ready{margin:22px 0 0;padding:16px 18px;border:1px solid rgba(201,169,110,.35);font-size:13.5px;line-height:1.6;text-align:left}'
   + '#abj-ok .pr-ready b{font-weight:600}'
-  + '#abj-ok .pr-show{margin:14px 0 22px;font-size:13px;opacity:.8;text-align:left}'
+  + '#abj-ok .pr-show{margin:14px 0 22px;font-size:13px;opacity:.85;text-align:left}#abj-ok .pr-show a{color:inherit;border-bottom:1px solid #C9A96E;text-decoration:none;white-space:nowrap}'
   + '@media (max-width:760px){#abj-ok .pr-next{grid-template-columns:1fr;gap:14px}}';
   var st = document.createElement('style'); st.id = 'abj-premium2-css'; st.textContent = css; document.head.appendChild(st);
 
@@ -137,15 +139,12 @@
 
   /* 6 thank-you: what happens next, what to have ready, showroom. ?thanks=1 shows a preview without sending anything */
   function thanks() {
-    var ok = document.getElementById('abj-ok'); if (!ok || ok.querySelector('.pr-next')) return;
+    var ok = document.getElementById('abj-ok'); if (!ok || ok.querySelector('.pr-ready')) return;
     var p = ok.querySelector('p');
-    var next = el('ol', 'pr-next',
-      '<li><b>We call you</b><span>Usually within 2 hours, Monday to Friday, to find a time that suits you.</span></li>' +
-      '<li><b>Your design visit</b><span>A surveyor measures your room, talks through how you live, brings door swatches and gives you a rough idea of cost.</span></li>' +
-      '<li><b>Your 3D design &amp; quote</b><span>Our designers draw your room in 3D and give you the full price, including fitting, before anything is made.</span></li>');
     var ready = el('p', 'pr-ready', '<b>Helpful to have ready:</b> a few photos of the room, rough measurements if you have them, and any pictures of styles you like.');
-    var show = el('p', 'pr-show', 'Prefer to see finishes first? Our showroom at 3 Brassey Close, Peterborough is open Monday to Friday 8am–6pm and Saturday 10am–2pm.');
-    if (p) { p.parentNode.insertBefore(next, p.nextSibling); next.parentNode.insertBefore(ready, next.nextSibling); ready.parentNode.insertBefore(show, ready.nextSibling); }
+    var show = el('p', 'pr-show', 'Prefer to see finishes first? Our showroom at 3 Brassey Close, Peterborough is open Monday to Friday 8am–6pm and Saturday 10am–2pm. ' +
+      '<a href="https://maps.google.com/?q=ABJ+Kitchens+%26+Bedrooms,+3+Brassey+Close,+Peterborough+PE1+2AZ" target="_blank" rel="noopener">Get directions</a>');
+    if (p) { p.parentNode.insertBefore(ready, p.nextSibling); ready.parentNode.insertBefore(show, ready.nextSibling); }
     if (/[?&]thanks=1/.test(location.search)) {
       var bf = document.getElementById('kc-bf'), nm = document.getElementById('abj-okname'), ph = document.getElementById('abj-okphone');
       if (nm) nm.textContent = 'Ish'; if (ph) ph.textContent = '07700 900123';
