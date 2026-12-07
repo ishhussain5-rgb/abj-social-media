@@ -2118,3 +2118,8 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   page blocks edited. HEAD 40,313 -> 40,626 (backup abj_home_bak 'sitehead-before-cursorsmall-20261207').
   cursor.html updated to match for any new pages. DEV home checked first (26px, transparent, dot visible), then 70 live
   ids republished one by one. Undo: delete the abjc-small lines from the site HEAD and republish.
+- Propagation problem (Tilda side): the 14:53-14:56 publish run got "Temporary page publishing error" on 14 pages (retried OK),
+  but Tilda's origin servers are out of sync: by x-tilda-server, e.g. srv6/13/22 still serve the 14:29 copy (snow, old
+  cursor) while srv8/15 serve the new one. A slower full re-run 15:25-15:32 (70/70 accepted, 6 retries) only reached some
+  servers (one 15:28 copy seen on srv15). 15:35 sweep: every page mixed (0-3 of 4 fetches new). Not Cloudflare
+  (cf-cache-status MISS on cache-busted fetches). Fix itself is correct; waiting for Tilda to sync, re-check scheduled 17:00.
