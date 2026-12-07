@@ -2204,3 +2204,4 @@ premium3.js @71e6970 on the same 6 DEV pages (backup tag premium3-dev-20261207).
   LED-framed media wall (mediawalls-A), living room media wall + fire (decors-A); 3.6 s each, 0.7 s cross-fades, same grade
   as the hero. None of these rooms appear elsewhere on the homepage. Cut/Edge/Make/Fit chapter bar hidden (premium3
   @6f7bc84 on DEV home). aria-label updated. Backup 'ws-reel-dev-20261207'.
+- 7 Dec ~18:05 (Ish: bedroom clip "boring dull"): reel replaced by films/premium/abj-rooms-reel2.mp4 @c269241 (11.6 s, 1.19 MB, 1440x810): slow Ken Burns over 4 graded stills not used elsewhere on the homepage - dark slatted bedroom with garden view, skylight kitchen-diner (Kings Road dining), oak walk-in wardrobe, skylight handleless kitchen (same kitchen as the Kitchens tile but a different photo). Backup 'ws-reel2-dev-20261207'.
