@@ -50,7 +50,7 @@
   + '#kc .pr-fin figcaption{margin-top:12px;font:italic 400 18px/1.25 "Cormorant Garamond",Georgia,serif;color:#1B2321}'
   + '#kc .pr-fin figcaption small{display:block;margin-top:4px;font:500 10.5px/1.4 "DM Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8a8f8d}'
   + '@media (max-width:900px){#kc .pr-fin .pr-fhd{display:block}#kc .pr-fin .sub{margin-top:12px}'
-  +   '#kc .pr-fin ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}'
+  +   '#kc .pr-fin ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}#kc .pr-fin li:last-child{margin-right:20px}'
   +   '#kc .pr-fin ul::-webkit-scrollbar{display:none}#kc .pr-fin li{flex:0 0 42%;scroll-snap-align:start}}'
   /* 6 thank-you */
   + '#abj-ok .pr-next{margin:28px 0 6px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:n;text-align:left}'
