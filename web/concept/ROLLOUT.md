@@ -2155,3 +2155,26 @@ DEV pages: home 350369803, kitchens 352648603, wardrobes 352674603, bedrooms 352
   (button above the January band), then 70 live pages republished one by one (publishing healthy again by ~16:40).
 - Result 16:55: 70/70 published with 0 retries; sweep 4/4 fetches on every live page carry abjc-small (cursor) and
   snow.js @e53791c, so the earlier Tilda server sync problem is cleared.
+
+## Premium round 2 on DEV (7 Dec 2026 ~17:00-17:40; Ish: "lets build all 7 into the dev homepage")
+DEV home 350369803 + kitchens/wardrobes/bedrooms/media walls DEV + booking DEV 354003303 (premium.js + premium2.js @94c60d5).
+Backups abj_svc_bak '...-before-premium2-dev-20261207', '-premium2-cap-', '-premium2-pin2-', '-premium2-pin3-'.
+1 Hero: one continuous shot (sage Shaker kitchen pan, media/abj-kitchens-A-wide.mp4 @5d51ed1) graded with ffmpeg eq +
+  colorbalance, seamless 11 s loop (last second cross-faded into the first), wide 1600x900 1.41 MB, phone 720x1280 0.89 MB,
+  posters 1600 + 720 (hero/premium @7a9ec67). Caption "Sage Shaker kitchen" (span.cap + data-caps).
+2 Reviews: the 3 Google quotes shown one at a time (large Cormorant italic, 7 s cross-fade, gold progress lines to switch,
+  pause on hover/focus, no auto-advance for reduced motion). All 3 stay in the page code. Headings now lining figures
+  ("100+" no longer reads as "ioo+" in Cormorant).
+3 Blur-up: 24 px placeholders (premium/lqip.json, 64 images, 17 KB) behind graded photos and the hero poster that are
+  not loaded yet, then a 0.9 s fade in.
+4 Details: .lnk underline draws in gold on hover + small arrow; buttons get a gold edge + soft shadow on hover; gold 1 px
+  keyboard focus ring on links/buttons/fields.
+5 Crops: audited; each section already uses one shape (rooms 4 tall tiles, "everywhere else" 3:4, featured 1:1); new
+  strip uses 4:5. No change needed.
+6 Thank-you (booking DEV, preview ?thanks=1): "Helpful to have ready" box + showroom hours with Get directions link.
+  The 3 next steps already sit in the page's left panel, so not repeated. Branded confirmation email not done
+  (web3forms free plan; check a free option first).
+7 Finishes strip after "Everywhere else in your home": 6 close-ups cropped from graded job photos not otherwise on the
+  homepage (timber slats, painted Shaker, glazed doors, wood-grain sliding, lit display, handleless media unit),
+  400x500 webp 6-19 KB each (media/premium/finish), desktop 6 across (620 px section), phones swipe row.
+Checked at 1440 and 390 (iframes): no sideways scroll, hero video plays (wide/phone), no broken images, thank-you OK.
