@@ -16,6 +16,11 @@
   + '#kc p,#kc li,#kc figcaption{text-wrap:pretty}'
   + '#kc .ws strong,#kc [class*="stat"]{font-variant-numeric:lining-nums proportional-nums}'
   + '#kc{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}'
+  /* 5 craft: real 3D design visual under step 02 */
+  + '#kc .pr-3d{display:inline-flex;align-items:center;gap:12px;margin-top:14px;color:#F3EEE6;text-decoration:none;font-size:11px;letter-spacing:.16em;text-transform:uppercase}'
+  + '#kc .pr-3d img{width:84px;height:52px;object-fit:cover;border:1px solid rgba(201,169,110,.45);border-radius:2px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}'
+  + '#kc .pr-3d span{border-bottom:1px solid #C9A96E;padding-bottom:3px}'
+  + '#kc .pr-3d:hover img{transform:scale(1.06)}#kc .pr-3d:hover span{color:#C9A96E}'
   /* 3 motion */
   + '@media (prefers-reduced-motion:no-preference){'
   +   '@view-transition{navigation:auto}'
