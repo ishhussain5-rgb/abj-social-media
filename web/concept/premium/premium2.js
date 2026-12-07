@@ -36,8 +36,8 @@
   + '#kc .rvw.pr-hold .pr-dots button.cur::after{width:100%;transition:none}'
   /* 7 finishes */
   + '#kc .pr-fin{padding:clamp(56px,7vw,96px) 0;background:#F3EEE6}'
-  + '#kc .pr-fin .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(22px,3vw,36px)}'
-  + '#kc .pr-fin h2{margin:14px 0 0}'
+  + '#kc .pr-fin .pr-fhd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(22px,3vw,36px)}'
+  + '#kc .pr-fin h2{margin:16px 0 0}'
   + '#kc .pr-fin .sub{max-width:360px;margin:0;color:#5a615f;font-size:15px;line-height:1.6}'
   + '#kc .pr-fin ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.2vw,18px)}'
   + '#kc .pr-fin li{margin:0}'
@@ -47,7 +47,7 @@
   + '#kc .pr-fin li:hover img{transform:scale(1.07)}'
   + '#kc .pr-fin figcaption{margin-top:12px;font:italic 400 18px/1.25 "Cormorant Garamond",Georgia,serif;color:#1B2321}'
   + '#kc .pr-fin figcaption small{display:block;margin-top:4px;font:500 10.5px/1.4 "DM Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8a8f8d}'
-  + '@media (max-width:900px){#kc .pr-fin .hd{display:block}#kc .pr-fin .sub{margin-top:12px}'
+  + '@media (max-width:900px){#kc .pr-fin .pr-fhd{display:block}#kc .pr-fin .sub{margin-top:12px}'
   +   '#kc .pr-fin ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}'
   +   '#kc .pr-fin ul::-webkit-scrollbar{display:none}#kc .pr-fin li{flex:0 0 42%;scroll-snap-align:start}}'
   /* 6 thank-you */
@@ -119,8 +119,8 @@
       return '<li><figure><div class="ph"><img src="' + CDN + 'media/premium/finish/' + x[0] + '" alt="' + x[3] + '" width="400" height="500" loading="lazy" decoding="async"></div>' +
         '<figcaption>' + x[1] + '<small>' + x[2] + '</small></figcaption></figure></li>';
     }).join('');
-    var s = el('section', 'pr-fin', '<div class="w"><div class="hd"><div><span class="kick">Finishes up close</span><h2>The details you’ll touch every day</h2></div>' +
-      '<p class="sub">Doors, panels and lighting from rooms we have made and fitted. See and feel them in our showroom at Brassey Close.</p></div><ul>' + li + '</ul></div>');
+    var s = el('section', 'pr-fin', '<div class="w pr-fhd"><div><span class="kick">Finishes up close</span><h2>The details you’ll touch every day</h2></div>' +
+      '<p class="sub">Doors, panels and lighting from rooms we have made and fitted. See and feel them in our showroom at Brassey Close.</p></div><div class="w"><ul>' + li + '</ul></div>');
     s.setAttribute('aria-label', 'Finishes up close');
     after.parentNode.insertBefore(s, after.nextSibling);
     blur(s);
