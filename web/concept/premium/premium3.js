@@ -63,7 +63,7 @@
   + '#kc .pr-tabs button{background:none;border:0;padding:4px 0;cursor:pointer;font:500 11px/1.4 "DM Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8a8f8d;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}'
   + '#kc .pr-tabs button[aria-selected="true"]{color:#1B2321;border-bottom-color:#C9A96E}'
   + '#kc .pr-tabs button:hover{color:#1B2321}'
-  + 'html.pr-fintab #kc .rooms-more button[data-d]{visibility:hidden}'
+  + 'html.pr-fintab #kc .rooms-more button[data-d]{visibility:hidden}#kc .rooms-more .rail[hidden],#kc .pr-finbox[hidden]{display:none!important}'
   /* e less scrolling (desktop) */
   + '@media (min-width:1025px){'
   +   'html.pr-home #kc .intro{padding-top:40px!important;padding-bottom:40px!important}'
