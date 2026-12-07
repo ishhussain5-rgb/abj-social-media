@@ -2123,3 +2123,6 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   cursor) while srv8/15 serve the new one. A slower full re-run 15:25-15:32 (70/70 accepted, 6 retries) only reached some
   servers (one 15:28 copy seen on srv15). 15:35 sweep: every page mixed (0-3 of 4 fetches new). Not Cloudflare
   (cf-cache-status MISS on cache-busted fetches). Fix itself is correct; waiting for Tilda to sync, re-check scheduled 17:00.
+- 15:51 test: homepage republished (Tilda replied OK) but 30 s later no server had it: srv7/8/15 = 14:53:35 copy,
+  srv3/5/13/22 = 14:27:56 copy. Tilda's publish pipeline appears stalled since ~14:56; no public status notice found.
+  No client-side workaround: every script the old copy loads is pinned to a commit. Waiting on Tilda; 17:00 re-check.
