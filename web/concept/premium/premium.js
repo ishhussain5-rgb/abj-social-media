@@ -3,7 +3,7 @@
    2 calm: one notice at a time; January strip becomes a small corner card on desktop; quieter snow button.
    3 motion: smooth page-to-page cross-fade (View Transitions, header stays put), gentle reveal + slow settle of photos
      as they scroll into view, smooth anchor scrolling, next page fetched on hover (prefetch only, no prerender).
-   4 type: balanced headings, no lone last words, old-style figures in Cormorant, kerning on.
+   4 type: balanced headings, no lone last words, kerning + smoothing on (lining figures kept: Cormorant old-style 1/0 read as i/o).
    Everything is off for prefers-reduced-motion except the typography. Undo: remove the script tag. */
 (function () {
   if (window.__abjPremium) return; window.__abjPremium = 1;
@@ -14,7 +14,7 @@
   /* 4 typography */
   + '#kc h1,#kc h2,#kc h3,#kc h4{text-wrap:balance;font-kerning:normal;text-rendering:optimizeLegibility}'
   + '#kc p,#kc li,#kc figcaption{text-wrap:pretty}'
-  + '#kc .pr-on{font-variant-numeric:oldstyle-nums proportional-nums;font-feature-settings:"onum" 1,"pnum" 1}'
+  + '#kc .ws strong,#kc [class*="stat"]{font-variant-numeric:lining-nums proportional-nums}'
   + '#kc{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}'
   /* 3 motion */
   + '@media (prefers-reduced-motion:no-preference){'
@@ -49,12 +49,6 @@
   function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
   ready(function () {
     var kc = document.getElementById('kc'); if (!kc) return;
-
-    /* 4 old-style figures wherever Cormorant is used */
-    [].forEach.call(kc.querySelectorAll('h1,h2,h3,h4,strong,b,span,div,p'), function (el) {
-      if (el.children.length > 3 || !/\d/.test(el.textContent)) return;
-      if (/Cormorant/i.test(getComputedStyle(el).fontFamily)) el.classList.add('pr-on');
-    });
 
     /* 2 one notice at a time: cookie notice showing -> hide the snow button (the strip already hides itself) */
     function ck() { var c = document.getElementById('abj-ck'); de.classList.toggle('pr-ck', !!(c && c.offsetParent)); }
