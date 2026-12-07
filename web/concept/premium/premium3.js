@@ -63,8 +63,8 @@
   +   'html.pr-home #kc .chs{padding-top:48px!important;padding-bottom:48px!important}'
   +   'html.pr-home #kc .rooms:not(.rooms-more) .pan{height:clamp(420px,56vh,600px)!important}'
   +   'html.pr-home #kc .rooms:not(.rooms-more) .pan>a,html.pr-home #kc .rooms:not(.rooms-more) .pan img{height:100%!important}'
-  +   'html.pr-home #kc .csv .pl video{height:clamp(420px,58vh,620px)!important;width:auto!important}'
-  +   'html.pr-home #kc .csv .pl{width:auto!important}'
+  +   'html.pr-home #kc .csv .pl{height:clamp(420px,56vh,600px)!important;width:auto!important;aspect-ratio:9/16;justify-self:center}'
+  +   'html.pr-home #kc .csv .pl video{height:100%!important;width:100%!important}'
   +   'html.pr-home #kc .fp figure.big,html.pr-home #kc .fp figure.big img{height:clamp(440px,60vh,620px)!important;object-fit:cover}'
   +   'html.pr-home #kc .fp .tx{height:auto!important}'
   +   'html.pr-home #kc .fp .sm2 figure,html.pr-home #kc .fp .sm2 img{height:clamp(150px,20vh,220px)!important;object-fit:cover}'
@@ -79,7 +79,8 @@
   +   'html.pr-home #kc .gd{padding-bottom:56px!important}'
   +   'html.pr-home #kc .brc{display:none!important}'
   +   'html.pr-home #kc .bk>figure,html.pr-home #kc .bk>figure img{height:clamp(440px,60vh,600px)!important;min-height:0!important;object-fit:cover}'
-  +   'html.pr-home #kc .bk>.t{min-height:0!important}'
+  +   'html.pr-home #kc .bk>.t{min-height:0!important;padding-top:32px!important;padding-bottom:32px!important}'
+  +   'html.pr-home #kc .bk>.t>*{margin-top:0}html.pr-home #kc .bk>.t p.fin{max-width:none!important;margin-top:18px!important}'
   +   'html.pr-home #kc .det{padding-top:40px!important;padding-bottom:40px!important}'
   + '}';
   var st = document.createElement('style'); st.id = 'abj-premium3-css'; st.textContent = css; document.head.appendChild(st);
