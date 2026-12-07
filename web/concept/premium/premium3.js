@@ -53,10 +53,8 @@
   /* d workshop */
   + 'html.pr-home #kc .ws .b2s{display:none!important}'
   + '#kc .ws .b2c .pr-ci{display:inline-flex;vertical-align:-6px;margin-right:8px;color:#C9A96E}'
-  + 'html.pr-home #kc .ws>.w>.rv{padding-top:0!important}'
-  + 'html.pr-home #kc .ws>.w>.rv>i,html.pr-home #kc .ws>.w>.rv>span:first-child{display:none!important}'
-  + '#kc .ws .pr-si{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,169,110,.6);color:#C9A96E;background:#0E1B1A;position:relative;z-index:1;margin-bottom:14px}'
-  + '#kc .ws .pr-si svg{width:22px;height:22px}'
+  + '#kc .ws>.w>.rv>i.pr-ii{display:flex!important;align-items:center;justify-content:center;font-size:0!important}'
+  + '#kc .ws>.w>.rv>i.pr-ii svg{width:20px;height:20px}'
   /* finishes as a second tab of "Everywhere else in your home" */
   + '#kc .pr-finbox.pr-fin{padding:0!important;background:none!important}'
   + '#kc .pr-tabs{display:flex;gap:26px;margin-top:14px}'
@@ -127,7 +125,7 @@
     var steps = ws.querySelectorAll(':scope>.w>.rv'), keys = ['visit', '3d', 'measure', 'team'],
       lines = ['Free, at your home, at a time that suits you.', 'See your room in 3D, with an itemised quote.', 'Built to order in our Peterborough workshop.', 'Fitted by the team that made it, 12-month guarantee.'];
     [].forEach.call(steps, function (s, n) {
-      if (n > 3) return; s.insertAdjacentHTML('afterbegin', '<span class="pr-si">' + ICONS[keys[n]] + '</span>');
+      if (n > 3) return; var ii = s.querySelector(':scope>i'); if (ii) { ii.setAttribute('aria-label', 'Step ' + (n + 1)); ii.classList.add('pr-ii'); ii.innerHTML = ICONS[keys[n]]; }
       var p = s.querySelector('p'); if (p) { p.setAttribute('data-full', p.textContent); p.textContent = lines[n]; }
     });
   }
