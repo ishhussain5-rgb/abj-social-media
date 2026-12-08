@@ -2370,3 +2370,11 @@ DEV 352674703 / rec 5644237603 (/bespoke-bedrooms-dev-b3n6). Backup abj_svc_bak 
 - Rooms on the page (one each): oak headboard loft (hero), fluted/dark/Shaker style renders (sty 1-3), Fendale loft
   (sty Loft), cabin bed room (sty Kids), Laila desk nook (sty Desk), gloss loft (fp main), LED desk room (fp thumb),
   gold-veined wardrobe room (fp thumb), Laila small bedroom (film), walnut bed room (reviews), sage loft (booking).
+- 16:45 Ish hated the oak headboard loft hero. Replaced (web-media-v @c238bfe) with the 18 Fendale Lane white gloss loft
+  dressing room (DSLR: DSC03483 wardrobes along the eaves, push-in -> DSC03498 lit mirror dressing table, drift);
+  wide 0.76 MB / phone 0.41 MB; caption "White gloss loft wardrobes and a lit dressing table". Because Fendale is now
+  the hero: sty "Loft & eaves" -> gloss loft with chandelier (BespokeBedrooms33 tall crop); fp main -> gold-veined
+  wardrobe wall with TV niche (Laila's House Shoot USED/IMG_1600), fp thumb 2 -> "Brass handles" (USED/IMG_1571).
+  Backup tag 'bedrooms-hero2-dev-20261208'. Headings and links unchanged.
+- Ish asked for the 3D "Design my bedroom" tool (/design-your-room-dev-d4z8, designer3d.js, three r160, canvas
+  textures) to be far more realistic, a guided journey, close to photoreal. Proposal sent; waiting on his answer.
