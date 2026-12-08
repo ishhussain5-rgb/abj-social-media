@@ -33,16 +33,17 @@
   +   '#kc .bk>figure,#kc .bk>figure img{height:clamp(440px,60vh,600px)!important;min-height:0!important;object-fit:cover}'
   +   '#kc .bk>.t{min-height:0!important;padding-top:32px!important;padding-bottom:32px!important}'
   + '}';
-  /* film band on desktop: the short vertical reel sits in a wide stage that fills the middle column; the sides show a soft,
-     blurred, live copy of the same film (canvas, no second download), so there is no empty gap between the text and the reel */
+  /* film band on desktop: the vertical reel sits large in the middle of a wide stage, with the previous and next features
+     either side as dimmed cards (stills from the film, click to jump), so the band has no empty gap */
   css += '@media (min-width:1025px){'
-  + '#kc #kc-film .w{grid-template-columns:minmax(300px,.82fr) minmax(0,1.55fr) minmax(280px,.78fr)!important;gap:clamp(36px,3.4vw,64px)!important}'
-  + '#kc #kc-film .pl{position:relative;width:100%!important;max-width:none!important;aspect-ratio:auto!important;height:clamp(440px,66vh,600px);overflow:hidden;background:#0E1B1A;border-radius:2px;box-shadow:0 30px 80px rgba(0,0,0,.35)}'
-  + '#kc #kc-film .pl>.pr-flp,#kc #kc-film .pl>canvas.pr-flb{position:absolute;left:-6%;top:-6%;width:112%;height:112%;object-fit:cover;filter:blur(26px) brightness(.5) saturate(1.1);pointer-events:none}'
-  + '#kc #kc-film .pl>.pr-flp{background-size:cover;background-position:center}'
-  + '#kc #kc-film .pl>canvas.pr-flb{opacity:0;transition:opacity .6s ease}#kc #kc-film .pl>canvas.pr-flb.on{opacity:1}'
-  + '#kc #kc-film .pl::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(14,27,26,.55),rgba(14,27,26,0) 22%,rgba(14,27,26,0) 78%,rgba(14,27,26,.55))}'
-  + '#kc #kc-film .pl>video{position:relative;z-index:1;display:block;height:100%!important;width:auto!important;max-width:100%;aspect-ratio:9/16;margin:0 auto;object-fit:cover;box-shadow:0 0 70px rgba(0,0,0,.55)}'
+  + '#kc #kc-film .w{grid-template-columns:minmax(300px,.8fr) minmax(0,1.6fr) minmax(280px,.78fr)!important;gap:clamp(32px,3vw,60px)!important}'
+  + '#kc #kc-film .pl{--fh:clamp(440px,66vh,600px);position:relative;width:100%!important;max-width:none!important;aspect-ratio:auto!important;height:var(--fh);overflow:hidden;background:transparent!important}'
+  + '#kc #kc-film .pl>video{position:relative;z-index:2;display:block;height:100%!important;width:calc(var(--fh)*9/16)!important;max-width:none;margin:0 auto;object-fit:cover;border-radius:3px;box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 0 1px rgba(201,169,110,.18)}'
+  + '#kc #kc-film .pr-sc{position:absolute;z-index:1;top:9%;height:82%;width:calc(var(--fh)*.82*9/16);padding:0;border:0;border-radius:3px;cursor:pointer;background:#0E1B1A center/cover no-repeat;opacity:.42;filter:saturate(.8);transition:opacity .5s ease,filter .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}'
+  + '#kc #kc-film .pr-sc:hover,#kc #kc-film .pr-sc:focus-visible{opacity:.85;filter:none}#kc #kc-film .pr-sc:focus-visible{outline:2px solid #C9A96E;outline-offset:3px}'
+  + '#kc #kc-film .pr-sc.p{right:calc(50% + var(--fh)*9/32 + 20px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}'
+  + '#kc #kc-film .pr-sc.n{left:calc(50% + var(--fh)*9/32 + 20px);-webkit-mask-image:linear-gradient(270deg,transparent,#000 55%);mask-image:linear-gradient(270deg,transparent,#000 55%)}'
+  + '#kc #kc-film .pr-sc.p:hover{transform:translateX(-4px)}#kc #kc-film .pr-sc.n:hover{transform:translateX(4px)}'
   + '}';
   var st = document.createElement('style'); st.id = 'abj-pages-css'; st.textContent = css; document.head.appendChild(st);
 
@@ -83,16 +84,18 @@
   }
 
   function filmStage() {
-    var pl = document.querySelector('#kc #kc-film .pl'), v = pl && pl.querySelector('video'); if (!v || pl.querySelector('.pr-flb')) return;
-    var p = document.createElement('div'); p.className = 'pr-flp'; p.setAttribute('aria-hidden', 'true');
-    if (v.poster) p.style.backgroundImage = 'url("' + v.poster + '")';
-    var c = document.createElement('canvas'); c.className = 'pr-flb'; c.width = 72; c.height = 128; c.setAttribute('aria-hidden', 'true');
-    pl.insertBefore(c, v); pl.insertBefore(p, c);
-    var x = c.getContext('2d'), raf = 0;
-    function draw() { try { if (v.readyState >= 2) { x.drawImage(v, 0, 0, c.width, c.height); c.classList.add('on'); } } catch (e) {} }
-    function loop() { draw(); raf = (!v.paused && !v.ended) ? requestAnimationFrame(loop) : 0; }
-    v.addEventListener('play', function () { if (!raf) loop(); });
-    ['loadeddata', 'seeked', 'pause'].forEach(function (ev) { v.addEventListener(ev, draw); });
+    var pl = document.querySelector('#kc #kc-film .pl'), v = pl && pl.querySelector('video'); if (!v || pl.querySelector('.pr-sc')) return;
+    if (!/abj-kitchens-film/.test(v.currentSrc || v.src || '')) return;
+    var B = 'https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@7537ee3/films/premium/kitchens-ch/ch';
+    var ch = [[0, 'Pop-up extractor'], [2.77, 'Pull-out coffee station'], [5.33, 'Pull-out larder'], [7.99, 'Wicker basket drawers'], [10.54, 'Under-lit worktops'], [13.34, 'Hidden tray storage'], [15.95, 'A drawer within a drawer']];
+    function card(cls) { var b = document.createElement('button'); b.type = 'button'; b.className = 'pr-sc ' + cls; pl.appendChild(b); return b; }
+    var P = card('p'), N = card('n'), cur = -1;
+    function idx() { var t = v.currentTime || 0, i = 0; for (var k = 0; k < ch.length; k++) if (t >= ch[k][0] - 0.05) i = k; return i; }
+    function set(b, k) { b.dataset.k = k; b.style.backgroundImage = 'url("' + B + (k + 1) + '.webp")'; b.setAttribute('aria-label', 'Play feature ' + (k + 1) + ' of 7: ' + ch[k][1]); }
+    function upd() { var i = idx(); if (i === cur) return; cur = i; set(P, (i + ch.length - 1) % ch.length); set(N, (i + 1) % ch.length); }
+    function go() { v.currentTime = ch[+this.dataset.k][0] + 0.05; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    P.onclick = go; N.onclick = go;
+    v.addEventListener('timeupdate', upd); v.addEventListener('seeked', upd); upd();
   }
 
   ready(function () { quotes(); budget(); icons(); if (window.matchMedia && matchMedia('(min-width:1025px)').matches) filmStage(); });
