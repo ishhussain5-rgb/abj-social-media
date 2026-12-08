@@ -2378,3 +2378,12 @@ DEV 352674703 / rec 5644237603 (/bespoke-bedrooms-dev-b3n6). Backup abj_svc_bak 
   Backup tag 'bedrooms-hero2-dev-20261208'. Headings and links unchanged.
 - Ish asked for the 3D "Design my bedroom" tool (/design-your-room-dev-d4z8, designer3d.js, three r160, canvas
   textures) to be far more realistic, a guided journey, close to photoreal. Proposal sent; waiting on his answer.
+- 17:00 Ish: the Fendale hero is "nothing really to do with bedrooms" (wardrobes, no bed). There is no real ABJ photo of a
+  finished bedroom with a made bed at hero quality, so the hero is now two complete-bedroom design images from the
+  Bespoke Bedrooms gallery (BespokeBedrooms57 sage fluted wall with lit niche, push-in -> BespokeBedrooms55 dark
+  slatted wall by a garden window, drift), web-media-v @5083041 wide 1.15 MB, phone @c71eb71 0.89 MB (bed framed
+  higher on phones). Caption "Fluted wardrobe wall with a lit display niche over the bed". Style cards that showed
+  those two rooms changed: Fluted & panelled -> upholstered panelled headboard (BespokeBedrooms52, card text
+  "Panelled headboard walls and fluted detail, with lighting built in."); Dark & dramatic -> graphite marble-effect
+  wardrobes (BespokeBedrooms40, watermark cropped off, text "Graphite, marble-effect and deep woodgrain finishes.").
+  Backups 'bedrooms-hero3-dev-20261208', 'bedrooms-hero3b-dev-20261208'. Headings and links unchanged; 0 broken images.
