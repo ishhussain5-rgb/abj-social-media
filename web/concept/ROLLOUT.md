@@ -2339,3 +2339,34 @@ budget planner and details content than DEV - kept). Backup abj_svc_bak tag 'war
 - Checked live: 6/6 fetches new (servers 3, 5, 9, 22), hero + phone film play, reviews one at a time, film stage cards,
   viewer on the 3 fp photos, budget link, 0 broken images, no console errors, 390 no sideways scroll, index/canonical unchanged.
 - PageSpeed: mobile 96 / LCP 2.3 s / TBT 60 ms / CLS 0.002 / A11y 100 / BP 100 / SEO 100; desktop 98 / LCP 0.6 s / CLS 0.
+
+## Bedrooms page premium on DEV (8 Dec 2026 ~15:30)
+DEV 352674703 / rec 5644237603 (/bespoke-bedrooms-dev-b3n6). Backup abj_svc_bak tag 'bedrooms-premium-dev-20261208'.
+- FOUND: the Bedrooms film (abj-bedrooms-film.mp4 @d72512b, "One bedroom, fitted wall to wall") is the arched LED
+  dressing-area home (Edited Reels/ABJ Eye Bedroom.mp4) whose owner said not to use their video. It is LIVE on the
+  homepage (/) and live /bespoke-bedrooms-abj. Flagged to Ish; homepage swap waiting for his OK.
+- New media on orphan branch web-media-v @67c3b46 (main stays under jsDelivr's 50 MiB; main tracked 49.45 MiB):
+  - hero/abj-bedrooms-oak-{wide,phone}.mp4 + posters: oak headboard loft (gallery BespokeBedrooms27 push-in ->
+    BespokeBedrooms26 drift), 10.5 s seamless Ken Burns loop, graded; wide 0.96 MB, phone 0.57 MB. Edge variance ~205
+    vs ~110 for the old A/B video heroes of the same room.
+  - films/abj-bedrooms-film.mp4 (16.6 s, 3.6 MB) + posters: Laila's House small bedroom stills (USED/IMG_1557,
+    Laila's House/Photos/IMG_5439, IMG_1595, USED/IMG_1598, IMG_1583) as 60 fps Ken Burns clips through films/build.py:
+    hook "One small bedroom, every inch used."; chapters Sliding wardrobe by the door / Drawers under the bed / Hanging
+    space behind the doors / Drawers inside the wardrobe / Oak shelves for books. Chapter stills films/bedrooms-ch/ch1-5.
+  - photos/: abj-b-kids-cabin (BespokeBedrooms18), abj-b-gloss-loft (BespokeBedrooms33 crop, watermark cropped off),
+    abj-b-teen-desk (BespokeBedrooms4), abj-b-gold-vein-wall (Laila's House Shoot USED/IMG_1600), abj-b-walnut-bed
+    (BespokeBedrooms56). All graded (grade.py).
+- premium-pages.js @cb32a1c: FILMS map now has the Bedrooms chapters.
+- Page edits: hero = one film (B removed, data-mp dropped), caption "Oak headboard wall with built-in bedside niches";
+  sty "Children & teens" -> cabin bed (was Laila's small bedroom, now in the film); fp main -> gloss loft under the eaves,
+  thumbs -> "Desk & lit shelving" + "Gold-veined doors" (the fluted room had been on the page 3 times: sty, fp main,
+  fp niche); film section -> new film, h2 "One small bedroom, every inch used", new intro line and chapter list;
+  VideoObject JSON-LD updated to the new film; q1 + rvx merged into qt (Anita W., Nelly A., Ervins S., Iftikhar Ahmed),
+  walnut storage bed photo; scripts premium.js/2/3 -> premium-all @d39ab2a + premium-pages @cb32a1c.
+- Dry run: 1 H1, only heading change is the film h2, no links lost/added, page JSON-LD otherwise identical, 0 old
+  film/hero references.
+- Checked 1536x695: hero plays 1600px film, film stage cards, viewer on fp photos, 0 broken images, no sideways scroll,
+  height 7,974 -> 6,923 px. Phone 390: phone film 720x1280 plays, no sideways scroll.
+- Rooms on the page (one each): oak headboard loft (hero), fluted/dark/Shaker style renders (sty 1-3), Fendale loft
+  (sty Loft), cabin bed room (sty Kids), Laila desk nook (sty Desk), gloss loft (fp main), LED desk room (fp thumb),
+  gold-veined wardrobe room (fp thumb), Laila small bedroom (film), walnut bed room (reviews), sage loft (booking).
