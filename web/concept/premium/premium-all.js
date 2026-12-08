@@ -294,6 +294,8 @@
     'team': I('<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 14.5A4.5 4.5 0 0 1 21 19"/>')
   };
 
+  window.abjIcons = ICONS;
+
   var css = ''
   /* a header over the hero film */
   + '.pr-scrim{position:absolute;left:0;right:0;top:0;height:clamp(160px,22vh,260px);background:linear-gradient(180deg,rgba(9,16,15,.62) 0%,rgba(9,16,15,.32) 45%,rgba(9,16,15,0) 100%);z-index:1;pointer-events:none}'
