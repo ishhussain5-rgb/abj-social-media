@@ -2427,3 +2427,7 @@ Film unchanged (abj-mediawalls-film @d72512b: Laila's living room + Fendale); ch
 premium-pages @8742872 FILMS entry. Scripts -> premium-all @d39ab2a + premium-pages @8742872.
 Dry run: 1 H1, headings/links/JSON-LD identical. Checked desktop (hero 1920, film cards, 0 broken, no sideways scroll,
 height 7,611) and phone 390 (phone hero, no sideways scroll).
+- 17:57 Ish: hero only two images cycling too quickly. Media walls hero now four Park Road shots, ~5.4 s each, 17.8 s
+  loop (IMG_5526 LED wall -> IMG_5529 angled wall and long unit -> IMG_5538 push-open drawer -> IMG_5536 lit stone top),
+  1920 wide 6.7 MB / phone 2.7 MB, web-media-v @5bb5574 mediawalls/hero/abj-mediawalls-4shot-*. Backup
+  'mediawalls-hero4-dev-20261208'. Checked it plays at 1920 and loops.
