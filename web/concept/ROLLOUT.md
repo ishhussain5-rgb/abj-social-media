@@ -2224,3 +2224,19 @@ Backups abj_svc_bak '...-before-premium-live-20261208' and '...-before-premium-l
 - Checked live: 6/6 Tilda servers serve it, hero + reel play, 28 graded photos, 0 broken, no console errors, phone 390
   no sideways scroll, reviews 1-at-a-time, finishes tab, chooser icons. Desktop height 7,190 px at 1536.
 - DEV pages still run the 3 separate scripts (older reviews CSS); update when the service pages are done.
+
+## Kitchens page premium on DEV (8 Dec 2026 ~11:30; Ish: "make a start with the kitchens page but please dev first")
+DEV 352648603 / rec 5644015603. Backups abj_svc_bak '...-before-kitchens-premium-dev-20261208', '-kitchens-premium-pin2-'.
+- Hero: was the same sage Shaker footage as the new homepage hero (+ sunburst film B). Now one film: navy handleless kitchen
+  (abj-kitchens-L-wide: wide shot slowed 1.8x with motion interpolation, marble worktop, brass tap; graded; 10.5 s;
+  wide 1.37 MB / phone 0.69 MB; hero/premium/abj-kitchens-navy-* @80e73eb). Film B removed, caption "Navy handleless kitchen".
+- Reviews: big quote band (qt) + "What our kitchen customers say" cards (rvx) merged into the qt band: photo + 4 quotes
+  one at a time (Olga, Ellen-Louise, Sumeet, Kristina), same h2 text, "Read all our Google reviews" link kept. rvx removed.
+- Cost tools: budget planner (bp.mini) closed by default, opened by "Have a budget in mind? Use the budget planner" under
+  the cost guide's options link.
+- Board-to-home band: machinery film -> films/premium/abj-kitchens-reel.mp4 @d52f190 (3 graded portrait stills not used
+  elsewhere on the page: pendant handleless kitchen, Kings Road sofa view, quartz sink), chapter bar hidden, Cut/Edge/Make/Fit
+  all visible with gold ring icons (text and the products-we-use link kept).
+- How it works: icons in the gold circles. Tighter desktop spacing.
+- Scripts: premium-all.js @d39ab2a + premium-pages.js @728f041 (replaced the 3 separate premium scripts on this DEV page).
+- Height 1440x900: 9,240 -> 7,933 px. 1 H1, no links lost, no broken images, no sideways scroll at 390.
