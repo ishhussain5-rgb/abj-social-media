@@ -2310,3 +2310,4 @@ DEV 352674603 / rec 5644232003 (/bespoke-wardrobes-dev-w4m8). Backup abj_svc_bak
   - Cursor: site HEAD <style id="abjc-small"> + "View" ring 86px -> 43px, text 10.5px (desktop only; cursor is off on
     touch). HEAD 40,626 -> 40,724 chars; backup IndexedDB abj_home_bak/b 'head-before-cursorview-20261208'.
     Republished the 69 sitemap ids + 404 (123982426) + Wardrobes DEV one by one (no "Publish all").
+    Result: 71/71 published, 0 errors; cache-busted sweep 71/71 pages carry the 43px rule; hover check on Wardrobes DEV: ring 43px.
