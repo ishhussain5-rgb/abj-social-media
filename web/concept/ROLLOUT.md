@@ -2311,3 +2311,20 @@ DEV 352674603 / rec 5644232003 (/bespoke-wardrobes-dev-w4m8). Backup abj_svc_bak
     touch). HEAD 40,626 -> 40,724 chars; backup IndexedDB abj_home_bak/b 'head-before-cursorview-20261208'.
     Republished the 69 sitemap ids + 404 (123982426) + Wardrobes DEV one by one (no "Publish all").
     Result: 71/71 published, 0 errors; cache-busted sweep 71/71 pages carry the 43px rule; hover check on Wardrobes DEV: ring 43px.
+- 8 Dec ~15:45 (Ish: "same photos!!!!", "check from a human perspective"): full visual review of Wardrobes DEV with a
+  contact sheet of every image on the page. Fixed:
+  - fp: the two Shaker thumbs were the same room; the walk-in render main was the same room as the sty "Walk-in" card.
+    Now main = white Shaker mirror doors (cropped, no blank wall) abj-w-shaker-mirror-main @5cb3e49; thumbs = grey woodgrain
+    hinged (gallery BespokeFittedWardrobes107) @87555a6 + navy over-bed (BespokeBedrooms23) @63a5e31. Rejected on the way:
+    gold-veined sliding (same finish as the booking photo), FittedWardrobes58 (render + watermark).
+  - fp list: "Soft-close runners , lighting" gap (flex gap between link and text) - link + text wrapped in one span.
+  - sty row: Sliding / Interiors / Woodgrain were the same black-framed walnut wardrobe. Interiors -> walnut sliding slid
+    open (BespokeSlidingWardrobes47) @82becf6; Woodgrain -> walnut hinged with mirror door (BespokeFittedWardrobes16)
+    @a9c0bc6. Rejected: BespokeFittedWardrobes123 (electric meter / fuse box in shot), FittedWardrobes31 (watermark).
+  - Reviews photo was the same Fendale loft room as the sty "Fitted" card -> wall-to-wall white bedroom wardrobes
+    (BespokeFittedWardrobes63) @e4eb7e5.
+  - Reviews band (desktop): capped at 420 px on 695-high screens while the content needed 558-645 px (end of quote and the
+    Google reviews link cut off) - also on LIVE Kitchens. premium-pages @8a8bbfc: band grows to the longest review, photo
+    no longer sets the height, quote type clamp(22px,1.55vw,30px). Wardrobes DEV 531 px; LIVE Kitchens updated to @8a8bbfc
+    (backup 'kitchens-qt-live-20261208'), band 468 px, everything visible.
+  - Checked 1536 + 390: 0 broken images, no sideways scroll. Hero walk-in vs fp main confirmed different rooms.
