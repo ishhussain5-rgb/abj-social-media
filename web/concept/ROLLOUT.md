@@ -2401,3 +2401,15 @@ DEV 352674703 / rec 5644237603 (/bespoke-bedrooms-dev-b3n6). Backup abj_svc_bak 
   fp thumb 1 = Dawson Cashmere 1A "Window seat & wardrobes"; reviews band = Zola Soft Matte Graphite 1.
   Backup 'bedrooms-stori-dev-20261208'. Headings/links unchanged, 0 broken images.
 - TO FLAG: the intro picker POOL on other pages still includes abj-bed53 (finance banner) and BespokeBedrooms19 (banned).
+
+## Premium Bedrooms page LIVE (8 Dec 2026 ~17:20)
+Live 73297487 / rec 5657534703 (/bespoke-bedrooms-abj). Backup abj_svc_bak 'bedrooms-premium-live-20261208'.
+Targeted edits (live intro/calc/det are newer than DEV, kept): hero, sty, fp, film section swapped in from DEV (dev links
+converted); q1 -> DEV qt, rvx removed; Stori intro photo inserted as a static figure.mix in live's own intro (keeps the
+live 2,500+ projects / 20 years facts); VideoObject JSON-LD -> new film; premium-all @d39ab2a + premium-pages @cb32a1c
+added after abjtools.js. Dry run: 1 H1, only heading change = film h2, no links lost/added, other JSON-LD identical,
+0 dev links. The banned film is no longer on this page.
+Checks: 6/6 Tilda servers serving the new version; desktop hero 1920 HQ film plays, film stage cards, 0 broken images,
+no sideways scroll; phone 390 hero phone film, no sideways scroll. PageSpeed mobile 95 (LCP 2.3 s, CLS 0.002),
+desktop 98 (LCP 0.6 s, CLS 0), accessibility/best practices/SEO 100.
+Still live elsewhere: the banned bedroom film on the homepage, and the Decors film (same home) - waiting on Ish.
