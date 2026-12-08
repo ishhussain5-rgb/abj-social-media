@@ -2205,3 +2205,22 @@ premium3.js @71e6970 on the same 6 DEV pages (backup tag premium3-dev-20261207).
   as the hero. None of these rooms appear elsewhere on the homepage. Cut/Edge/Make/Fit chapter bar hidden (premium3
   @6f7bc84 on DEV home). aria-label updated. Backup 'ws-reel-dev-20261207'.
 - 7 Dec ~18:05 (Ish: bedroom clip "boring dull"): reel replaced by films/premium/abj-rooms-reel2.mp4 @c269241 (11.6 s, 1.19 MB, 1440x810): slow Ken Burns over 4 graded stills not used elsewhere on the homepage - dark slatted bedroom with garden view, skylight kitchen-diner (Kings Road dining), oak walk-in wardrobe, skylight handleless kitchen (same kitchen as the Kitchens tile but a different photo). Backup 'ws-reel2-dev-20261207'.
+
+## Premium homepage LIVE (8 Dec 2026 ~11:00; Ish: "go for it ... please make this live on the homepage")
+Live home 30601906 / rec 5657646303, targeted edits on the LIVE code (not a copy of DEV, which lacks live-only edits).
+Backups abj_svc_bak '...-before-premium-live-20261208' and '...-before-premium-live-cls-20261208'.
+- 28 photo URLs -> graded media/premium @5294066; hero video tag -> sage Shaker loop @7a9ec67 + caption; workshop film ->
+  films/premium/abj-rooms-reel2 @c269241 + aria-label; Cut/Edge/Make/Fit list (ol.b2s) removed from the code; the 4 step
+  lines rewritten in the code (same words the script uses; step 4 keeps "minimum 12-month guarantee"); 3D design link in
+  step 02; <style id="abj-premium-inline"> = premium-home-inline.css @518472f (homepage rules without html.pr-home so the
+  layout is right from first paint); one script premium-all.js @518472f (premium + 2 + 3, skips its own style tags).
+- Dry run before saving: headings identical, 1 H1, no links lost, JSON-LD identical, 0 DEV links. Title, canonical and
+  robots meta unchanged (page settings not touched).
+- First publish: Lighthouse mobile CLS 0.336 from the reviews block changing layout when the script started. Fixed by
+  giving the reviews their final grid in CSS (first quote shown before JS, lines in a reserved grid row).
+- PageSpeed (pagespeed.web.dev; API quota was used up): before mobile 96 / LCP 2.3 s / TBT 80 ms / CLS 0 / SEO 100 / A11y 100.
+  After mobile 95 / LCP 2.3 s / TBT 100 ms / CLS 0 / SEO 100 / A11y 100 / BP 100; desktop 94 / LCP 0.6 s / CLS 0 / SEO 100.
+  (Step icons now aria-hidden: the aria-label on <i> had cost 3 a11y points on DEV.)
+- Checked live: 6/6 Tilda servers serve it, hero + reel play, 28 graded photos, 0 broken, no console errors, phone 390
+  no sideways scroll, reviews 1-at-a-time, finishes tab, chooser icons. Desktop height 7,190 px at 1536.
+- DEV pages still run the 3 separate scripts (older reviews CSS); update when the service pages are done.
