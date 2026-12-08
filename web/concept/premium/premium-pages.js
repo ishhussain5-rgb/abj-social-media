@@ -85,13 +85,17 @@
 
   function filmStage() {
     var pl = document.querySelector('#kc #kc-film .pl'), v = pl && pl.querySelector('video'); if (!v || pl.querySelector('.pr-sc')) return;
-    if (!/abj-kitchens-film/.test(v.currentSrc || v.src || '')) return;
-    var B = 'https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@7537ee3/films/premium/kitchens-ch/ch';
-    var ch = [[0, 'Pop-up extractor'], [2.77, 'Pull-out coffee station'], [5.33, 'Pull-out larder'], [7.99, 'Wicker basket drawers'], [10.54, 'Under-lit worktops'], [13.34, 'Hidden tray storage'], [15.95, 'A drawer within a drawer']];
+    var src = v.currentSrc || v.src || '', G = 'https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@';
+    var FILMS = {
+      'abj-kitchens-film': [G + '7537ee3/films/premium/kitchens-ch/ch', [[0, 'Pop-up extractor'], [2.77, 'Pull-out coffee station'], [5.33, 'Pull-out larder'], [7.99, 'Wicker basket drawers'], [10.54, 'Under-lit worktops'], [13.34, 'Hidden tray storage'], [15.95, 'A drawer within a drawer']]],
+      'abj-wardrobes-film': [G + '70118bb/films/premium/wardrobes-ch/ch', [[0, 'Sliding mirrored doors'], [3.41, 'Full-height hinged doors'], [6.07, 'Pull-down hanging rail'], [8.73, 'Internal drawers'], [12.5, 'Smooth sliding doors']]]
+    };
+    var key = Object.keys(FILMS).filter(function (k) { return src.indexOf(k + '.mp4') > -1; })[0]; if (!key) return;
+    var B = FILMS[key][0], ch = FILMS[key][1];
     function card(cls) { var b = document.createElement('button'); b.type = 'button'; b.className = 'pr-sc ' + cls; pl.appendChild(b); return b; }
     var P = card('p'), N = card('n'), cur = -1;
     function idx() { var t = v.currentTime || 0, i = 0; for (var k = 0; k < ch.length; k++) if (t >= ch[k][0] - 0.05) i = k; return i; }
-    function set(b, k) { b.dataset.k = k; b.style.backgroundImage = 'url("' + B + (k + 1) + '.webp")'; b.setAttribute('aria-label', 'Play feature ' + (k + 1) + ' of 7: ' + ch[k][1]); }
+    function set(b, k) { b.dataset.k = k; b.style.backgroundImage = 'url("' + B + (k + 1) + '.webp")'; b.setAttribute('aria-label', 'Play part ' + (k + 1) + ' of ' + ch.length + ': ' + ch[k][1]); }
     function upd() { var i = idx(); if (i === cur) return; cur = i; set(P, (i + ch.length - 1) % ch.length); set(N, (i + 1) % ch.length); }
     function go() { v.currentTime = ch[+this.dataset.k][0] + 0.05; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
     P.onclick = go; N.onclick = go;
