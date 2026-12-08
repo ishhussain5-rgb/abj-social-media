@@ -2247,3 +2247,12 @@ DEV 352648603 / rec 5644015603. Backups abj_svc_bak '...-before-kitchens-premium
 - Kitchens DEV (352648603, rec 5644015603) hero now uses `abj-social-media@7a9ec67/hero/premium/abj-home-sage-{wide,phone}.mp4` + wide poster (same film as the homepage hero and the live Kitchens page), data-cap/caption "Sage Shaker kitchen". Backup tag `kitchens-hero3-dev-20261208`.
 - Checked: wide film plays (1600px), all 3 files 200, no sunburst references left on the page.
 - Why this film: it's the only sharp, landscape footage that shows a whole kitchen. `abj-kitchens-hero-wide` / `abj-kitchen-details-film` in git are broken (no moov atom), the rest are portrait or soft.
+
+### 8 Dec 2026 (13:00): Kitchens DEV hero now has its own film
+- Ish: the sage Shaker hero is "the same as the main homepage".
+- New 14.5 s seamless Ken Burns loop built from two full-resolution shoot photos that appear nowhere else on the site pages: Eye Property grey Shaker kitchen with waterfall island and skylight (SMM Content/31.10.24 Eye Property/IMG_1216.jpg, 5400x3600) and Laila's Kitchen handleless oven wall with green velvet stools (25.09.24 Laila's Kitchen/IMG_8597 (1).jpg; oven app sticker removed). Order: wide push-in on the island -> oven wall drift -> close island pull-back, 1 s crossfades, house grade (grade.py), light unsharp.
+- Files: `hero/premium/abj-kitchens-shaker-{wide,phone}.mp4` + posters @638e661 (wide 1600x900 1.12 MB, phone 720x1280 0.65 MB, veryfast crf 27/28). Script: `web/concept/premium/kenburns_hero.py`.
+- Sharpness (edge variance at 1600): main shot 611 vs homepage sage film 412.
+- Kitchens DEV (352648603, rec 5644015603): poster/phone/wide swapped, caption "Grey Shaker kitchen & handleless oven wall". Backup `kitchens-hero4-dev-20261208`.
+- Checked: desktop plays 1600px film, phone plays 720x1280, no sideways scroll at 390, 1 H1, no homepage files left on the page.
+- Repo tracked size now ~50.5 MB (jsDelivr still serving). Unused abandoned heroes (navy, sunburst) could be removed to make room — needs Ish's OK.
