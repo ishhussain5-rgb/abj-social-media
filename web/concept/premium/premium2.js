@@ -24,13 +24,14 @@
   + 'img.pr-lq{background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#16302C}'
   + 'html.pr-m img.pr-fade{opacity:0;transition:opacity .9s ease}html.pr-m img.pr-fade.pr-ld{opacity:1}'
   /* 2 reviews */
-  + '#kc .rvw.pr-one .rvg{display:grid!important;grid-template-columns:1fr!important;overflow:visible!important;gap:0!important;max-width:980px}'
-  + '#kc .rvw.pr-one .rvg>figure{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s;border:0!important;padding:0!important;margin:0!important;width:auto!important;max-width:none!important}'
-  + '#kc .rvw.pr-one .rvg>figure{display:block!important;min-height:0!important;height:auto!important}#kc .rvw.pr-one .rvg>figure>div{min-height:0!important}'
-  + '#kc .rvw.pr-one .rvg>figure.cur{opacity:1;visibility:visible;transition:opacity .9s ease .25s,visibility 0s}'
-  + '#kc .rvw.pr-one blockquote{font:italic 400 clamp(22px,2.6vw,34px)/1.35 "Cormorant Garamond",Georgia,serif!important;letter-spacing:-.005em;margin:14px 0 22px!important}'
-  + '#kc .rvw.pr-one figcaption{font-size:11px;letter-spacing:.18em;text-transform:uppercase}'
-  + '#kc .pr-dots{display:flex;gap:10px;margin-top:28px}'
+  /* layout set from the first paint (no shift when the script starts): one quote cell + a reserved row for the lines */
+  + '#kc .rvw .rvg{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:auto 48px;overflow:visible!important;gap:0!important;max-width:980px}'
+  + '#kc .rvw .rvg>figure{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s;border:0!important;padding:0!important;margin:0!important;width:auto!important;max-width:none!important;display:block!important;min-height:0!important;height:auto!important;transform:none!important}'
+  + '#kc .rvw .rvg>figure>div{min-height:0!important}'
+  + '#kc .rvw .rvg:not(.pr-on)>figure:first-of-type,#kc .rvw .rvg>figure.cur{opacity:1;visibility:visible;transition:opacity .9s ease .25s,visibility 0s}'
+  + '#kc .rvw blockquote{font:italic 400 clamp(22px,2.6vw,34px)/1.35 "Cormorant Garamond",Georgia,serif!important;letter-spacing:-.005em;margin:14px 0 22px!important}'
+  + '#kc .rvw figcaption{font-size:11px;letter-spacing:.18em;text-transform:uppercase}'
+  + '#kc .pr-dots{grid-area:2/1;align-self:end;display:flex;gap:10px}'
   + '#kc .pr-dots button{width:34px;height:20px;padding:0;border:0;background:none;cursor:pointer;position:relative}'
   + '#kc .pr-dots button::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:rgba(27,35,33,.25)}'
   + '#kc .pr-dots button::after{content:"";position:absolute;left:0;top:9px;height:1px;width:0;background:#C9A96E}'
@@ -88,11 +89,11 @@
   function reviews() {
     var sec = document.querySelector('#kc .rvw'), g = sec && sec.querySelector('.rvg'); if (!g) return;
     var figs = [].filter.call(g.children, function (c) { return c.tagName === 'FIGURE'; }); if (figs.length < 2) return;
-    sec.classList.add('pr-one'); g.removeAttribute('tabindex'); g.setAttribute('aria-label', 'Customer reviews'); g.setAttribute('aria-live', 'polite');
+    sec.classList.add('pr-one'); g.classList.add('pr-on'); g.removeAttribute('tabindex'); g.setAttribute('aria-label', 'Customer reviews'); g.setAttribute('aria-live', 'polite');
     figs.forEach(function (f) { f.classList.remove('pr-r'); f.classList.add('pr-in'); });
     var dots = el('div', 'pr-dots'), i = 0, t = 0;
     figs.forEach(function (f, n) { var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Show review ' + (n + 1) + ' of ' + figs.length); b.onclick = function () { go(n, true); }; dots.appendChild(b); });
-    g.parentNode.insertBefore(dots, g.nextSibling);
+    g.appendChild(dots);
     function go(n, user) {
       i = (n + figs.length) % figs.length;
       figs.forEach(function (f, k) { f.classList.toggle('cur', k === i); f.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
