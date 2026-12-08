@@ -132,7 +132,7 @@
     var steps = ws.querySelectorAll(':scope>.w>.rv'), keys = ['visit', '3d', 'measure', 'team'],
       lines = ['Free, at your home, at a time that suits you.', 'See your room in 3D, with an itemised quote.', 'Built to order in our Peterborough workshop.', 'Fitted by the team that made it, 12-month guarantee.'];
     [].forEach.call(steps, function (s, n) {
-      if (n > 3) return; var ii = s.querySelector(':scope>i'); if (ii) { ii.setAttribute('aria-label', 'Step ' + (n + 1)); ii.classList.add('pr-ii'); ii.innerHTML = ICONS[keys[n]]; }
+      if (n > 3) return; var ii = s.querySelector(':scope>i'); if (ii) { ii.setAttribute('aria-hidden', 'true'); ii.classList.add('pr-ii'); ii.innerHTML = ICONS[keys[n]]; }
       var p = s.querySelector('p'); if (p) { p.setAttribute('data-full', p.textContent); p.textContent = lines[n]; }
     });
   }
