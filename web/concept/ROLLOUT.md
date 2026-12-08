@@ -2270,3 +2270,19 @@ DEV 352648603 / rec 5644015603. Backups abj_svc_bak '...-before-kitchens-premium
 - premium-pages.js @c41ec34 (desktop >=1025px only): film band columns 0.8fr / 1.6fr / 0.78fr; the reel sits large (66vh, 440-600px tall) in the middle of a wide stage, with the previous and next features shown either side as dimmed cards (7 chapter stills, films/premium/kitchens-ch/ch1-7.webp @7537ee3, 117 KB total) that fade towards the edges; clicking a card jumps the film to that feature and the cards follow the film. Phones unchanged.
 - Tried first: blurred live copy of the film behind the reel (canvas) - looked like phone-video bars, dropped.
 - Checked at 1366, 1536, 1920 and 3440 wide: no sideways scroll, band 490-730px tall, clicks seek and play. Backup `kitchens-filmstage-dev-20261208`.
+
+## Premium Kitchens page LIVE (8 Dec 2026 ~14:10; Ish: "omg i love that!!! Please publish and lets go to the next page")
+Live /bespoke-kitchens 73297273 / rec 5657531303. Targeted edits on the LIVE code (live has newer content than DEV:
+intro facts "2,500 projects / 20 years", phone select in the budget planner, extra renovation paragraph in details,
+width/height on images). Backup abj_svc_bak tag 'kitchens-premium-live-20261208'.
+- 14 photo URLs -> graded media/premium @5294066 (same names as DEV); hero section = DEV hero (cream Laila's kitchen film
+  @48e620d, caption, film B gone; words otherwise identical); qt section = DEV merged reviews, rvx section removed;
+  b2h section = DEV (reel-hd film; words and links identical); scripts premium-all.js @d39ab2a + premium-pages.js @c41ec34
+  added after abjtools.js.
+- Dry run: 30 headings identical, 1 H1, no links lost or added, JSON-LD identical, 0 DEV links; aborted if the live code had
+  changed since it was read. Title, canonical, robots meta unchanged (page settings not touched).
+- Checked live: 6/6 fetches serve the new code (servers 3, 8, 13, 22), hero + phone film play, reviews one at a time,
+  film stage cards, 14 graded photos, 0 broken images, no sideways scroll at 390, no page errors (only extension and
+  view-transition notices). Desktop height 7,595 px at 1536.
+- PageSpeed (pagespeed.web.dev): mobile 94 / FCP 2.3 s / LCP 2.3 s / TBT 140 ms / CLS 0 / A11y 100 / BP 100 / SEO 100;
+  desktop 99 / LCP 0.6 s / TBT 50 ms / CLS 0 / SEO 100.
