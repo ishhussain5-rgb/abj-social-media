@@ -2300,3 +2300,13 @@ DEV 352674603 / rec 5644232003 (/bespoke-wardrobes-dev-w4m8). Backup abj_svc_bak
 - Scripts: premium.js/2/3 -> premium-all.js @d39ab2a + premium-pages.js @66357a6. Budget planner behind its link.
 - Dry run: headings identical, 1 H1, no links lost. Checked 1536 + 390: no broken images, no sideways scroll, hero plays.
   Height at 1536: ~8,000 -> 6,796 px.
+- 8 Dec ~15:00 (Ish: "Inside the doors" main image fuzzy, thumbnails not clickable, "View" cursor circle too big):
+  - Main image media_abj-w-walkin-shelves (edge-variance 153, a video frame) -> media_l_1230508-abj-w-walkin-drawers (967,
+    1800x1041). Thumbnails: media_abj-w-sliding-study was the SAME photo as sty's w-sliding-mirror (duplicate on the page) ->
+    replaced; new thumbs abj-w-shaker-corner + abj-w-shaker-mirror (graded Pinterest sources, 1333x2000 / 2000x1333)
+    @ac4f214, captions "Shaker wardrobes" / "Mirrored doors". Backup 'wardrobes-fp-dev-20261208'.
+  - premium-pages.js @a6f8d25: the homepage featured-project viewer (fp_lightbox.html) now runs on service pages too
+    (skips if a viewer already exists). Click any of the 3 photos -> viewer, arrows/keys, Esc.
+  - Cursor: site HEAD <style id="abjc-small"> + "View" ring 86px -> 43px, text 10.5px (desktop only; cursor is off on
+    touch). HEAD 40,626 -> 40,724 chars; backup IndexedDB abj_home_bak/b 'head-before-cursorview-20261208'.
+    Republished the 69 sitemap ids + 404 (123982426) + Wardrobes DEV one by one (no "Publish all").
