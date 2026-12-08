@@ -2241,3 +2241,9 @@ DEV 352648603 / rec 5644015603. Backups abj_svc_bak '...-before-kitchens-premium
 - Scripts: premium-all.js @d39ab2a + premium-pages.js @728f041 (replaced the 3 separate premium scripts on this DEV page).
 - Height 1440x900: 9,240 -> 7,933 px. 1 H1, no links lost, no broken images, no sideways scroll at 390.
 - 8 Dec ~12:45 (Ish: kitchens reel "a little fuzzy" on desktop): the navy footage (abj-kitchens-L) is ~8x softer than the other kitchen films (edge-variance 94/124/55 vs A 903/1006/463, B 377/479/477) - source limit, not encoding. Kitchens DEV hero now the sage dining + brass sunburst film (abj-kitchens-B, which was this page's 2nd hero film before; not used on the homepage): one seamless 10.9 s loop, graded, 1600x900 crf 28 slow 1.82 MB, phone 720x1280 1.11 MB (hero/premium/abj-kitchens-sunburst-* @35ff99b). Caption "Sage kitchen & brass sunburst light". Kitchen reel re-rendered supersampled (3200x4000 -> zoompan 3%) 640x800 crf 23, 1.13 MB (films/premium/abj-kitchens-reel-hd @35ff99b). Backups 'kitchens-hero2-dev-20261208', 'kitchens-hero2fix-dev-20261208' (2nd save fixed a mistyped commit id in the URLs before anyone could load them).
+
+### 8 Dec 2026: Kitchens DEV hero swapped to the sage Shaker film
+- Ish: the sunburst hero "shows a window and some cars parked in the driveway, no kitchen" on desktop.
+- Kitchens DEV (352648603, rec 5644015603) hero now uses `abj-social-media@7a9ec67/hero/premium/abj-home-sage-{wide,phone}.mp4` + wide poster (same film as the homepage hero and the live Kitchens page), data-cap/caption "Sage Shaker kitchen". Backup tag `kitchens-hero3-dev-20261208`.
+- Checked: wide film plays (1600px), all 3 files 200, no sunburst references left on the page.
+- Why this film: it's the only sharp, landscape footage that shows a whole kitchen. `abj-kitchens-hero-wide` / `abj-kitchen-details-film` in git are broken (no moov atom), the rest are portrait or soft.
