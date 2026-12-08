@@ -2256,3 +2256,11 @@ DEV 352648603 / rec 5644015603. Backups abj_svc_bak '...-before-kitchens-premium
 - Kitchens DEV (352648603, rec 5644015603): poster/phone/wide swapped, caption "Grey Shaker kitchen & handleless oven wall". Backup `kitchens-hero4-dev-20261208`.
 - Checked: desktop plays 1600px film, phone plays 720x1280, no sideways scroll at 390, 1 H1, no homepage files left on the page.
 - Repo tracked size now ~50.5 MB (jsDelivr still serving). Unused abandoned heroes (navy, sunburst) could be removed to make room — needs Ish's OK.
+
+### 8 Dec 2026 (13:50): Eye Property kitchen withdrawn; Kitchens DEV hero rebuilt from Laila's kitchen
+- Ish confirmed the Eye Property grey Shaker kitchen (31.10.24 Eye Property, IMG_1216) is the kitchen ABJ is NOT allowed to show (customer complaint to Alex). Do not use any photo of this kitchen anywhere.
+- Hero film rebuilt from Laila's Kitchen only (full-res originals staged from G:\My Drive via the laptop): IMG_8614 wide (waterfall island, green velvet stools, brass pendant) push-in -> IMG_8597 oven wall drift -> IMG_8612 pendant + island pull-back; 14.5 s seamless loop.
+- Files `hero/premium/abj-kitchens-cream-{wide,phone}.mp4` + posters @48e620d (wide 1.19 MB, phone 0.60 MB). Sharpness 709/815 vs homepage film 412.
+- Eye Property hero files (abj-kitchens-shaker-*) removed from the repo (also needed: tracked size had gone over jsDelivr's 50 MB, @3525b96 returned 403 for one file). Now ~50.55 MB.
+- Kitchens DEV 352648603 rec 5644015603: files + caption "Cream handleless kitchen, marble waterfall island". Backup `kitchens-hero5-dev-20261208`. Checked desktop 1600px and phone 720x1280 playing, no Eye/sage files on the page, 1 H1, no sideways scroll.
+- STILL OUT THERE (needs Ish's OK to remove): Pinterest pin "Shaker Kitchen with a Waterfall Island and Seating for Three" scheduled 24 Dec 19:00 (IMG_1216) and its image media/2026-12/pinterest/abj-pin-shaker-kitchen-island-for-hosting.jpg in the public repo; Apple Business has 34 Eye Property shoot photos in review (check for kitchen shots).
