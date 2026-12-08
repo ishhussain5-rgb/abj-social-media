@@ -2387,3 +2387,17 @@ DEV 352674703 / rec 5644237603 (/bespoke-bedrooms-dev-b3n6). Backup abj_svc_bak 
   "Panelled headboard walls and fluted detail, with lighting built in."); Dark & dramatic -> graphite marble-effect
   wardrobes (BespokeBedrooms40, watermark cropped off, text "Graphite, marble-effect and deep woodgrain finishes.").
   Backups 'bedrooms-hero3-dev-20261208', 'bedrooms-hero3b-dev-20261208'. Headings and links unchanged; 0 broken images.
+- 17:15 Ish loved the fluted hero but said the transitions looked pixelated/blurry (the 1600 file had been re-encoded
+  a second time at crf 30). Rebuilt from the frames at 1920x1080, 30 fps, libx264 slow/film crf 19 master, then light
+  hqdn3d + crf 24 aq-mode 3: wide 5.0 MB, phone 3.0 MB (web-media-v @c14da2b hero/abj-bedrooms-fluted-hq-*). Clean
+  through the crossfades. (Hero is deferred until after load, so it doesn't affect LCP.)
+- Ish: intro photo had an Ideal4Finance banner baked in (Tilda gallery image abj-bed53.jpg, picked at random from the
+  gallery POOL by the page's inline intro script), and the walnut bed reviews photo was "disgusting". He said use
+  Stori Collection (storicollection.com, Uform) photos: ABJ buys from them. 40 bedroom images taken from their 5 range
+  pages (Aldana, Dawson, Kensington, Zola Soft Matte, Pembridge). Used (web-media-v @c14da2b photos/stori/):
+  intro = Aldana Stone (static <figure class="mix"> in the intro, so the random picker no longer runs on this page);
+  sty Dark & dramatic = Aldana Marine (text "Deep, moody colours with lit display cabinets."); Loft & eaves =
+  Pembridge Taupe Grey 2; Children & teens = Zola Soft Matte Cashmere 1A; Desks & study nooks = Kensington Porcelain 1;
+  fp thumb 1 = Dawson Cashmere 1A "Window seat & wardrobes"; reviews band = Zola Soft Matte Graphite 1.
+  Backup 'bedrooms-stori-dev-20261208'. Headings/links unchanged, 0 broken images.
+- TO FLAG: the intro picker POOL on other pages still includes abj-bed53 (finance banner) and BespokeBedrooms19 (banned).
