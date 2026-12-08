@@ -2413,3 +2413,17 @@ Checks: 6/6 Tilda servers serving the new version; desktop hero 1920 HQ film pla
 no sideways scroll; phone 390 hero phone film, no sideways scroll. PageSpeed mobile 95 (LCP 2.3 s, CLS 0.002),
 desktop 98 (LCP 0.6 s, CLS 0), accessibility/best practices/SEO 100.
 Still live elsewhere: the banned bedroom film on the homepage, and the Decors film (same home) - waiting on Ish.
+
+## Media walls page premium on DEV (8 Dec 2026 ~17:40)
+DEV 352685103 / rec 5644238303 (/media-walls-dev-m9t5). Backup 'mediawalls-premium-dev-20261208'.
+Media on web-media-v @aee957d (mediawalls/): hero = Park Road DSLR (Photos/IMG_5526 LED-framed oak-slat wall, push-in ->
+IMG_5536 LED-lit stone top close-up), 1920 HQ (wide 5.1 MB, phone 1.9 MB); caption "Oak-slat media wall with an
+LED-framed TV" (second hero video B removed). Photos (graded) from the gallery Media Walls folder, one room each:
+sty Slatted timber = Media_Wall_1; With a fire = BespokeMediaWalls16; Floating units = BMW30; Lighting = Media_Wall_11;
+Storage = Stori Pembridge Taupe Grey 4 (TV unit, ABJ supplier). fp main = Media_Wall_5 (marble surround + lit glass
+cabinets), thumbs "The detail" = BMW92, "Slats & long fire" = BMW47. Reviews band (q1 + rvx merged into qt, 4 reviews)
+= Media_Wall_10. Booking band = BMW90 (was a kitchen island photo). Intro photo = BMW5 (static figure.mix).
+Film unchanged (abj-mediawalls-film @d72512b: Laila's living room + Fendale); chapter stills mediawalls/ch/ch1-6,
+premium-pages @8742872 FILMS entry. Scripts -> premium-all @d39ab2a + premium-pages @8742872.
+Dry run: 1 H1, headings/links/JSON-LD identical. Checked desktop (hero 1920, film cards, 0 broken, no sideways scroll,
+height 7,611) and phone 390 (phone hero, no sideways scroll).
