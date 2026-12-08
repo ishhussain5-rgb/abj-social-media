@@ -2328,3 +2328,14 @@ DEV 352674603 / rec 5644232003 (/bespoke-wardrobes-dev-w4m8). Backup abj_svc_bak
     no longer sets the height, quote type clamp(22px,1.55vw,30px). Wardrobes DEV 531 px; LIVE Kitchens updated to @8a8bbfc
     (backup 'kitchens-qt-live-20261208'), band 468 px, everything visible.
   - Checked 1536 + 390: 0 broken images, no sideways scroll. Hero walk-in vs fp main confirmed different rooms.
+
+## Premium Wardrobes page LIVE (8 Dec 2026 ~15:05; Ish: "amazon please make live")
+Live /bespoke-wardrobes 73280437 / rec 5657532803, targeted edits on the LIVE code (live has newer intro, calculator,
+budget planner and details content than DEV - kept). Backup abj_svc_bak tag 'wardrobes-premium-live-20261208'.
+- 17 photo URLs -> graded media/premium @5294066; hero = DEV hero (walk-in film only); fp = DEV fp (new photos, captions,
+  link+text span); sty cards 4-5 = DEV images (walnut sliding open, walnut hinged mirror); q1 -> DEV qt (merged reviews,
+  white bedroom photo); rvx removed; premium-all.js @d39ab2a + premium-pages.js @8a8bbfc after abjtools.js.
+- Dry run: 26 headings identical, 1 H1, no links lost/added, JSON-LD identical, 0 DEV links, 1 hero video.
+- Checked live: 6/6 fetches new (servers 3, 5, 9, 22), hero + phone film play, reviews one at a time, film stage cards,
+  viewer on the 3 fp photos, budget link, 0 broken images, no console errors, 390 no sideways scroll, index/canonical unchanged.
+- PageSpeed: mobile 96 / LCP 2.3 s / TBT 60 ms / CLS 0.002 / A11y 100 / BP 100 / SEO 100; desktop 98 / LCP 0.6 s / CLS 0.
