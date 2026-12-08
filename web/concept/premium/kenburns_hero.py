@@ -8,15 +8,15 @@ def ease(t): return t*t*(3-2*t)
 def lerp(a,b,t): return tuple(x+(y-x)*t for x,y in zip(a,b))
 def render(kind):
   W,H=(1600,900) if kind=='wide' else (720,1280); ar=W/H
-  A=Image.open(S+'/g_1216.png'); B=Image.open(S+'/g_8597.png')
+  A=Image.open(S+'/g_8614.png'); B=Image.open(S+'/g_8597.png'); C=Image.open(S+'/g_8612.png')
   if kind=='wide':
-    shots=[(A,box(2700,1848,5400,ar),box(2640,1900,4900,ar),6.5),
+    shots=[(A,box(3330,1760,4468,ar),box(3550,1820,3900,ar),6.5),
            (B,box(1856,2910,3712,ar),box(2050,2930,3500,ar),5.5),
-           (A,box(2050,1800,2750,ar),box(2150,1820,3050,ar),5.5)]
+           (C,box(2000,2600,2700,ar),box(1900,2700,3100,ar),5.5)]
   else:
-    shots=[(A,box(2640,1800,2020,ar),box(2640,1950,1820,ar),6.5),
+    shots=[(A,box(3700,1856,2088,ar),box(3650,1950,1900,ar),6.5),
            (B,box(1900,2784,3132,ar),box(2050,2950,2900,ar),5.5),
-           (A,box(1750,1900,1500,ar),box(1850,1900,1700,ar),5.5)]
+           (C,box(1856,2900,2700,ar),box(1856,2784,3100,ar),5.5)]
   # clamp boxes inside images
   def clamp(b,im):
     x0,y0,x1,y1=b; w,h=x1-x0,y1-y0; X,Y=im.size
