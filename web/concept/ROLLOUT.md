@@ -2286,3 +2286,17 @@ width/height on images). Backup abj_svc_bak tag 'kitchens-premium-live-20261208'
   view-transition notices). Desktop height 7,595 px at 1536.
 - PageSpeed (pagespeed.web.dev): mobile 94 / FCP 2.3 s / LCP 2.3 s / TBT 140 ms / CLS 0 / A11y 100 / BP 100 / SEO 100;
   desktop 99 / LCP 0.6 s / TBT 50 ms / CLS 0 / SEO 100.
+
+## Wardrobes page premium on DEV (8 Dec 2026 ~14:40; Ish: "lets go to the next page")
+DEV 352674603 / rec 5644232003 (/bespoke-wardrobes-dev-w4m8). Backup abj_svc_bak tag 'wardrobes-premium-dev-20261208'.
+- Hero: one film only - walk-in dressing room (abj-wardrobes-A, sharpness 808-932 vs homepage 412); film B (loft dressing
+  table, soft at ~300, window view) removed with its caption; data-mp dropped. Loops (checked t 8.0 -> 1.8).
+- Reviews: q1 quote band + rvx cards merged into one qt band (same as Kitchens): Iftikhar Ahmed, Daniel, James L., Tayyab A.,
+  one at a time; h2 "What our wardrobe customers say" kept; "Read all our Google reviews" link kept. Photo: Fendale Lane
+  white gloss loft dressing room (DSC03485, cropped below the loft hatch, graded) media/premium/abj-w-fendale-dressing.webp
+  @4d2a267 - not used elsewhere on the page.
+- Film band: same stage as Kitchens with 5 chapter cards (films/premium/wardrobes-ch @70118bb). premium-pages.js @66357a6
+  now holds chapters per film (kitchens + wardrobes); live Kitchens still on @c41ec34 (same behaviour there).
+- Scripts: premium.js/2/3 -> premium-all.js @d39ab2a + premium-pages.js @66357a6. Budget planner behind its link.
+- Dry run: headings identical, 1 H1, no links lost. Checked 1536 + 390: no broken images, no sideways scroll, hero plays.
+  Height at 1536: ~8,000 -> 6,796 px.
