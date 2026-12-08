@@ -2264,3 +2264,9 @@ DEV 352648603 / rec 5644015603. Backups abj_svc_bak '...-before-kitchens-premium
 - Eye Property hero files (abj-kitchens-shaker-*) removed from the repo (also needed: tracked size had gone over jsDelivr's 50 MB, @3525b96 returned 403 for one file). Now ~50.55 MB.
 - Kitchens DEV 352648603 rec 5644015603: files + caption "Cream handleless kitchen, marble waterfall island". Backup `kitchens-hero5-dev-20261208`. Checked desktop 1600px and phone 720x1280 playing, no Eye/sage files on the page, 1 H1, no sideways scroll.
 - STILL OUT THERE (needs Ish's OK to remove): Pinterest pin "Shaker Kitchen with a Waterfall Island and Seating for Three" scheduled 24 Dec 19:00 (IMG_1216) and its image media/2026-12/pinterest/abj-pin-shaker-kitchen-island-for-hosting.jpg in the public repo; Apple Business has 34 Eye Property shoot photos in review (check for kitchen shots).
+
+### 8 Dec 2026 (14:10): Kitchens DEV film band fills the gap on desktop
+- Ish: empty space between the "Seven details" text and the short vertical reel looked odd on desktop.
+- premium-pages.js @c41ec34 (desktop >=1025px only): film band columns 0.8fr / 1.6fr / 0.78fr; the reel sits large (66vh, 440-600px tall) in the middle of a wide stage, with the previous and next features shown either side as dimmed cards (7 chapter stills, films/premium/kitchens-ch/ch1-7.webp @7537ee3, 117 KB total) that fade towards the edges; clicking a card jumps the film to that feature and the cards follow the film. Phones unchanged.
+- Tried first: blurred live copy of the film behind the reel (canvas) - looked like phone-video bars, dropped.
+- Checked at 1366, 1536, 1920 and 3440 wide: no sideways scroll, band 490-730px tall, clicks seek and play. Backup `kitchens-filmstage-dev-20261208`.
