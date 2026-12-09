@@ -2687,3 +2687,11 @@ DEV 352714403 / rec 5644309203 (/bespoke-hallways-dev-h4j8). Backups 'hallways-p
 Dry run: 1 H1, h2 9 = 9, links 93 = 93, JSON-LD 1 = 1, 0 stray comment text.
 Checks: 6/6 servers; 1500/1920 hero loops; 0 broken, no duplicate images, no sideways scroll; footer 1920 296 /
 1500 343 / phone 763, no hidden links; phone 390 phone glide, 9.4 screens.
+
+## Hallways premium LIVE (9 Dec 2026 ~16:45; Ish: "the difference is night and day. please make live")
+/bespoke-hallways 73340083 rec 5657547203, backup 'hallways-premium-live-20261209'. __golive (premium block copied
+correctly: rep.prem 303) + ABJ FOOTER COMPACT + FOOTFIT desktop/tablet off (3/1). Dry run: h1 1, h2 9 = 9, links
+99 = 99, JSON-LD 1 = 1, 0 dev links, 0 stray text.
+Checks: 6/6 servers; title/canonical/robots unchanged; 54 internal links ok; 27 media 200; JSON-LD 3/3; hero plays
+1920/1366 wide, 390 phone; 0 broken, 0 duplicates, no sideways scroll; footer 315/341/714, no hidden links;
+PageSpeed mobile 95/100/100/100.
