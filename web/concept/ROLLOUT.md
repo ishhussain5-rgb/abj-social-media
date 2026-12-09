@@ -2524,3 +2524,15 @@ Dry run: 1 H1, links 119 = 119, JSON-LD 2 = 2, h2 10 -> 11 (reviews heading). Ch
 0 broken images, no sideways scroll, height 8,670 -> 7,897) and phone 390 (phone hero, no sideways scroll, 10.7 screens).
 Found: BespokeBedrooms19 and abj-bed53 sit in the intro photo pool inside every page's own record (about 69 pages), not
 in shared code. Removing them means republishing every page; asked Ish.
+- 9 Dec ~11:25 Ish: "The decors page is showing what i would class as media walls so it's confusing." Every TV wall
+  removed from the DEV page (backups 'decors-premium-dev-panelling-20261209', 'decors-premium-dev-copy-20261209'):
+  hero -> walnut loft panel wall (BespokeBedrooms27) -> navy panelled room (Stori Aldana Marine 1) -> graphite headboard
+  wall (Stori Zola Graphite 1), web-media-v @31abc38 decors/hero/abj-decors-panel-*, caption "Walnut, navy and
+  graphite panelled walls"; sty Dark & dramatic -> abj-dc-dark-slat (regraded original), Painted panels -> navy
+  panelled bedroom (BespokeBedrooms45, watermark cropped out); fp main -> arched upholstered headboard
+  (BespokeBedrooms16); reviews band -> sage panelled loft (Stori Aldana Reed Green 2); film -> new 17 s panelling-only
+  cut (slat meets stone, Fendale DSC03540 oak + gloss, Laila hallway IMG_5455 lit panel, fluted doors, fluted slope),
+  decors/film2 + decors/ch2, premium-pages @ec5e218, JSON-LD updated; fp copy "media space ... media wall" ->
+  "seating ... bedroom or kitchen"; brochure link no longer offers the media wall catalogue on this page (inline
+  ABJ MOBILE rule /media-wall|alcove|decors/ -> /media-wall|alcove/, so it offers the main ABJ brochure).
+  LIVE /bespoke-decors-peterborough still has the 19 s film from earlier today, which has 3 TV shots.
