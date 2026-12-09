@@ -2634,3 +2634,14 @@ bookcase, monitor), caption "Built-in desk, shelving and cupboards in a home stu
 (none before). Cards/fp/booking unchanged. Checks: 6/6 servers, 1500 hero loops + cards, narrow -> wide cards,
 0 broken, no duplicates, phone 10.4 screens, no sideways scroll.
 NOTE: web-media-w is now 44.8 MB. Next pages' media go on a NEW branch (web-media-x).
+
+## Compact footer on Office DEV (9 Dec 2026; Ish: "the footer is an entire window, it need to be halved at least")
+DEV 352693703 / rec 5644307403 only. Two in-body blocks before `<!-- ABJ PREMIUM`: `<!-- ABJ FOOTER COMPACT -->` (round 1)
+and inside it `/* FOOTER v2 */` (round 2, selectors `html body #kc`). Delete the block to undo. Backups
+office-dev-footer-…footer7-20261209. No text or links removed (SEO-neutral): desktop hides only the small brand column
+(logo is in the header), lists run in 2-3 columns, socials share a row with the legal line at 1600+, "Areas we cover"
+is one row, CTA row slimmer. The fade-in reveal is switched off inside the footer (`.ft .pr-r` forced visible): at the
+bottom of the page the last row of links could never scroll far enough up to fade in.
+Heights (was 730 at 1920): 1920 296 (27% of a 1080 screen), 1600 345, 1440 343, 1366 342, 1280 363, 1100 410,
+1024 515, 768 582, phone 390 763 (unchanged layout, slimmer spacing). No sideways scroll or clipped links at any width.
+Next: on Ish's OK, make Office live (__golive + this block), then roll the block out to the other pages if he asks.
