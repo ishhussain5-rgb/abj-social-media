@@ -2624,3 +2624,13 @@ Dry run: 1 H1, headings and links identical, JSON-LD 2 = 2 valid, 0 dev links.
 Checks: 6/6 servers; canonical/robots/title unchanged; 58 internal links ok; 27 jsDelivr media 200; 4 JSON-LD valid;
 1500 wide hero loops, film cards, 0 broken, no duplicates, no sideways scroll; narrow -> wide still builds the cards;
 phone 390 phone hero, 10.3 screens, no sideways scroll; no console errors; PageSpeed 95/100/100/100.
+
+## Home offices page premium on DEV (9 Dec 2026 ~13:15; Ish: "move onto the next one")
+DEV 352693703 / rec 5644307403 (/office-renovations-dev-o3f7). Backup 'office-premium-dev-20261209'.
+Media web-media-w @1171489 (office/). Hero: old two-photos-per-frame clip C (repeated the library and desk-nook cards)
+replaced by a 15 s photo glide of one white home study (Eye Property IMG_1182 desk + shelving -> IMG_1186 cupboards,
+bookcase, monitor), caption "Built-in desk, shelving and cupboards in a home study". Intro figure: oak open shelves
+(Laila's House Shoot IMG_1583). Film unchanged, chapter cards ch1-5 (premium-pages @b43a1cd). No reviews section
+(none before). Cards/fp/booking unchanged. Checks: 6/6 servers, 1500 hero loops + cards, narrow -> wide cards,
+0 broken, no duplicates, phone 10.4 screens, no sideways scroll.
+NOTE: web-media-w is now 44.8 MB. Next pages' media go on a NEW branch (web-media-x).
