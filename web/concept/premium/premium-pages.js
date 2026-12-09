@@ -137,6 +137,9 @@
   figs.forEach(function (f, i) {
     f.setAttribute('tabindex', '0'); f.setAttribute('role', 'button');
     f.setAttribute('aria-label', 'View larger photo: ' + (f.querySelector('img').alt || ''));
+    // the figure now acts as a button, so a figcaption inside it no longer has a figure to belong to (Lighthouse:
+    // "accessibility tree is not well-formed"); the button's label already carries the photo's description
+    var fcap = f.querySelector('figcaption'); if (fcap) fcap.setAttribute('aria-hidden', 'true');
     f.addEventListener('click', function () { open(i); });
     f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
   });
