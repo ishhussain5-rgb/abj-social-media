@@ -2458,3 +2458,15 @@ Ish: make "Design it in 3D" more powerful, intuitive, a real journey, close to r
   and 390x844, no console errors. Tested on the DEV page in Chrome: effects on, 5 steps, finale card.
 - Not done yet: photo-real materials (real wood/stone textures), bevelled door edges, window light shafts,
   high-quality still at the end.
+- 9 Dec 10:00 designer3d.js v3.1 @95dbc39 on DEV 405333603 (backups 'dev-designer3d-v3b-20261209',
+  'dev-designer3d-v31-20261209'). Ish: "make this an industry standard".
+  - Softened edges: bx() now builds RoundedBoxGeometry (radius 1.2-4.5 mm, UVs re-projected for textured boards),
+    static import from three@0.160.0 examples +esm. Off on LOW devices.
+  - Texture relief: bump + roughness maps derived from the wood/plank/chevron canvases; plaster bump on walls.
+  - Daylight: SpotLight placed outside the first window (WINS registry in windowOn), pane-shaped gobo map, shadows,
+    85 cd, off in evening/photo/AR/LOW. Gotcha: setting shadow.camera.near by hand kills spot light maps (the map is
+    clipped to the shadow camera range) - leave it at the default.
+  - Save picture: rendered at up to 3x (max ~3200 px wide) with 24 AO samples, then restored.
+  - ?d3hq=1 forces full quality (for testing on machines detected as low power).
+  - Tested headless (all four rooms, finale, save) and in Chrome on the DEV page at 1500 wide: effects on, daylight
+    patch on the floor, clean shading. Live designer still v2.
