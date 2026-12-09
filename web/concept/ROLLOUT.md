@@ -2551,3 +2551,13 @@ in shared code. Removing them means republishing every page; asked Ish.
   LIVE /bespoke-decors-peterborough film repointed to it (backup 'decors-live-mediaw-20261209', same film, no visible
   change). Live Kitchens/Bedrooms heroes stay on web-media-v @2f22bb0 (48.1 MB, under the limit). PUT NEW MEDIA ON
   web-media-w (or a new branch), never on web-media-v.
+
+## Premium Decors (wall panelling) page LIVE (9 Dec 2026 ~11:55; Ish: "oh much better please make live")
+/bespoke-decors-peterborough 73195791 rec 5657538603, backup 'decors-premium-live-20261209'. Targeted edits (live
+calc/det/bp/proc kept): hero, sty, fp, film section swapped in from DEV (dev links converted); q1 -> DEV qt; static
+figure.mix intro photo (hooks); booking img; VideoObject JSON-LD from DEV; brochure rule /media-wall|alcove/; premium-all
+@d39ab2a + premium-pages @670756a after ABJ A11Y. All media on web-media-w @35b1357.
+Dry run: 1 H1, 22 headings (h2 "What our customers say" added, h3 "Painted panels" removed), links identical,
+JSON-LD 2 = 2 and valid, 0 dev links. Verified: 6/6 servers new; canonical/robots/title unchanged; 1500 wide: hero 1920
+loops, 0 broken images, no duplicates, no sideways scroll, film + chapter cards, reviews band; phone 390: phone hero,
+no sideways scroll, 10.6 screens. PageSpeed 96 / 100 / 100 / 100.
