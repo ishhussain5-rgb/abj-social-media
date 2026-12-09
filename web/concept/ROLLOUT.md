@@ -2695,3 +2695,16 @@ correctly: rep.prem 303) + ABJ FOOTER COMPACT + FOOTFIT desktop/tablet off (3/1)
 Checks: 6/6 servers; title/canonical/robots unchanged; 54 internal links ok; 27 media 200; JSON-LD 3/3; hero plays
 1920/1366 wide, 390 phone; 0 broken, 0 duplicates, no sideways scroll; footer 315/341/714, no hidden links;
 PageSpeed mobile 95/100/100/100.
+
+## Bathroom cabinetry premium on DEV (9 Dec 2026 ~17:00)
+DEV 352714503 / rec 5644313603 (/bathroom-cabinetry-dev-c6v2), backup 'bathroom-premium-dev-20261209'.
+Media web-media-x @9cef818 bathroom/hero, bathroom/photos (branch now 9.1 MB).
+- Hero: old clip C (pairs of photos of the oak vanity room, which the cards/fp already show 3 times) -> 15 s glide of
+  the grey fluted vanity bathroom (not elsewhere on the page). No stills exist, so two sharpest frames were taken from
+  the handheld clip abj-bathroom-A (t=7.7 s single basin under round brass mirror; t=11.3 s double vanity with gold bath
+  tap), upscaled 1.5x, sharpened, graded, glided (no handheld wobble). Slightly softer than photo heroes.
+  Caption "A grey fluted vanity with brushed-gold handles and taps". wide crf 26 1.3 MB, phone 0.7 MB.
+- Intro: freestanding bath with brushed-gold floor tap (frame t=5.5 s), different view from the hero shots.
+- Premium scripts + ABJ FOOTER COMPACT. No film section (none before). Cards/fp/booking unchanged.
+Dry run: h1 1, h2 9 = 9, links 89 = 89, JSON-LD 1 = 1, 0 stray. Checks: 6/6; 1500/1920 wide, 390 phone loops;
+0 broken, no duplicates, no sideways scroll; footer 296/343/763, no hidden links; phone 9.5 screens.
