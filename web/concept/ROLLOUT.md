@@ -2725,3 +2725,15 @@ Dry run: h1 1, h2 9 = 9, links 95 = 95, JSON-LD 1 = 1, 0 dev links, 0 stray. Che
   jsDelivr minifies). Bathroom live + DEV switched to it (backups bathroom-pp-*, bathroom-pp2-*). Other pages still
   load premium-pages.js @b43a1cd (old fpViewer) - switch them in one batch. Edit main, then copy to web-media-x/js.
   Re-run: Accessibility 100; viewer opens on click and Enter, closes, caption "Stone basin 2/3".
+- Bathroom live re-test on the normal (cached) link: PageSpeed mobile 96/100/100/100.
+
+## Upholstery premium on DEV (9 Dec 2026 ~17:20)
+DEV 352693603 / rec 5644317103 (/upholstery-dev-u5h9), backup 'upholstery-premium-dev-20261209'.
+Ish: no spare upholstery photos (all 10 Bed* gallery images already on the page) -> "find one from storicollection and
+failing that" reuse 2 page photos. Used Stori (ABJ supplier, allowed): hero = 15 s glide Aldana Marine 2 (pink velvet
+bed + buttoned bench, teal panelled walls) -> Aldana Marine 1 (whole room, chandelier); phone = same two, bed-centred.
+Caption "A velvet upholstered bed and buttoned bench against panelled walls". Intro = Stori Dawson Light Grey 1 (plum
+upholstered headboard wall). web-media-x @6b71f44 upholstery/hero, upholstery/photos (branch 14 MB).
+premium-pages from web-media-x @a679c9a (img buttons). Footer compact. Old hero C (two bedrooms side by side) removed.
+Dry run: h1 1, h2 7 = 7, links 88 = 88, JSON-LD 1 = 1, 0 stray. Checks: 6/6; 1500/1920 wide, 390 phone; 0 broken,
+no duplicates, no sideways scroll; footer 305/354/799; photo buttons on img (3), none on figure.
