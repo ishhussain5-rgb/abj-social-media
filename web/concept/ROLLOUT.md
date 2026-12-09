@@ -2774,3 +2774,13 @@ no duplicates, no sideways scroll; footer 305/354/799; phone 6.9 screens.
 - Backups: hmo-dev-rooms-hero-20261209, hmo-dev-cardswap-20261209. Live /hmo-makeover untouched until Ish approves.
 - Ish: "hmo also includes kitchen" → hero rebuilt as a 22 s loop `web-media-x@be84632/hmo/hero/abj-hmo-mix2-*`: tenant room (Zola Cashmere) → laundry | compact L-shaped kitchenette (panels swapped so the kitchen sits clear of the text overlay) → tenant room (Zola White) → utility | corner sink. Kitchen frames from the old abj-hmo-C clip (not the island kitchen). Caption "HMO rooms, shared kitchens & laundry". Backup hmo-dev-mix2-20261209.
 - LIVE 9 Dec 2026 ~18:30 (Ish approved): /hmo-makeover 73279797 / rec 5657563103 via __golive2 + __FB + __fixcode(c,true); backup 'hmo-live-premium-20261209'. Hero, styles cards (photo swap), intro, booking image, premium scripts (web-media-x a679c9a .min.js) and compact footer all copied. Checks: title/canonical/robots unchanged, 1 H1, 6 H2, 3 JSON-LD valid, 54 internal links OK, 26 media OK, no dev links; 1920/1366/390 hero playing, no broken/duplicate images, no sideways scroll, footer links visible; no console errors; plain URL serves new version. PageSpeed mobile 95/100/100/100.
+
+## About premium on DEV (9 Dec 2026 ~19:00)
+DEV 354002803 / rec 5644393503 (/about-abj-dev-a5b9). Media web-media-x @aac4460 about/.
+- Hero: still kc-booth-l replaced by a 15 s glide from the 19.12.24 showroom shoot: IMG_2598 (island and gold-vein splashback) -> IMG_2624 (designer at work at the showroom desk). Caption "Our showroom at Brassey Close, Peterborough". Video tag + ABJ HERO DEFER script copied from HMO.
+- Intro photo: IMG_2621 (Modern Quartz Stone sample rack), alt "Quartz worktop samples on display in the ABJ showroom".
+- Premium block (premium-all d39ab2a + premium-pages.min a679c9a) and ABJ FOOTER COMPACT (copied from HMO DEV) added after ABJ A11Y.
+- About DEV has the older ABJ FOOTFIT block: its desktop/tablet media queries and its matchMedia('(min-width:1025px)') social-row mover set to 99999px (the mover pushed .ft-s into .ft-top and caused 269px sideways scroll at 1366).
+- Removed the banned BespokeBedrooms19 entry from the page's photo pool array.
+- Checks 1920/1366/1024/390: hero plays, no broken/duplicate images, no sideways scroll, footer 305/354/536/714 px, footer links visible.
+- Helpers note: the Tilda tab reloaded and lost the ad-hoc helpers (__gp, __golive, __golive2, __FB, __fixcode). abjRec/abjCode reloaded from abjrec.js; the rest done by hand.
