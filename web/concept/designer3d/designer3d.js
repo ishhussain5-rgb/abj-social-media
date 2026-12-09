@@ -1,9 +1,10 @@
-/* ABJ 3D room designer v2 (23 Nov 2026). Kitchen, fitted bedroom, wardrobe and media wall built live in three.js.
+/* ABJ 3D room designer v3 (9 Dec 2026: ambient occlusion + evening glow pipeline, step-by-step journey with camera focus, finished reveal). v2 (23 Nov 2026). Kitchen, fitted bedroom, wardrobe and media wall built live in three.js.
    Markup + styles: designer3d.html (section #d3). Booking hand-off: sessionStorage 'abj_design' (read by ABJ DESIGNFILL on the
    booking form) now includes a link that reopens the exact design (#d3=...). GA event: room_designer_3d.
    v2: inspire-me looks, tap the room to change it, doors/drawers that open, share link, day/evening lighting, floor + wall
    choices, ceiling height + window, eye-level view, fitted bedroom, contact shadows, adaptive quality for older phones. */
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/+esm';
+const JSM = 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/';
 
 const $ = i => document.getElementById(i);
 const root = $('d3');
@@ -172,6 +173,31 @@ const sun = new THREE.DirectionalLight('#fff3e3', 1.55); sun.castShadow = true;
 sun.shadow.mapSize.set(LOW ? 1024 : 2048, LOW ? 1024 : 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.025;
 scene.add(sun, sun.target);
 let G = null, EVE = false, ANIMS = [], LIGHTS = [], VIS = 'room';
+/* v3 (9 Dec 2026) realism: ambient occlusion in every corner and under every unit, a soft glow on lights, filmic output.
+   Loaded after the first picture is on screen; if it can't load (old phone, blocked script) the plain view carries on. */
+let FX = null;
+function fxOn() { return FX && VIS === 'room' && !(R.xr && R.xr.isPresenting); }
+function draw() { if (fxOn()) FX.composer.render(); else R.render(scene, cam); }
+function fxSize() { if (!FX) return; const v = new THREE.Vector2(); R.getDrawingBufferSize(v); FX.composer.setPixelRatio(1); FX.composer.setSize(v.x, v.y); }
+async function fxLoad() {
+  if (LOW && small && (navigator.deviceMemory || 8) <= 2) return;
+  try {
+    const [ec, rp, ao, bl, op] = await Promise.all(['EffectComposer', 'RenderPass', 'GTAOPass', 'UnrealBloomPass', 'OutputPass'].map(n => import(JSM + 'postprocessing/' + n + '.js/+esm')));
+    const v = new THREE.Vector2(); R.getDrawingBufferSize(v);
+    const rt = new THREE.WebGLRenderTarget(v.x, v.y, { type: THREE.HalfFloatType, samples: LOW ? 2 : 4 });
+    const composer = new ec.EffectComposer(R, rt);
+    composer.addPass(new rp.RenderPass(scene, cam));
+    const gtao = new ao.GTAOPass(scene, cam, v.x, v.y);
+    gtao.updateGtaoMaterial({ radius: .7, distanceExponent: 1.3, thickness: 1.4, scale: 1.6, samples: LOW ? 8 : 16, screenSpaceRadius: false });
+    gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 12, radiusExponent: 1, rings: 4, samples: LOW ? 12 : 24 });
+    gtao.blendIntensity = .92;
+    composer.addPass(gtao);
+    const bloom = new bl.UnrealBloomPass(new THREE.Vector2(v.x / 2, v.y / 2), .1, .5, 1.6);
+    composer.addPass(bloom);
+    composer.addPass(new op.OutputPass());
+    FX = { composer, gtao, bloom }; fxSize(); mood();
+  } catch (e) { FX = null; }
+}
 const ctx = o => { if (o) o.userData.ctx = 1; return o; };
 
 function envScene(k) {
@@ -951,7 +977,7 @@ function bedroom(p) {
 
 /* ================================================================== camera */
 const C = { az: .55, pol: 1.1, zoom: 1, t: new THREE.Vector3(1.5, 1, 1), fit: 6, tw: null, mode: 'orbit', yaw: 0, pitch: -.08, fov: 58 };
-const VIEWS = { angle: [.55, 1.08], front: [0, 1.32], top: [.12, .42] };
+const VIEWS = { angle: [.55, 1.14], front: [0, 1.32], top: [.12, .42] };
 function viewOf(n) { if (n === 'angle' && S.t === 'k' && (S.k.lay === 'U' || S.k.lay === 'galley')) return [.2, .86]; return VIEWS[n] || VIEWS.angle; }
 function camPos(az, pol, dist, t) { const s = Math.sin(pol); return new THREE.Vector3(t.x + dist * s * Math.sin(az), t.y + dist * Math.cos(pol), t.z + dist * s * Math.cos(az)); }
 function applyCam() {
@@ -1002,16 +1028,17 @@ function setView(view) {
   if (was === 'eye') fade(() => { C.mode = 'orbit'; applyCam(); go(); }); else go();
   UI.hint();
 }
-function fade(fn) { cv.style.opacity = '0'; setTimeout(() => { fn(); R.render(scene, cam); cv.style.opacity = '1'; }, 200); }
+function fade(fn) { cv.style.opacity = '0'; setTimeout(() => { fn(); draw(); cv.style.opacity = '1'; }, 200); }
 function spin() { if (C.mode === 'eye') return; const v = viewOf(S.view || 'angle'), t0 = performance.now(), a0 = v[0] - .45; C.tw = now => { const k = Math.min(1, (now - t0) / 1100), e = 1 - Math.pow(1 - k, 3); C.az = a0 + (v[0] - a0) * e; C.pol = v[1]; C.zoom = 1; applyCam(); return k < 1; }; req(); }
 
 /* ================================================================== lighting mood */
 function mood() {
   scene.environment = EVE ? ENV.eve : ENV.day;
   if (VIS === 'room') { scene.background = BG; BG.set(EVE ? '#15171a' : '#E9E3D8'); } else scene.background = null;
-  hemi.intensity = EVE ? .07 : .55; hemi.color.set(EVE ? '#9fb3d9' : '#fffaf2');
-  sun.intensity = EVE ? .14 : 1.55; sun.color.set(EVE ? '#9fb3d9' : '#fff3e3');
-  R.toneMappingExposure = (EVE ? 1.25 : 1.02) * (VIS === 'photo' ? PH.exp : 1);
+  hemi.intensity = EVE ? .07 : (FX ? .34 : .55); hemi.color.set(EVE ? '#9fb3d9' : '#fffaf2');
+  sun.intensity = EVE ? .14 : (FX ? 2.1 : 1.55); sun.color.set(EVE ? '#9fb3d9' : '#fff3e3');
+  R.toneMappingExposure = (EVE ? 1.25 : (FX ? 1.08 : 1.02)) * (VIS === 'photo' ? PH.exp : 1);
+  if (FX) { FX.bloom.enabled = EVE; FX.bloom.strength = .22; }
   LIGHTS.forEach(l => { l.intensity = l.userData.base * (EVE ? l.userData.eve : 1); });
   if (MT.skyM) { MT.skyM.map = skyTex(EVE); MT.skyM.needsUpdate = true; }
   if (MT.glowM) MT.glowM.opacity = EVE ? .9 : .55;
@@ -1029,7 +1056,7 @@ function tick(now) {
   let more = false;
   if (C.tw) { if (C.tw(now)) more = true; else C.tw = null; }
   for (const g of ANIMS) { const a = g.userData.anim; if (a.v !== a.t) { const d = a.t - a.v, st = dt / 480; a.v = Math.abs(d) <= st ? a.t : a.v + Math.sign(d) * st; applyAnim(g); more = true; } }
-  if (need || more) { R.render(scene, cam); need = false; }
+  if (need || more) { draw(); need = false; }
   if (more || ptrs.size) { if (dt > 50) slow++; else slow = Math.max(0, slow - .5); if (slow > 10 && PR > 1) { PR = Math.max(1, PR - .35); R.setPixelRatio(PR); resize(); slow = 0; } }
   if (more) raf = requestAnimationFrame(tick); else lastT = 0;
 }
@@ -1047,7 +1074,7 @@ function soon() { if (pend) return; pend = requestAnimationFrame(() => { pend = 
 function resize() {
   if (VIS === 'photo' && PH.img) { layoutPhoto(); return; }
   const r = stage.getBoundingClientRect(); if (!r.width || !r.height) return;
-  R.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix();
+  R.setSize(r.width, r.height, false); fxSize(); cam.aspect = r.width / r.height; cam.updateProjectionMatrix();
   if (info) { C.fit = fitDist(info.size); applyCam(); } req();
 }
 new ResizeObserver(resize).observe(stage);
@@ -1124,7 +1151,7 @@ function share() {
   UI.pop('share');
 }
 function snap() {
-  R.render(scene, cam);
+  draw();
   let href;
   if (VIS === 'photo' && PH.img) { const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; const x = c.getContext('2d'); x.drawImage(PH.img, 0, 0, c.width, c.height); x.drawImage(cv, 0, 0); href = c.toDataURL('image/jpeg', .92); } else href = cv.toDataURL('image/jpeg', .92);
   const a = document.createElement('a'); a.href = href; a.download = 'abj-my-' + NAME[S.t].replace(' ', '-') + '-design.jpg';
@@ -1334,14 +1361,60 @@ $('d3-xr').addEventListener('beforexrselect', e => { if (e.target.closest('butto
 $('d3-xr').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !XR) return; if (b.dataset.xr === 'end') XR.session.end(); else if (XR.anchor) XR.anchor.rotation.y += (b.dataset.xr === 'l' ? 1 : -1) * Math.PI / 12; });
 
 UI.onChange = k => { if (k === 'lay' || k === 'isl' || k === 'preset') rebuild(true); else soon(); if (k === 'preset') spin(); };
-UI.onType = () => { UI.pop(null); if (C.mode === 'eye') { C.mode = 'orbit'; S.view = 'angle'; root.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === 'angle')); } rebuild(true); };
+UI.onType = () => { finishOff(); UI.pop(null); if (C.mode === 'eye') { C.mode = 'orbit'; S.view = 'angle'; root.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === 'angle')); } rebuild(true); };
 UI.onReset = () => rebuild(true);
-UI.onTab = (prev) => { if (S.t === 'w' && (prev === 4 || S.tab === 4)) setDoors(S.tab === 4); };
+/* v3 journey: each step turns the camera to the part being chosen; the last step ends on a finished reveal */
+const FOCUS = { Layout: [.55, 1.14, 1], Size: [.5, 1.16, 1], Style: [.3, 1.24, .82], Doors: [.32, 1.26, .85], Colours: [.6, 1.12, .92], Colour: [.4, 1.2, .9], Finish: [.28, 1.26, .85], Worktop: [.38, .82, .78], Handles: [.18, 1.3, .62],
+  Extras: [.72, 1.02, .9], Room: [.78, 1.0, 1.12], 'TV & fire': [0, 1.3, .82], Bed: [.22, 1.2, .82], Storage: [-.36, 1.2, .9], Inside: [0, 1.32, .9] };
+function camTo(v, ms) {
+  if (C.mode === 'eye' || VIS !== 'room' || !v) return; const from = [C.az, C.pol, C.zoom], t0 = performance.now();
+  C.tw = now => { const k = Math.min(1, (now - t0) / (ms || 900)), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; C.az = from[0] + (v[0] - from[0]) * e; C.pol = from[1] + (v[1] - from[1]) * e; C.zoom = from[2] + (v[2] - from[2]) * e; applyCam(); return k < 1; }; req();
+}
+function focusStep() { let v = FOCUS[TABS[S.t][S.tab]]; if (v && S.t === 'm' && TABS.m[S.tab] === 'Layout') v = [.34, 1.22, .9]; if (v && S.t === 'k' && S.tab === 0) v = [viewOf('angle')[0], viewOf('angle')[1], 1]; camTo(v); }
+UI.onTab = (prev) => { if (S.t === 'w' && (prev === 4 || S.tab === 4)) setDoors(S.tab === 4); if (prev !== S.tab) focusStep(); };
+function finish() {
+  if (VIS !== 'room') return; UI.pop(null);
+  if (C.mode === 'eye') { C.mode = 'orbit'; S.view = 'angle'; root.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === 'angle')); }
+  if (S.t === 'w') setDoors(false);
+  let el = $('d3-fin'); if (!el) { el = document.createElement('div'); el.id = 'd3-fin'; el.className = 'd3-fin-card'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Your finished design'); stage.appendChild(el); }
+  const book = $('d3-book');
+  el.innerHTML = '<button type="button" class="d3-fin-x" data-fin="x" aria-label="Keep editing">&times;</button><span class="d3-fin-k">Your ' + NAME[S.t] + ' is ready</span><p class="d3-fin-t">Here it is, designed by you.</p>'
+    + '<div class="d3-fin-b"><a class="d3-fin-go" data-fin="book" href="' + book.getAttribute('href') + '">Book a free design visit<span>&nbsp;with this</span></a><button type="button" data-fin="wa"><span>Send on&nbsp;</span>WhatsApp</button><button type="button" data-fin="save">Save<span>&nbsp;picture</span></button></div>'
+    + '<p class="d3-fin-n">For ideas only. At your free visit an ABJ designer measures up and draws the real thing.</p>';
+  el.hidden = false; stage.classList.add('d3-finale');
+  const v = viewOf('angle'), t0 = performance.now(), a0 = v[0] - .9, p0 = C.pol, z0 = C.zoom;
+  C.tw = now => { const k = Math.min(1, (now - t0) / 3600), e = 1 - Math.pow(1 - k, 3); C.az = a0 + (v[0] + .12 - a0) * e; C.pol = p0 + (v[1] + .04 - p0) * e; C.zoom = z0 + (1.04 - z0) * e; applyCam(); return k < 1; }; req();
+  requestAnimationFrame(() => el.classList.add('on')); ev('finish');
+}
+function finishOff() { const el = $('d3-fin'); if (el) { el.classList.remove('on'); el.hidden = true; } stage.classList.remove('d3-finale'); }
+UI.onFinish = finish;
+stage.addEventListener('click', e => {
+  const b = e.target.closest('[data-fin]'); if (!b) return; const k = b.dataset.fin;
+  if (k === 'x') { finishOff(); return; }
+  if (k === 'save') { snap(); return; }
+  if (k === 'wa') { $('d3-wa').click(); return; }
+  if (k === 'book') { try { sessionStorage.setItem('abj_design', UI.summary() + ' Open my 3D design: ' + link()); } catch (er) {} ev('book'); }
+});
+(function css() {
+  const st = document.createElement('style'); st.textContent = '#kc .d3 .dz-tabs button b{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:6px;border-radius:50%;border:1px solid rgba(243,238,230,.35);font:600 9.5px/1 var(--sans);letter-spacing:0;vertical-align:1px}'
+    + '#kc .d3 .dz-tabs button[aria-selected="true"] b{background:var(--go);border-color:var(--go);color:#0E1B1A}#kc .d3 .dz-tabs button.d3-done b{background:rgba(201,169,110,.22);border-color:rgba(201,169,110,.6);color:var(--go)}'
+    + '#kc .d3 .d3-nav{flex:none;margin-top:10px}#kc .d3 .d3-prog{height:2px;background:rgba(243,238,230,.14);border-radius:2px;overflow:hidden}#kc .d3 .d3-prog i{display:block;height:100%;background:var(--go);transition:width .5s cubic-bezier(.2,.7,.2,1)}'
+    + '#kc .d3 .d3-navr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}#kc .d3 .d3-navr span{font:500 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(243,238,230,.6)}#kc .d3 .d3-navr div{display:flex;gap:8px}'
+    + '#kc .d3 .d3-nav button{min-height:44px;padding:0 18px;border-radius:2px;font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}#kc .d3 .d3-nb{color:var(--lin);border:1px solid rgba(243,238,230,.3)}#kc .d3 .d3-nn{background:var(--lin);color:#0E1B1A;border:1px solid var(--lin)}#kc .d3 .d3-nn.d3-fin{background:var(--go);border-color:var(--go)}#kc .d3 .d3-nav button:focus-visible{outline:2px solid var(--go);outline-offset:2px}'
+    + '#kc .d3 .d3-fin-card{position:absolute;left:50%;bottom:18px;transform:translate(-50%,14px);width:min(620px,calc(100% - 24px));background:rgba(14,27,26,.93);color:#F3EEE6;border:1px solid rgba(201,169,110,.45);border-radius:6px;padding:14px 18px 12px;opacity:0;transition:opacity .6s ease .9s,transform .7s cubic-bezier(.2,.7,.2,1) .9s;z-index:6;box-shadow:0 24px 60px rgba(0,0,0,.35)}#kc .d3 .d3-fin-card.on{opacity:1;transform:translate(-50%,0)}#kc .d3 .d3-fin-card[hidden]{display:none}'
+    + '#kc .d3 .d3-fin-k{font:500 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#C9A96E}#kc .d3 .d3-fin-t{font:400 clamp(22px,2vw,28px)/1.15 var(--serif);margin:6px 0 10px;color:#F3EEE6}#kc .d3 .d3-fin-s{font:400 13px/1.5 var(--sans);color:rgba(243,238,230,.78);margin:0 0 12px}#kc .d3 .d3-fin-n{font:400 11.5px/1.45 var(--sans);color:rgba(243,238,230,.6);margin:10px 0 0}'
+    + '#kc .d3 .d3-fin-b{display:flex;flex-wrap:wrap;gap:8px}#kc .d3 .d3-fin-b a,#kc .d3 .d3-fin-b button{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:2px;font:500 10.5px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:#F3EEE6;border:1px solid rgba(243,238,230,.3);cursor:pointer;text-decoration:none}#kc .d3 .d3-fin-b a.d3-fin-go{background:#F3EEE6;color:#0E1B1A;border-color:#F3EEE6}'
+    + '#kc .d3 .d3-fin-x{position:absolute;right:6px;top:4px;width:40px;height:40px;font-size:22px;color:rgba(243,238,230,.7);cursor:pointer}#kc .d3 .d3-finale .d3-bar,#kc .d3 .d3-finale .d3-foot{opacity:0;pointer-events:none;transition:opacity .4s}'
+    + '@media (max-width:899px){#kc .d3 .d3-fin-card{bottom:8px;padding:10px 10px 10px}#kc .d3 .d3-fin-t,#kc .d3 .d3-fin-n,#kc .d3 .d3-fin-b span{display:none}#kc .d3 .d3-fin-k{display:block;margin:2px 0 8px}#kc .d3 .d3-fin-b{flex-wrap:nowrap;gap:6px}#kc .d3 .d3-fin-b a,#kc .d3 .d3-fin-b button{padding:0 9px;letter-spacing:.08em;font-size:10px;justify-content:center;text-align:center}#kc .d3 .d3-fin-b a{flex:1.6}#kc .d3 .d3-fin-b button{flex:1}#kc .d3 .d3-fin-x{top:-4px;right:0}#kc .d3 .d3-navr span{display:none}#kc .d3 .d3-navr{justify-content:flex-end}#kc .d3 .d3-navr div{width:100%}#kc .d3 .d3-nav button{flex:1}}'
+    + '@media (prefers-reduced-motion:reduce){#kc .d3 .d3-fin-card{transition:none}}';
+  document.head.appendChild(st);
+})();
 UI.link = link;
 rebuild(true); resize();
-if (/d3debug/.test(location.search)) window.__d3 = { R, scene, cam, S: () => S, info: () => info, PH, makeUsdz, setPts: p => { PH.pts = p; drawQuad(); applyCam(); req(); }, C, view: o => { Object.assign(C, o); applyCam(); req(); } };
+if (/d3debug/.test(location.search)) window.__d3 = { fx: () => FX, req, mood, R, scene, cam, S: () => S, info: () => info, PH, makeUsdz, setPts: p => { PH.pts = p; drawQuad(); applyCam(); req(); }, C, view: o => { Object.assign(C, o); applyCam(); req(); } };
 load.style.display = 'none';
 UI.all();
+fxLoad().then(req);
 if (fromLink) setTimeout(() => UI.toast('You are looking at a shared design. Change anything you like.'), 600);
 else if (DEEP) {
   ev('deep_' + DEEP.t + (DEEP.look ? '_look' : '') + (DEEP.photo ? '_photo' : ''));
@@ -1352,7 +1425,7 @@ else if (DEEP) {
 /* ================================================================== UI */
 function setupUI() {
   const E = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-  const api = { onChange() {}, onType() {}, onReset() {}, onTab() {}, link: () => location.href };
+  const api = { onChange() {}, onType() {}, onReset() {}, onTab() {}, onFinish() {}, link: () => location.href };
   let popPart = null, popXY = [0, 0];
   const own = k => k in S.room ? S.room : S[S.t];
   const chips = (lab, k, map, cur, dis) => { let h = '<div class="dz-fl"><span>' + lab + '</span><div class="dz-ch" role="group" aria-label="' + lab + '">'; for (const v in map) h += '<button type="button" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (cur === v) + '"' + (dis && dis(v) ? ' disabled' : '') + '>' + map[v] + '</button>'; return h + '</div></div>'; };
@@ -1419,7 +1492,14 @@ function setupUI() {
     }
     $('d3-pan').innerHTML = h;
   }
-  function tabs() { let h = ''; TABS[S.t].forEach((t, i) => { h += '<button type="button" role="tab" data-tab="' + i + '" aria-selected="' + (S.tab === i) + '">' + t + '</button>'; }); const tb = $('d3-tabs'); tb.innerHTML = h; const fit = () => tb.classList.toggle('d3-more', tb.scrollWidth > tb.clientWidth + 2 && tb.scrollLeft + tb.clientWidth < tb.scrollWidth - 4); fit(); if (!tb.dataset.f) { tb.dataset.f = 1; tb.addEventListener('scroll', fit, { passive: true }); addEventListener('resize', fit); } }
+  function nav() {
+    let el = $('d3-nav'); if (!el) { el = document.createElement('div'); el.id = 'd3-nav'; el.className = 'd3-nav'; $('d3-pan').after(el); }
+    const T = TABS[S.t], i = S.tab, last = i === T.length - 1;
+    el.innerHTML = '<div class="d3-prog" aria-hidden="true"><i style="width:' + Math.round((i + 1) / T.length * 100) + '%"></i></div><div class="d3-navr"><span>Step ' + (i + 1) + ' of ' + T.length + '</span><div>'
+      + (i ? '<button type="button" class="d3-nb" data-step="-1">Back</button>' : '')
+      + (last ? '<button type="button" class="d3-nn d3-fin" data-step="fin">See it finished</button>' : '<button type="button" class="d3-nn" data-step="1">Next: ' + T[i + 1] + '</button>') + '</div></div>';
+  }
+  function tabs() { let h = ''; TABS[S.t].forEach((t, i) => { h += '<button type="button" role="tab" data-tab="' + i + '" aria-selected="' + (S.tab === i) + '"' + (i < S.tab ? ' class="d3-done"' : '') + '><b>' + (i + 1) + '</b>' + t + '</button>'; }); nav(); const tb = $('d3-tabs'); tb.innerHTML = h; const fit = () => tb.classList.toggle('d3-more', tb.scrollWidth > tb.clientWidth + 2 && tb.scrollLeft + tb.clientWidth < tb.scrollWidth - 4); fit(); if (!tb.dataset.f) { tb.dataset.f = 1; tb.addEventListener('scroll', fit, { passive: true }); addEventListener('resize', fit); } }
   function insp() { const el = $('d3-insp'); if (!el) return; let h = '<span>Inspire me</span><div>'; PRESETS[S.t].forEach((p, i) => { h += '<button type="button" data-preset="' + i + '"><i style="background:' + p[1] + '"></i>' + p[0] + '</button>'; }); el.innerHTML = h + '</div>'; const d = el.lastChild, fit = () => d.classList.toggle('d3-more', d.scrollLeft + d.clientWidth < d.scrollWidth - 4); fit(); d.addEventListener('scroll', fit, { passive: true }); }
   function popRender() {
     const el = $('d3-pop'); if (!el) return;
@@ -1492,6 +1572,11 @@ function setupUI() {
     const b = e.target.closest('button'); if (!b || b.closest('.d3-bar') || b.closest('.d3-foot')) return;
     if (b.closest('#d3-pop') && performance.now() - popAt < 450) return;
     if (b.dataset.t) { if (b.dataset.t === S.t) return; S.t = b.dataset.t; S.tab = 0; api.all(1); api.onType(); ev('type'); return; }
+    if (b.dataset.step) {
+      if (b.dataset.step === 'fin') { popPart = null; popRender(); api.onFinish(); return; }
+      const prev = S.tab; S.tab = Math.max(0, Math.min(TABS[S.t].length - 1, S.tab + (+b.dataset.step))); tabs(); panel(); api.onTab(prev);
+      const sel = $('d3-tabs').querySelector('[aria-selected="true"]'); sel && sel.scrollIntoView({ block: 'nearest', inline: 'center' }); $('d3-pan').scrollTop = 0; ev('step'); return;
+    }
     if (b.dataset.tab) { const prev = S.tab; S.tab = +b.dataset.tab; tabs(); panel(); api.onTab(prev); if (b.closest('#d3-pop')) { popPart = null; popRender(); } return; }
     if (b.dataset.preset != null) { const p = PRESETS[S.t][+b.dataset.preset]; if (!p) return; Object.assign(S[S.t], copy(p[2])); Object.assign(S.room, p[3]); popPart = null; api.all(1); api.onChange('preset'); ev('inspire'); return; }
     if (b.id === 'd3-rs') { const t = S.t; S = copy(DEF); S.t = t; try { localStorage.removeItem('abj_d3'); } catch (er) {} api.all(1); api.onReset(); ev('reset'); return; }
