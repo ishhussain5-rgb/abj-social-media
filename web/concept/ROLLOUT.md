@@ -2658,3 +2658,17 @@ after `<!-- /ABJ A11Y -->`. Backups '<page>-before-footer-live-20261209' and '<p
 Checks (6/6 servers each): footer height 1920 315 px (was 461 before today), 1366 341, tablet 768 617 (home 706, centred
 CTA), phone 390 714 (unchanged); no sideways scroll, no hidden links at any width; visual check home desktop + tablet,
 Kitchens tablet. Office DEV: 296 / 342 / 555 / 763.
+
+## Premium Home offices page LIVE (9 Dec 2026 ~14:25; Ish: "yes please")
+/bespoke-office-renovations 73279381 rec 5657545803, backup 'office-premium-live-20261209'. __golive (hero, sty, fp,
+film, intro figure, booking img, VideoObject, catalogue rule) + ABJ FOOTER COMPACT block after A11Y + FOOTFIT desktop
+and tablet queries off (same as the other 8). Dry run: 1 H1, h2 10 = 10, links 98 = 98, JSON-LD 2 = 2, 0 dev links.
+- Bug found and fixed: the first footer insert on Office DEV (footer round 1) had eaten the "<" of
+  "<!-- ABJ PREMIUM (9 Dec 2026) -->", so DEV showed a stray "!-- ABJ PREMIUM ... -->" line at the very bottom and
+  __golive could not find the premium block (rep.prem=1, nothing added). DEV comment repaired (backup
+  'office-dev-premfix-20261209'); premium-all.js + premium-pages.js added to live after the footer block
+  ('office-live-premfix-20261209'). Checked all 9 live pages + Office DEV served HTML: 0 stray comment text.
+Checks: 6/6 servers; title/canonical/robots unchanged; H1 ok; 54 internal links ok; 30 jsDelivr media 200; JSON-LD 4/4
+valid; 1500 and 1920 hero loops, film cards (2) also when opened narrow then widened, 0 broken, no duplicates, no
+sideways scroll; footer 1920 319 / 1500 342 / phone 714, no hidden links; phone 390 phone glide hero, 10.3 screens;
+console: only browser/extension messages; PageSpeed mobile 96/100/100/100.
