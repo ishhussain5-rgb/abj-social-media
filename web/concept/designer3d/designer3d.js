@@ -1036,8 +1036,8 @@ function mood() {
   scene.environment = EVE ? ENV.eve : ENV.day;
   if (VIS === 'room') { scene.background = BG; BG.set(EVE ? '#15171a' : '#E9E3D8'); } else scene.background = null;
   hemi.intensity = EVE ? .07 : (FX ? .34 : .55); hemi.color.set(EVE ? '#9fb3d9' : '#fffaf2');
-  sun.intensity = EVE ? .14 : (FX ? 2.1 : 1.55); sun.color.set(EVE ? '#9fb3d9' : '#fff3e3');
-  R.toneMappingExposure = (EVE ? 1.25 : (FX ? 1.08 : 1.02)) * (VIS === 'photo' ? PH.exp : 1);
+  sun.intensity = EVE ? .14 : (FX ? 1.7 : 1.55); sun.color.set(EVE ? '#9fb3d9' : '#fff3e3');
+  R.toneMappingExposure = (EVE ? 1.25 : (FX ? .98 : 1.02)) * (VIS === 'photo' ? PH.exp : 1);
   if (FX) { FX.bloom.enabled = EVE; FX.bloom.strength = .22; }
   LIGHTS.forEach(l => { l.intensity = l.userData.base * (EVE ? l.userData.eve : 1); });
   if (MT.skyM) { MT.skyM.map = skyTex(EVE); MT.skyM.needsUpdate = true; }

@@ -2438,3 +2438,23 @@ height 7,611) and phone 390 (phone hero, no sideways scroll).
   defer delay after load cut from 700 ms to 150 ms. Measured: video plays 1.36 s after navigation (was 1.85 s), loop
   restart gap 67 ms (2 frames). Backup 'mediawalls-heroloop-dev-20261209'.
   Same easing is in the Bedrooms, Kitchens and Wardrobes heroes (kenburns_hero.py) - offered to Ish.
+- 9 Dec 09:30 Media walls DEV film: side cards were empty for Ish on first view (stills loaded late). premium-pages
+  @d0b346f: chapter stills preloaded, cards opacity .42 -> .72, edge fade 55% -> 30%. Backup
+  'mediawalls-filmcards-dev-20261209'. Checked in a 1900-wide frame.
+
+## 3D designer v3 on DEV (9 Dec 2026)
+Ish: make "Design it in 3D" more powerful, intuitive, a real journey, close to real. designer3d.js v3, DEV page
+405333603 rec 6052237103 only (script pin 309d762 -> see below; backup 'dev-designer3d-v3-20261209'). Live
+/design-your-room 405423903 untouched.
+- three now imported from jsDelivr `three@0.160.0/+esm` so the post-processing modules share one three instance.
+- Realism: EffectComposer (MSAA half-float target) + GTAO ambient occlusion (radius .7, denoise 4 rings) + bloom in
+  evening only + OutputPass; loaded after first paint, falls back to the plain render if it fails; skipped on very
+  low-memory phones, photo mode and AR. Day light rebalanced (hemi .34, sun 1.7, exposure .98).
+- Journey: numbered steps, progress line, Back / "Next: <step>" buttons, camera glides to the part being chosen at
+  each step (FOCUS map), last step "See it finished" -> slow reveal orbit + card (Book a free design visit,
+  WhatsApp, Save picture) with the "for ideas only" line. CSS injected by the script, so the Tilda block only needs
+  the script URL changed.
+- Tested locally (headless, three from npm): kitchen, bedroom, wardrobe, media wall step-through + finale at 1500x900
+  and 390x844, no console errors. Tested on the DEV page in Chrome: effects on, 5 steps, finale card.
+- Not done yet: photo-real materials (real wood/stone textures), bevelled door edges, window light shafts,
+  high-quality still at the end.
