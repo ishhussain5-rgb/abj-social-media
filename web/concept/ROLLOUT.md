@@ -2561,3 +2561,21 @@ Dry run: 1 H1, 22 headings (h2 "What our customers say" added, h3 "Painted panel
 JSON-LD 2 = 2 and valid, 0 dev links. Verified: 6/6 servers new; canonical/robots/title unchanged; 1500 wide: hero 1920
 loops, 0 broken images, no duplicates, no sideways scroll, film + chapter cards, reviews band; phone 390: phone hero,
 no sideways scroll, 10.6 screens. PageSpeed 96 / 100 / 100 / 100.
+
+## Worktops page premium on DEV (9 Dec 2026 ~12:05; Ish: "Please choose the next page and keep going")
+DEV 352693403 / rec 5644290603 (/luxury-worktops-dev-t6p3). Backup 'worktops-premium-dev-20261209'.
+Media on web-media-w @8295ee5 (worktops/). Worktops only on every image (lesson from Decors):
+- Hero: the two existing clips (A sage Shaker kitchen with marble-effect quartz island, B close-ups of the shaped edge)
+  joined into one 13.6 s seamless loop (1 s crossfades, B -> A at the loop), 1920 wide 6.0 MB, phone 720x900 2.1 MB;
+  native loop + 150 ms defer; caption "Marble-effect quartz with a shaped edge".
+- Intro figure.mix: Laila's kitchen IMG_8595 (marble-effect run with gold veining).
+- sty: Quartz -> showroom white quartz island (19.12.24 IMG_2573); Waterfall islands -> Laila IMG_8615; Sinks &
+  splashbacks -> white quartz island with undermount sink (Kitchen Shoot 06.02.24 IMG_6996). Granite, Solid wood,
+  Compact laminate unchanged.
+- fp main -> black marble-effect worktop and upstand (showroom IMG_2580); thumbs unchanged.
+- Reviews: q1 -> qt band, photo = white quartz + hob against dark brick (IMG_6993), reviews Olga Isakova + Sumeet O.
+  (both mention quartz worktops, from the Kitchens qt).
+- Booking photo -> Noble Stone sample rack in the showroom (IMG_2622).
+- Film unchanged (eae352f), chapter cards ch1-7 (premium-pages @1de6c7b).
+Dry run: 1 H1, links 118 = 118, JSON-LD 2 = 2, h2 10 -> 11. Checked 1500 wide (hero loops, 0 broken, no duplicates,
+no sideways scroll, height 8,503 -> 7,794) and phone 390 (phone hero, 11.2 screens, no sideways scroll).
