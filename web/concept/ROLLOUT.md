@@ -2712,3 +2712,16 @@ Dry run: h1 1, h2 9 = 9, links 89 = 89, JSON-LD 1 = 1, 0 stray. Checks: 6/6; 150
   full frame (2700 -> 2880 px box) instead of pushing in; web-media-x @f970052, DEV hero paths moved to it (backup
   'bathroom-dev-zoomout-20261209'). An object-position tweak for wide screens was tried, did not apply, and was dropped.
   Note: Tilda's edge cache serves the plain URL up to 10 min after a publish; check the plain URL before sending links.
+
+## Bathroom cabinetry premium LIVE (9 Dec 2026 ~17:10; Ish: "amazing please make live ... do your checks")
+/bathroom-cabinetry 152105513 rec 5657550603, backup 'bathroom-premium-live-20261209'. __golive + footer + FOOTFIT off.
+Dry run: h1 1, h2 9 = 9, links 95 = 95, JSON-LD 1 = 1, 0 dev links, 0 stray. Checks: 6/6; title/canonical/robots ok;
+53 links ok; 22 media 200; JSON-LD 2/2; hero wide 1920/1366, phone 390; 0 broken/dups/sideways; footer 315/341/714.
+- PageSpeed first run 99/97/100/100: Accessibility "ARIA role should be appropriate" - fpViewer put role=button on
+  <figure> elements that contain a <figcaption> (not allowed). Fixed in premium-pages.js (main 5f6fe90 + next commit):
+  role/tabindex/label/keydown now on the img; click still on the whole figure; focus ring inset on the img.
+- IMPORTANT: main is now 49.5 MB tracked and jsDelivr returns 403 for new main commits (package size limit). The
+  script is therefore served from web-media-x: js/premium-pages.js (@a679c9a, used as premium-pages.min.js, which
+  jsDelivr minifies). Bathroom live + DEV switched to it (backups bathroom-pp-*, bathroom-pp2-*). Other pages still
+  load premium-pages.js @b43a1cd (old fpViewer) - switch them in one batch. Edit main, then copy to web-media-x/js.
+  Re-run: Accessibility 100; viewer opens on click and Enter, closes, caption "Stone basin 2/3".
