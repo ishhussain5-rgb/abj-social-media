@@ -1,4 +1,4 @@
-/* ABJ 3D room designer v3 (9 Dec 2026: ambient occlusion + evening glow pipeline, step-by-step journey with camera focus, finished reveal). v2 (23 Nov 2026). Kitchen, fitted bedroom, wardrobe and media wall built live in three.js.
+/* ABJ 3D room designer v3.2 (9 Dec 2026: live guide price, one-page PDF design pack, before/after slider on your own photo; v3: ambient occlusion + evening glow pipeline, step-by-step journey with camera focus, finished reveal). v2 (23 Nov 2026). Kitchen, fitted bedroom, wardrobe and media wall built live in three.js.
    Markup + styles: designer3d.html (section #d3). Booking hand-off: sessionStorage 'abj_design' (read by ABJ DESIGNFILL on the
    booking form) now includes a link that reopens the exact design (#d3=...). GA event: room_designer_3d.
    v2: inspire-me looks, tap the room to change it, doors/drawers that open, share link, day/evening lighting, floor + wall
@@ -1190,18 +1190,124 @@ function share() {
   if (navigator.share && small) { navigator.share({ title: 'My ABJ ' + NAME[S.t] + ' design', text: txt, url: u }).catch(() => {}); return; }
   UI.pop('share');
 }
-function snap() {
+function still() {
   /* v3.1: the saved picture is drawn at up to three times the screen detail, with the finer shading pass */
   const hq = VIS === 'room' && !LOW, r = stage.getBoundingClientRect(), k = hq ? Math.max(PR, Math.min(3, 3200 / Math.max(r.width, 1))) : PR;
   if (hq) { R.setPixelRatio(k); R.setSize(r.width, r.height, false); fxSize(); if (FX) FX.gtao.updateGtaoMaterial({ samples: 24 }); }
-  draw();
-  if (hq) setTimeout(() => { R.setPixelRatio(PR); R.setSize(r.width, r.height, false); fxSize(); if (FX) FX.gtao.updateGtaoMaterial({ samples: 16 }); req(); }, 0);
+  cv.style.clipPath = ''; draw();
   let href;
   if (VIS === 'photo' && PH.img) { const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; const x = c.getContext('2d'); x.drawImage(PH.img, 0, 0, c.width, c.height); x.drawImage(cv, 0, 0); href = c.toDataURL('image/jpeg', .92); } else href = cv.toDataURL('image/jpeg', .92);
-  const a = document.createElement('a'); a.href = href; a.download = 'abj-my-' + NAME[S.t].replace(' ', '-') + '-design.jpg';
+  const size = [cv.width, cv.height];
+  if (hq) { R.setPixelRatio(PR); R.setSize(r.width, r.height, false); fxSize(); if (FX) FX.gtao.updateGtaoMaterial({ samples: 16 }); req(); }
+  if (BA.on) baSet(BA.v);
+  return { href, w: size[0], h: size[1] };
+}
+function snap() {
+  const a = document.createElement('a'); a.href = still().href; a.download = 'abj-my-' + NAME[S.t].replace(' ', '-') + '-design.jpg';
   document.body.appendChild(a); a.click(); a.remove(); ev('save_picture');
 }
 
+/* ================================================================== v3.2 guide price: the same bands as the cost guides on the service pages (calc/build_calc.py SERVICES) */
+const PRICE = {
+  k: { m: [4, 7, 10], base: [[1300, 2300], [2800, 4000], [4500, 6500], [6500, 9500]], inst: [[600, 900], [1100, 1400], [1700, 2200], [2200, 3000]],
+       wt: [[[450, 800], [1000, 1400], [1300, 1900], [1700, 2500]], [[800, 1400], [1300, 2200], [1900, 3000], [2600, 4000]], [[2000, 2800], [3000, 4000], [3300, 4500], [4500, 6500]]],
+       x: { island: [1500, 3000, 1], larder: [500, 1000, 1], led: [185, 450] } },
+  w: { m: [1.4, 2.7, 4.4], base: [[700, 1100], [1300, 2000], [2200, 3300], [3400, 5000]], inst: [[200, 300], [300, 450], [450, 800], [800, 1400]], x: { drawers: [200, 450], mirror: [155, 300], led: [185, 450] } },
+  b: { m: [1.4, 2.7, 4.4], base: [[700, 1100], [1300, 2000], [2200, 3300], [3400, 5000]], inst: [[200, 300], [300, 450], [450, 800], [800, 1400]], x: { bedside: [400, 750, 1], dress: [700, 1000], head: [300, 800], led: [185, 450] } },
+  m: { m: [2.6, 3.6, 4.6], base: [[700, 1100], [1400, 2100], [1800, 2600], [2400, 3400]], inst: [[300, 450], [500, 700], [700, 900], [800, 1100]], x: { led: [200, 480], panels: [125, 400], drawers: [150, 400] } }
+};
+function price() {
+  const P = PRICE[S.t], o = S[S.t]; let len, mult = 1, xs = [], wt = null, none = false;
+  if (S.t === 'k') {
+    len = (o.lay === 'L' ? o.A + o.B : o.lay === 'U' ? o.A + 2 * o.B : o.lay === 'galley' ? 2 * o.A : o.A) / 100;
+    mult = o.style === 'inframe' ? 1.35 : o.style === 'shaker' ? 1.1 : o.fin === 'gloss' ? 1.15 : 1;
+    wt = o.top === 'oak' ? 1 : o.top === 'concrete' ? 0 : 2;
+    if (o.isl !== 'none' && o.lay !== 'galley') xs.push('island'); if (o.tall === 'ovenlarder' || o.tall === 'full') xs.push('larder'); if (o.led === 'on') xs.push('led');
+  } else if (S.t === 'w') {
+    len = o.W / 100; mult = o.style === 'shaker' || o.style === 'fluted' ? 1.15 : 1;
+    if ((o.bays || []).indexOf('drawers') > -1) xs.push('drawers'); if (o.style === 'mirror') xs.push('mirror'); if (o.led === 'on') xs.push('led');
+  } else if (S.t === 'b') {
+    const bw = { single: .95, double: 1.4, king: 1.55, super: 1.85 }[o.bed] || 1.55, side = Math.max(.5, (o.W / 100 - bw - 1.1) / 2);
+    none = o.wards === 'none'; len = none ? 0 : (o.wards === 'both' ? side * 2 : side) + (o.bridge === 'yes' ? bw * .6 : 0);
+    mult = o.style === 'shaker' || o.style === 'fluted' ? 1.15 : 1;
+    if (o.bside !== 'none') xs.push('bedside'); if (o.dress === 'yes') xs.push('dress'); if (o.head !== 'none') xs.push('head'); if (o.led === 'on') xs.push('led');
+  } else {
+    len = o.W / 100; mult = o.fin === 'marble' ? 1.2 : 1;
+    if (o.fin === 'slat' || o.side === 'slats') xs.push('panels'); if (o.base === 'cabinets') xs.push('drawers'); if (o.led === 'on') xs.push('led');
+  }
+  let sz = 0; P.m.forEach(x => { if (len > x) sz++; });
+  let lo = none ? 0 : P.base[sz][0] * mult, hi = none ? 0 : P.base[sz][1] * mult;
+  if (wt != null) { lo += P.wt[wt][sz][0]; hi += P.wt[wt][sz][1]; }
+  xs.forEach(k => { const e = P.x[k], m2 = e[2] ? mult : 1; lo += e[0] * m2; hi += e[1] * m2; });
+  lo += P.inst[none ? 0 : sz][0]; hi += P.inst[none ? 0 : sz][1];
+  const rd = v => v >= 3000 ? Math.round(v / 100) * 100 : Math.round(v / 50) * 50, gbp = v => '\u00A3' + rd(v).toLocaleString('en-GB');
+  const not = S.t === 'k' ? 'Appliances, sink and tap are not included.' : S.t === 'm' ? 'The TV and the electric fire are not included.' : '';
+  return { lo: rd(lo), hi: rd(hi), text: gbp(lo) + ' to ' + gbp(hi), not };
+}
+const PRICE_NOTE = 'A rough guide from recent ABJ quotes, including making, fitting and VAT. It is not a quote: your exact price comes with your design after a free home visit.';
+function priceUI() {
+  let el = $('d3-price'); if (!el) { el = document.createElement('div'); el.id = 'd3-price'; el.className = 'd3-price'; const go = root.querySelector('.dz-go'); go.parentNode.insertBefore(el, go); }
+  const p = price();
+  el.innerHTML = '<div><span>Guide price</span><b></b></div><p></p>';
+  el.querySelector('b').textContent = p.text; el.querySelector('p').textContent = 'Rough guide, fitting and VAT included. Not a quote: your exact price follows a free home visit.' + (p.not ? ' ' + p.not : '');
+  if (!$('d3-pdf')) { const b = document.createElement('button'); b.type = 'button'; b.id = 'd3-pdf'; b.className = 'dz-rs d3-pdfb'; b.textContent = 'Download design pack (PDF)'; const rs = $('d3-rs'); rs.parentNode.insertBefore(b, rs); b.addEventListener('click', pack); }
+}
+
+/* ================================================================== v3.2 design pack: a one-page PDF made in the browser (nothing is uploaded) */
+let packBusy = false;
+async function pack() {
+  if (packBusy) return; packBusy = true; UI.toast('Making your design pack...');
+  try {
+    const { jsPDF } = await import('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/+esm');
+    const img = still(), p = price(), d = new jsPDF({ unit: 'mm', format: 'a4' }), W = 210, name = NAME[S.t];
+    d.setFillColor(14, 27, 26); d.rect(0, 0, W, 26, 'F');
+    d.setTextColor(243, 238, 230); d.setFont('times', 'normal'); d.setFontSize(17); d.text('ABJ Kitchens & Bedrooms', 15, 16);
+    d.setTextColor(201, 169, 110); d.setFont('helvetica', 'normal'); d.setFontSize(8); d.text('YOUR DESIGN PACK', W - 15, 15.5, { align: 'right', charSpace: .6 });
+    d.setTextColor(14, 27, 26); d.setFont('times', 'normal'); d.setFontSize(24); d.text('Your ' + name + ' design', 15, 41);
+    d.setFont('helvetica', 'normal'); d.setFontSize(9); d.setTextColor(95, 105, 102); d.text('Designed on abjkitchensandbedrooms.co.uk on ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), 15, 47);
+    let iw = 180, ih = iw * img.h / img.w; if (ih > 112) { ih = 112; iw = ih * img.w / img.h; }
+    d.addImage(img.href, 'JPEG', (W - iw) / 2, 52, iw, ih, undefined, 'FAST'); let y = 52 + ih + 10;
+    const head = t => { d.setFont('helvetica', 'bold'); d.setFontSize(8); d.setTextColor(150, 120, 60); d.text(t.toUpperCase(), 15, y, { charSpace: .5 }); y += 5.5; };
+    const para = (t, sz, col) => { d.setFont('helvetica', 'normal'); d.setFontSize(sz || 10); d.setTextColor.apply(d, col || [27, 35, 33]); const ls = d.splitTextToSize(t, 180); d.text(ls, 15, y); y += ls.length * (sz || 10) * .42 + 1.5; };
+    head('Your choices');
+    UI.summary().split(/\.\s+/).filter(Boolean).forEach(t => para('\u2022  ' + t.replace(/\.$/, '') + '.', 9.5));
+    y += 3; d.setFillColor(243, 238, 230); d.rect(15, y - 4, 180, 21, 'F'); y += 2;
+    d.setFont('helvetica', 'bold'); d.setFontSize(8); d.setTextColor(150, 120, 60); d.text('GUIDE PRICE', 19, y, { charSpace: .5 });
+    d.setFont('times', 'normal'); d.setFontSize(17); d.setTextColor(14, 27, 26); d.text(p.text, 19, y + 8);
+    d.setFont('helvetica', 'normal'); d.setFontSize(7.5); d.setTextColor(95, 105, 102); d.text(d.splitTextToSize(PRICE_NOTE + (p.not ? ' ' + p.not : ''), 104), 88, y);
+    y += 24; head('What happens next');
+    para('1.  Book a free design visit. Our surveyor measures up, brings real swatches and talks through what you need.', 9.5);
+    para('2.  Our designer draws your room properly in 3D and gives you an exact price, fitting included.', 9.5);
+    para('3.  We make it in our Peterborough workshop, usually in 4 to 6 weeks, and our own team fits it in 1 to 2 weeks.', 9.5);
+    y = Math.max(y + 2, 255); d.setDrawColor(201, 169, 110); d.setLineWidth(.3); d.line(15, y, 195, y); y += 6;
+    d.setFont('helvetica', 'normal'); d.setFontSize(9); d.setTextColor(14, 27, 26); d.text('Call 01733 686767   |   WhatsApp 07479 219421   |   info@abjkitchensandbedrooms.co.uk', 15, y); y += 5;
+    d.text('3 Brassey Close, Peterborough, PE1 2AZ', 15, y);
+    d.setTextColor(150, 120, 60); d.textWithLink('Open this design again in 3D', 195 - d.getTextWidth('Open this design again in 3D'), y, { url: link() }); y += 7;
+    d.setFontSize(7.5); d.setTextColor(95, 105, 102); d.text(d.splitTextToSize('This picture is for ideas only and is not a finished design. Colours and sizes are a guide. At your free visit an ABJ designer measures up and draws the real thing.', 180), 15, y);
+    d.save('abj-my-' + name.replace(' ', '-') + '-design-pack.pdf'); UI.toast('Your design pack has been saved.'); ev('design_pack');
+  } catch (e) { UI.toast('Sorry, the design pack could not be made. Try Save picture instead.'); }
+  packBusy = false;
+}
+
+/* ================================================================== v3.2 before and after: slide between their room as it is and with the design in it */
+const BA = { on: false, v: 50, el: null };
+function baSet(v) {
+  BA.v = v; if (!BA.el) return; const sr = stage.getBoundingClientRect(), cr = cv.getBoundingClientRect(), x = sr.width * v / 100;
+  cv.style.clipPath = 'inset(0 0 0 ' + Math.max(0, x - (cr.left - sr.left)) + 'px)'; BA.el.querySelector('i').style.left = v + '%';
+}
+function baToggle(on) {
+  BA.on = on && VIS === 'photo' && !PH.edit;
+  if (!BA.el) {
+    const el = document.createElement('div'); el.className = 'd3-ba'; el.hidden = true;
+    el.innerHTML = '<span class="d3-ba-l">Before</span><span class="d3-ba-r">After</span><i><b></b></i><input type="range" min="0" max="100" step="0.5" value="50" aria-label="Slide to compare your room before and after">';
+    stage.appendChild(el); BA.el = el; el.querySelector('input').addEventListener('input', e => baSet(+e.target.value));
+  }
+  BA.el.hidden = !BA.on; const b = $('d3-ph-ba'); if (b) { b.setAttribute('aria-pressed', BA.on); b.textContent = BA.on ? 'Hide before and after' : 'Before and after'; }
+  if (!BA.on) { cv.style.clipPath = ''; return; }
+  const inp = BA.el.querySelector('input'), t0 = performance.now();
+  (function sweep(now) { const k = Math.min(1, (now - t0) / 1400), e = 1 - Math.pow(1 - k, 3), v = 100 - 50 * e; inp.value = v; baSet(v); if (k < 1 && BA.on) requestAnimationFrame(sweep); })(t0);
+  ev('before_after');
+}
 
 /* ================================================================== your photo: the design drawn into a photo of their wall */
 const PH = { img: null, pts: null, rect: null, edit: true, exp: 1 };
@@ -1230,13 +1336,15 @@ function enterPhoto() {
   rebuild(false); photoEdit(true); layoutPhoto(); ev('photo');
 }
 function exitPhoto() {
+  baToggle(false);
   VIS = 'room'; stage.classList.remove('d3-phm'); stage.parentNode.classList.remove('d3-phon'); phImg.hidden = true; phLay.hidden = true; phBar.hidden = true; UI.pop(null);
   ['position', 'left', 'top', 'width', 'height'].forEach(k => { cv.style[k] = ''; });
   cam.matrixAutoUpdate = true; PH.rect = null; rebuild(true); resize();
 }
+function baBtn() { let b = $('d3-ph-ba'); if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'd3-ph-ba'; b.className = 'd3-pbtn'; b.textContent = 'Before and after'; b.setAttribute('aria-pressed', 'false'); const x = $('d3-ph-x'); x.parentNode.insertBefore(b, x); b.addEventListener('click', () => baToggle(!BA.on)); } return b; }
 function photoEdit(on) {
   PH.edit = on; phLay.classList.toggle('d3-done', !on); $('d3-ph-l').hidden = on;
-  $('d3-ph-ok').hidden = !on; $('d3-ph-edit').hidden = on; if (PH.wall) fitNote(); else $('d3-ph-t').textContent = 'Drag the 4 dots to the corners of your wall, where it meets the floor and the ceiling. Set your ceiling height in the Room options for the best fit.';
+  $('d3-ph-ok').hidden = !on; $('d3-ph-edit').hidden = on; baBtn().hidden = on; if (on) baToggle(false); if (PH.wall) fitNote(); else $('d3-ph-t').textContent = 'Drag the 4 dots to the corners of your wall, where it meets the floor and the ceiling. Set your ceiling height in the Room options for the best fit.';
 }
 const WKEY = () => S.t === 'k' ? 'A' : 'W';
 function fitNote() {
@@ -1422,8 +1530,8 @@ function finish() {
   if (S.t === 'w') setDoors(false);
   let el = $('d3-fin'); if (!el) { el = document.createElement('div'); el.id = 'd3-fin'; el.className = 'd3-fin-card'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Your finished design'); stage.appendChild(el); }
   const book = $('d3-book');
-  el.innerHTML = '<button type="button" class="d3-fin-x" data-fin="x" aria-label="Keep editing">&times;</button><span class="d3-fin-k">Your ' + NAME[S.t] + ' is ready</span><p class="d3-fin-t">Here it is, designed by you.</p>'
-    + '<div class="d3-fin-b"><a class="d3-fin-go" data-fin="book" href="' + book.getAttribute('href') + '">Book a free design visit<span>&nbsp;with this</span></a><button type="button" data-fin="wa"><span>Send on&nbsp;</span>WhatsApp</button><button type="button" data-fin="save">Save<span>&nbsp;picture</span></button></div>'
+  el.innerHTML = '<button type="button" class="d3-fin-x" data-fin="x" aria-label="Keep editing">&times;</button><span class="d3-fin-k">Your ' + NAME[S.t] + ' is ready</span><p class="d3-fin-t">Here it is, designed by you.<em>Guide price ' + price().text + '</em></p>'
+    + '<div class="d3-fin-b"><a class="d3-fin-go" data-fin="book" href="' + book.getAttribute('href') + '">Book a free design visit<span>&nbsp;with this</span></a><button type="button" data-fin="wa"><span>Send on&nbsp;</span>WhatsApp</button><button type="button" data-fin="pdf"><span>Design pack&nbsp;</span>PDF</button><button type="button" data-fin="save" class="d3-fin-sv">Save<span>&nbsp;picture</span></button></div>'
     + '<p class="d3-fin-n">For ideas only. At your free visit an ABJ designer measures up and draws the real thing.</p>';
   el.hidden = false; stage.classList.add('d3-finale');
   const v = viewOf('angle'), t0 = performance.now(), a0 = v[0] - .9, p0 = C.pol, z0 = C.zoom;
@@ -1436,8 +1544,9 @@ stage.addEventListener('click', e => {
   const b = e.target.closest('[data-fin]'); if (!b) return; const k = b.dataset.fin;
   if (k === 'x') { finishOff(); return; }
   if (k === 'save') { snap(); return; }
+  if (k === 'pdf') { pack(); return; }
   if (k === 'wa') { $('d3-wa').click(); return; }
-  if (k === 'book') { try { sessionStorage.setItem('abj_design', UI.summary() + ' Open my 3D design: ' + link()); } catch (er) {} ev('book'); }
+  if (k === 'book') { try { sessionStorage.setItem('abj_design', UI.summary() + ' Website guide price shown: ' + price().text + '. Open my 3D design: ' + link()); } catch (er) {} ev('book'); }
 });
 (function css() {
   const st = document.createElement('style'); st.textContent = '#kc .d3 .dz-tabs button b{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:6px;border-radius:50%;border:1px solid rgba(243,238,230,.35);font:600 9.5px/1 var(--sans);letter-spacing:0;vertical-align:1px}'
@@ -1449,7 +1558,12 @@ stage.addEventListener('click', e => {
     + '#kc .d3 .d3-fin-k{font:500 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#C9A96E}#kc .d3 .d3-fin-t{font:400 clamp(22px,2vw,28px)/1.15 var(--serif);margin:6px 0 10px;color:#F3EEE6}#kc .d3 .d3-fin-s{font:400 13px/1.5 var(--sans);color:rgba(243,238,230,.78);margin:0 0 12px}#kc .d3 .d3-fin-n{font:400 11.5px/1.45 var(--sans);color:rgba(243,238,230,.6);margin:10px 0 0}'
     + '#kc .d3 .d3-fin-b{display:flex;flex-wrap:wrap;gap:8px}#kc .d3 .d3-fin-b a,#kc .d3 .d3-fin-b button{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:2px;font:500 10.5px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:#F3EEE6;border:1px solid rgba(243,238,230,.3);cursor:pointer;text-decoration:none}#kc .d3 .d3-fin-b a.d3-fin-go{background:#F3EEE6;color:#0E1B1A;border-color:#F3EEE6}'
     + '#kc .d3 .d3-fin-x{position:absolute;right:6px;top:4px;width:40px;height:40px;font-size:22px;color:rgba(243,238,230,.7);cursor:pointer}#kc .d3 .d3-finale .d3-bar,#kc .d3 .d3-finale .d3-foot{opacity:0;pointer-events:none;transition:opacity .4s}'
-    + '@media (max-width:899px){#kc .d3 .d3-fin-card{bottom:8px;padding:10px 10px 10px}#kc .d3 .d3-fin-t,#kc .d3 .d3-fin-n,#kc .d3 .d3-fin-b span{display:none}#kc .d3 .d3-fin-k{display:block;margin:2px 0 8px}#kc .d3 .d3-fin-b{flex-wrap:nowrap;gap:6px}#kc .d3 .d3-fin-b a,#kc .d3 .d3-fin-b button{padding:0 9px;letter-spacing:.08em;font-size:10px;justify-content:center;text-align:center}#kc .d3 .d3-fin-b a{flex:1.6}#kc .d3 .d3-fin-b button{flex:1}#kc .d3 .d3-fin-x{top:-4px;right:0}#kc .d3 .d3-navr span{display:none}#kc .d3 .d3-navr{justify-content:flex-end}#kc .d3 .d3-navr div{width:100%}#kc .d3 .d3-nav button{flex:1}}'
+    + '#kc .d3 .d3-fin-t em{display:block;font:500 12px/1.3 var(--sans);font-style:normal;letter-spacing:.04em;color:#C9A96E;margin-top:6px}'
+    + '#kc .d3 .d3-price{flex:none;margin-top:8px;padding:7px 11px;border:1px solid rgba(201,169,110,.4);border-radius:3px;background:rgba(201,169,110,.07)}#kc .d3 .d3-price div{display:flex;align-items:baseline;justify-content:space-between;gap:10px}#kc .d3 .d3-price span{font:500 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--go)}#kc .d3 .d3-price b{font:400 clamp(19px,1.6vw,24px)/1 var(--serif);color:var(--lin)}#kc .d3 .d3-price p{margin:4px 0 0;font:400 10.5px/1.35 var(--sans);color:rgba(243,238,230,.62)}'
+    + '#kc .d3 .dz-go button.d3-pdfb{color:var(--lin);border-bottom-color:var(--go)}'
+    + '#kc .d3 .d3-ba{position:absolute;inset:0;z-index:5}#kc .d3 .d3-ba[hidden]{display:none}#kc .d3 .d3-ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}#kc .d3 .d3-ba i{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#F3EEE6;box-shadow:0 0 0 1px rgba(14,27,26,.25);pointer-events:none}#kc .d3 .d3-ba i b{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#F3EEE6;box-shadow:0 4px 14px rgba(0,0,0,.35);background-image:linear-gradient(90deg,transparent 12px,#0E1B1A 12px,#0E1B1A 14px,transparent 14px,transparent 24px,#0E1B1A 24px,#0E1B1A 26px,transparent 26px);background-size:100% 14px;background-repeat:no-repeat;background-position:center}'
+    + '#kc .d3 .d3-ba span{position:absolute;top:12px;padding:6px 10px;border-radius:2px;background:rgba(14,27,26,.78);color:#F3EEE6;font:500 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;pointer-events:none}#kc .d3 .d3-ba-l{left:12px}#kc .d3 .d3-ba-r{right:12px}#kc .d3 .d3-pbtn[aria-pressed="true"]{background:#0E1B1A;color:#F3EEE6}'
+    + '@media (max-width:899px){#kc .d3 .d3-fin-sv{display:none!important}#kc .d3 .d3-fin-card{bottom:8px;padding:10px 10px 10px}#kc .d3 .d3-fin-n,#kc .d3 .d3-fin-b span{display:none}#kc .d3 .d3-fin-t{font-size:0;margin:0 0 6px}#kc .d3 .d3-fin-t em{margin:0}#kc .d3 .d3-price p{font-size:10.5px}#kc .d3 .d3-fin-k{display:block;margin:2px 0 8px}#kc .d3 .d3-fin-b{flex-wrap:nowrap;gap:6px}#kc .d3 .d3-fin-b a,#kc .d3 .d3-fin-b button{padding:0 9px;letter-spacing:.08em;font-size:10px;justify-content:center;text-align:center}#kc .d3 .d3-fin-b a{flex:1.6}#kc .d3 .d3-fin-b button{flex:1}#kc .d3 .d3-fin-x{top:-4px;right:0}#kc .d3 .d3-navr span{display:none}#kc .d3 .d3-navr{justify-content:flex-end}#kc .d3 .d3-navr div{width:100%}#kc .d3 .d3-nav button{flex:1}}'
     + '@media (prefers-reduced-motion:reduce){#kc .d3 .d3-fin-card{transition:none}}';
   document.head.appendChild(st);
 })();
@@ -1598,6 +1712,7 @@ function setupUI() {
       + (b.style !== 'handleless' && b.hd !== 'none' ? ', ' + lc(HF[b.hf][0]) + ' ' + lc(L.whd[b.hd]) + ' handles' : '') + ', LED lighting ' + b.led + '.' + room;
   }
   function text(say) {
+    try { priceUI(); } catch (e) {}
     const sm = summary(); $('d3-sum').innerHTML = '<b>Your design:</b> ' + E(sm); if (say) $('d3-live').textContent = sm;
     const c = $('d3-cv'); if (c) c.setAttribute('aria-label', '3D view of your design: ' + sm + ' Drag, or use the arrow keys, to look around.');
   }
@@ -1642,7 +1757,7 @@ function setupUI() {
     if (e.key === 'Escape' && popPart) { popPart = null; popRender(); return; }
     if (!e.target.closest('#d3-tabs') || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return; const n = TABS[S.t].length, prev = S.tab; S.tab = (S.tab + (e.key === 'ArrowRight' ? 1 : n - 1)) % n; tabs(); panel(); api.onTab(prev); $('d3-tabs').querySelector('[aria-selected="true"]').focus();
   });
-  $('d3-book').addEventListener('click', () => { try { sessionStorage.setItem('abj_design', summary() + ' Open my 3D design: ' + api.link()); } catch (e) {} ev('book'); });
+  $('d3-book').addEventListener('click', () => { try { sessionStorage.setItem('abj_design', summary() + ' Website guide price shown: ' + price().text + '. Open my 3D design: ' + api.link()); } catch (e) {} ev('book'); });
   $('d3-wa').addEventListener('click', e => { e.currentTarget.href = 'https://wa.me/447479219421?text=' + encodeURIComponent('Hi ABJ, I designed this on your website: ' + summary() + ' Open my 3D design: ' + api.link()); ev('whatsapp'); });
   r.addEventListener('pointerdown', e => { if (popPart && !e.target.closest('#d3-pop') && !e.target.closest('#d3-cv') && !e.target.closest('#d3-share')) { popPart = null; popRender(); } });
   return api;
