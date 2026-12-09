@@ -2737,3 +2737,9 @@ upholstered headboard wall). web-media-x @6b71f44 upholstery/hero, upholstery/ph
 premium-pages from web-media-x @a679c9a (img buttons). Footer compact. Old hero C (two bedrooms side by side) removed.
 Dry run: h1 1, h2 7 = 7, links 88 = 88, JSON-LD 1 = 1, 0 stray. Checks: 6/6; 1500/1920 wide, 390 phone; 0 broken,
 no duplicates, no sideways scroll; footer 305/354/799; photo buttons on img (3), none on figure.
+- 17:30 Ish: "this page looks more like the bedroom page". Hero re-cut as upholstery close-ups: Stori Dawson Light
+  Grey 1 (plum upholstered headboard panel across the wall) -> Stori Aldana Marine 2 tight on the pink velvet bed and
+  buttoned bench. Caption "Upholstered headboard panels and a velvet bed with a buttoned bench". Intro now Stori
+  Pembridge Taupe Grey 3 (window seat with blue velvet cushion, velvet chair). (A Pembridge window-seat hero shot was
+  tried and dropped: the seat cushion is a thin strip, mostly drawers.) web-media-x @51a53cb; backup
+  'upholstery-dev-closeups-20261209'. 6/6, hero plays, intro loads, 0 broken.
