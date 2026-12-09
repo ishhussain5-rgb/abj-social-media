@@ -2743,3 +2743,13 @@ no duplicates, no sideways scroll; footer 305/354/799; photo buttons on img (3),
   Pembridge Taupe Grey 3 (window seat with blue velvet cushion, velvet chair). (A Pembridge window-seat hero shot was
   tried and dropped: the seat cushion is a thin strip, mostly drawers.) web-media-x @51a53cb; backup
   'upholstery-dev-closeups-20261209'. 6/6, hero plays, intro loads, 0 broken.
+
+## Upholstery premium LIVE (9 Dec 2026 ~17:37; Ish: "please make live and work your magic with the checks")
+/upholstery 146924323 rec 5657552903, backup 'upholstery-premium-live-20261209'. __golive did NOT copy the premium
+block (DEV now loads premium-pages.min.js and __golive searched for "premium-pages.js"); caught in the dry run and the
+DEV block (premium-all + web-media-x premium-pages.min.js) inserted after the footer block by hand.
+New helper in the Tilda tab: window.__golive2(live,dev,rep) = __golive + copies the premium block when missing.
+Dry run: h1 1, h2 7 = 7, links 94 = 94, JSON-LD 1 = 1, 0 dev links, 0 stray, FOOTFIT 3/1 off.
+Checks: 6/6; title/canonical/robots ok; 53 links ok; 23 media/scripts 200; JSON-LD 2/2; hero wide 1920/1366, phone 390;
+0 broken/dups/sideways; footer 315/341/714, no hidden links; photo buttons on img (3); console only browser/extension
+messages; PageSpeed mobile (cache-busted URL) 95/100/100/100.
