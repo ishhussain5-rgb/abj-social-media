@@ -4,7 +4,7 @@ from PIL import Image, ImageFilter
 S='/tmp/claude-0/-home-claude/b536475e-949b-5856-b29f-57500cc39d09/scratchpad/kh'
 FPS=25; XF=1.0
 def box(cx,cy,w,ar): h=w/ar; return (cx-w/2,cy-h/2,cx+w/2,cy+h/2)
-def ease(t): return t*t*(3-2*t)
+def ease(t): return t  # constant speed: easing made a visible pause at every shot change and at the loop point
 def lerp(a,b,t): return tuple(x+(y-x)*t for x,y in zip(a,b))
 def render(kind):
   W,H=(1600,900) if kind=='wide' else (720,1280); ar=W/H

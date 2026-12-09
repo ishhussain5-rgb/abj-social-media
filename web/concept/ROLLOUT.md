@@ -2431,3 +2431,10 @@ height 7,611) and phone 390 (phone hero, no sideways scroll).
   loop (IMG_5526 LED wall -> IMG_5529 angled wall and long unit -> IMG_5538 push-open drawer -> IMG_5536 lit stone top),
   1920 wide 6.7 MB / phone 2.7 MB, web-media-v @5bb5574 mediawalls/hero/abj-mediawalls-4shot-*. Backup
   'mediawalls-hero4-dev-20261208'. Checked it plays at 1920 and loops.
+- 9 Dec 09:20 Ish: "slight pause at the beginning" of the Media walls hero (desktop). Cause: each Ken Burns shot used
+  smoothstep easing, so the motion slowed to a stop at the end of a shot and started from rest at the next, most visible
+  at the loop point (frame 0 is the end of the stone-top shot). Re-rendered with constant-speed motion (web-media-v
+  @dd3db4e, same file names). Page: hero video gets native loop (loop attribute + v.loop=true in HERO DEFER), and the
+  defer delay after load cut from 700 ms to 150 ms. Measured: video plays 1.36 s after navigation (was 1.85 s), loop
+  restart gap 67 ms (2 frames). Backup 'mediawalls-heroloop-dev-20261209'.
+  Same easing is in the Bedrooms, Kitchens and Wardrobes heroes (kenburns_hero.py) - offered to Ish.
