@@ -2753,3 +2753,15 @@ Dry run: h1 1, h2 7 = 7, links 94 = 94, JSON-LD 1 = 1, 0 dev links, 0 stray, FOO
 Checks: 6/6; title/canonical/robots ok; 53 links ok; 23 media/scripts 200; JSON-LD 2/2; hero wide 1920/1366, phone 390;
 0 broken/dups/sideways; footer 315/341/714, no hidden links; photo buttons on img (3); console only browser/extension
 messages; PageSpeed mobile (cache-busted URL) 95/100/100/100.
+
+## HMO premium on DEV (9 Dec 2026 ~17:50)
+DEV 352714603 / rec 5644319403 (/hmo-makeover-dev-m2x5), backup 'hmo-premium-dev-20261209'. web-media-x @201ef77 hmo/.
+- No HMO photo originals found (Drive has none named HMO; 18 Fendale Lane is a family home, not an HMO; the old C clip's
+  stills are not on disk). Hero = 15 s glide from two sharp stills of the real HMO clip abj-hmo-B (shared kitchen, gloss
+  handleless units, marble-effect splashback, LED strip, bar stools), upscaled 1.5x + sharpened + graded, pull-back
+  framing. Desk (iMac) and pull-out larder shots tried for shot 2 and dropped (computer-dominant / blue cast, tins).
+  Caption "A shared kitchen with gloss handleless units and a marble-effect splashback".
+- Intro = pull-out corner larder (white-balanced from the blue LED cast). Premium scripts (web-media-x premium-pages
+  @a679c9a) + footer compact. Old C hero (pairs of photos) removed.
+Dry run: h1 1, h2 6 = 6, links 86 = 86, JSON-LD 1 = 1, 0 stray. Checks: 6/6; 1500/1920 wide, 390 phone; 0 broken,
+no duplicates, no sideways scroll; footer 305/354/799; phone 6.9 screens.
