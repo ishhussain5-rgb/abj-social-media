@@ -2491,3 +2491,14 @@ Ish: make "Design it in 3D" more powerful, intuitive, a real journey, close to r
   - NOT built: real ABJ finishes (needs board/worktop photos and the list of finishes ABJ actually sells from Ish).
   Tested headless (price for all rooms, PDF download and page render, before/after on a photo, phone flow) and in
   Chrome on DEV at 1500 wide (price box, options panel 280 px tall, jsPDF loads from jsDelivr). Live: 5/5 new.
+- 9 Dec ~11:00 Homepage LIVE 30601906/5657646303: "See the work in motion" Bedrooms tab now plays the new bedrooms film
+  (web-media-v @67c3b46, "One small bedroom, every inch used", 5 chapters) instead of the banned arched-dressing-area
+  cut. Backup 'home-bedfilm-live-20261209'.
+- 9 Dec ~11:20 Hero pause fix on LIVE Kitchens 73297273, Wardrobes 73280437, Bedrooms 73297487 (backups
+  'live-heropause-{kit,war,bed}-20261209'): hero video gets loop="" and v.loop=true (native loop, no JS restart),
+  defer 700 -> 150 ms. Kitchens and Bedrooms heroes re-rendered with linear Ken Burns motion (web-media-v @2f22bb0
+  hero/abj-kitchens-lin-*, hero/abj-bedrooms-fluted-lin-*). Wardrobes hero is a real clip, markup change only.
+- 9 Dec ~11:30 Decors film replaced on DEV 352693503 and LIVE 73195791 (backups 'dev-decors-film2-20261209',
+  'live-decors-film2-20261209'): new 19 s cut from photos only (Park Road IMG_5529/5531/5540/5548, Laila's living room
+  IMG_8608/7486), web-media-v @a9b5c64 films/abj-decors-film.*; chapters, intro line and VideoObject JSON-LD updated.
+  films/specs.py 'decors' still describes the old cut (EY footage is banned; do not rebuild from it).
