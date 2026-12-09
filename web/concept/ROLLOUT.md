@@ -2784,3 +2784,10 @@ DEV 354002803 / rec 5644393503 (/about-abj-dev-a5b9). Media web-media-x @aac4460
 - Removed the banned BespokeBedrooms19 entry from the page's photo pool array.
 - Checks 1920/1366/1024/390: hero plays, no broken/duplicate images, no sideways scroll, footer 305/354/536/714 px, footer links visible.
 - Helpers note: the Tilda tab reloaded and lost the ad-hoc helpers (__gp, __golive, __golive2, __FB, __fixcode). abjRec/abjCode reloaded from abjrec.js; the rest done by hand.
+
+## Finance premium on DEV (9 Dec 2026 ~19:05)
+DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @82a5d09 finance/.
+- Text header section "ih" (kick, H1, intro line, Apply online / Calculate payments, 0% side panel) became a glide hero (class "hero hm sm"): Laila's kitchen IMG_8614 (25.09.24) -> Park Road lit slatted media wall IMG_5529. Caption "A kitchen and a media wall by ABJ". H1, text and both Ideal4Finance buttons unchanged. Encoded crf 29/28 (2.9 MB / 1.5 MB).
+- New intro section (kick "Interest-free credit", photo BespokeBedrooms57 sage fluted wardrobes with niche) carries every condition from the old side panel: 0% over 12 months, £6,000 minimum spend, 50% deposit, online decision subject to status.
+- Premium block + ABJ FOOTER COMPACT added (no FOOTFIT block on this page); banned BespokeBedrooms19 removed from the photo pool.
+- Checks 1920/1366/1024/390: hero plays, no broken/duplicate images, no sideways scroll, footer 305/354/536/799, 1 H1, H2/links/JSON-LD counts unchanged.
