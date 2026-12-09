@@ -87,7 +87,7 @@
 
   function filmStage() {
     var pl = document.querySelector('#kc #kc-film .pl'), v = pl && pl.querySelector('video'); if (!v || pl.querySelector('.pr-sc')) return;
-    var src = v.currentSrc || v.src || '', G = 'https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@';
+    var src = v.currentSrc || v.src || v.getAttribute('src') || ([].map.call(v.querySelectorAll('source'), function (x) { return x.getAttribute('src') || x.getAttribute('data-abjsrc') || ''; }).join(' ')) || '', G = 'https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@';
     var FILMS = {
       'abj-kitchens-film': [G + '7537ee3/films/premium/kitchens-ch/ch', [[0, 'Pop-up extractor'], [2.77, 'Pull-out coffee station'], [5.33, 'Pull-out larder'], [7.99, 'Wicker basket drawers'], [10.54, 'Under-lit worktops'], [13.34, 'Hidden tray storage'], [15.95, 'A drawer within a drawer']]],
       'abj-wardrobes-film': [G + '70118bb/films/premium/wardrobes-ch/ch', [[0, 'Sliding mirrored doors'], [3.41, 'Full-height hinged doors'], [6.07, 'Pull-down hanging rail'], [8.73, 'Internal drawers'], [12.5, 'Smooth sliding doors']]],
@@ -152,5 +152,9 @@
 })();
   }
 
-  ready(function () { quotes(); budget(); icons(); fpViewer(); if (window.matchMedia && matchMedia('(min-width:1025px)').matches) filmStage(); });
+  ready(function () { quotes(); budget(); icons(); fpViewer(); stage(); });
+  /* the film stage is desktop-only: build it when the page is wide enough, also after load and when the window is widened */
+  function stage() { try { if (window.matchMedia && matchMedia('(min-width:1025px)').matches) filmStage(); } catch (e) {} }
+  window.addEventListener('load', stage);
+  try { var mq = matchMedia('(min-width:1025px)'); if (mq.addEventListener) mq.addEventListener('change', stage); else if (mq.addListener) mq.addListener(stage); } catch (e) {}
 })();
