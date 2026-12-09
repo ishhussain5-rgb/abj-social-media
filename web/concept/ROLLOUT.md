@@ -2602,3 +2602,17 @@ Same link/media/JSON-LD check on live Decors: 54 links ok, 26 media 200, 4 JSON-
   media walls, decors; backups 'live-stagefix-<page>-20261209') and Worktops DEV. Kitchens/wardrobes/bedrooms also
   get the brighter side cards (opacity .72, 30% edge fade) already approved on Media walls.
   Verified: 6/6 servers on every page; cards present at 1920 and after 900 -> 1920 on all six.
+
+## Storage page premium on DEV (9 Dec 2026 ~12:55; Ish: "please continue")
+DEV 352693303 / rec 5644302703 (/bespoke-storage-dev-s2k7). Backup 'storage-premium-dev-20261209'.
+Media on web-media-w @fc92dd4 (storage/):
+- Hero: old clip C (hallway lit display -> colour cupboards -> fluted living -> larder: same rooms as the style cards)
+  replaced by an 18 s photo glide (linear, 7 s per shot): closed white under-stair cupboards with an oak staircase
+  (Eye Property IMG_1158, hallway, not the banned kitchen/bedroom) -> same stairs opened, drawers and shoe pull-outs
+  (IMG_1161) -> showroom tall larder units with open shelving (19.12.24 IMG_2600). Caption "Under-stair cupboards and
+  drawers, and tall larder units". Native loop, 150 ms defer.
+- Intro figure.mix: hallway bench with lift-up storage under an oak slatted coat wall (IMG_1166).
+- Film unchanged (pantry film), chapter cards ch1-6 (premium-pages @42112e8). No reviews section on this page (none
+  before either). Style cards, fp and booking photos unchanged (storage-only already).
+Dry run: 1 H1, links 122 = 122, JSON-LD 2 = 2. Checked 1500 wide (hero loops, 0 broken, no duplicates, no sideways
+scroll, film cards) and phone 390 (phone hero, 10.4 screens, no sideways scroll). 6/6 servers.
