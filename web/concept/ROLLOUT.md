@@ -2672,3 +2672,18 @@ Checks: 6/6 servers; title/canonical/robots unchanged; H1 ok; 54 internal links 
 valid; 1500 and 1920 hero loops, film cards (2) also when opened narrow then widened, 0 broken, no duplicates, no
 sideways scroll; footer 1920 319 / 1500 342 / phone 714, no hidden links; phone 390 phone glide hero, 10.3 screens;
 console: only browser/extension messages; PageSpeed mobile 96/100/100/100.
+
+## Hallways page premium on DEV (9 Dec 2026 ~15:00; Ish: "wonderful please continue")
+DEV 352714403 / rec 5644309203 (/bespoke-hallways-dev-h4j8). Backups 'hallways-premium-dev-20261209',
+'hallways-dev-intro2-20261209'. NEW media branch web-media-x (orphan, 7 MB) @fed3cd4: hallways/hero, hallways/photos.
+- Hero: old clip C (two photos per frame, 4 different hallways) -> 15 s photo glide of one entrance hall (Eye Property
+  IMG_1167 bench, slatted oak wall, mirror, front door -> IMG_1168 slatted coat wall with hooks, stairs in the mirror),
+  graded, 1920x1080 crf 26 (5.1 MB) + 720x1280 phone (1.8 MB). Caption "An oak slatted coat wall with hooks and a bench
+  by the front door". Loop + 150 ms defer.
+- Intro figure: dark grey hallway with mirrored sliding doors and bench (Gallery BespokeHallways2, 1080 px source).
+  First tried Eye Property under-stairs IMG_1156, dropped: same staircase as the "Under-stair cupboards" card.
+- Premium scripts (premium-all @d39ab2a, premium-pages @b43a1cd) + ABJ FOOTER COMPACT block (with the tablet fix).
+- No film section on this page (none before either): FILMS has no hallway entry. Cards/fp/booking unchanged.
+Dry run: 1 H1, h2 9 = 9, links 93 = 93, JSON-LD 1 = 1, 0 stray comment text.
+Checks: 6/6 servers; 1500/1920 hero loops; 0 broken, no duplicate images, no sideways scroll; footer 1920 296 /
+1500 343 / phone 763, no hidden links; phone 390 phone glide, 9.4 screens.
