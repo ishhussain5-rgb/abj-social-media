@@ -2579,3 +2579,9 @@ Media on web-media-w @8295ee5 (worktops/). Worktops only on every image (lesson 
 - Film unchanged (eae352f), chapter cards ch1-7 (premium-pages @1de6c7b).
 Dry run: 1 H1, links 118 = 118, JSON-LD 2 = 2, h2 10 -> 11. Checked 1500 wide (hero loops, 0 broken, no duplicates,
 no sideways scroll, height 8,503 -> 7,794) and phone 390 (phone hero, 11.2 screens, no sideways scroll).
+- 9 Dec ~12:10 Ish: hero "moving too fast and theres jitterness" (handheld phone clips); "The rest is perfect".
+  Hero replaced with a slow photo glide (linear Ken Burns, 7 s per shot, 1 s crossfades, 18 s seamless loop):
+  Laila IMG_8591 (marble-effect run, hob, LED splashback) -> Kitchen Shoot IMG_7000 (white quartz island, undermount
+  sink) -> showroom IMG_2598 (white quartz island, black marble-effect back run). web-media-w @1c0b796
+  worktops/hero/abj-worktops-glide-* (wide 4.3 MB, phone 1.5 MB); caption "Marble-effect and white quartz worktops".
+  Backup 'worktops-dev-glide-20261209'. Checked 6/6 servers, plays and loops at 1920.
