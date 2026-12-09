@@ -2616,3 +2616,11 @@ Media on web-media-w @fc92dd4 (storage/):
   before either). Style cards, fp and booking photos unchanged (storage-only already).
 Dry run: 1 H1, links 122 = 122, JSON-LD 2 = 2. Checked 1500 wide (hero loops, 0 broken, no duplicates, no sideways
 scroll, film cards) and phone 390 (phone hero, 10.4 screens, no sideways scroll). 6/6 servers.
+
+## Premium Storage page LIVE (9 Dec 2026 ~13:05; Ish: "wow please make live and do your checks")
+/bespoke-storage-solutions 73372439 rec 5657540503, backup 'storage-premium-live-20261209'. Targeted method (hero, sty,
+fp, film from DEV; intro figure; VideoObject from DEV; premium scripts @42112e8). Live calc/bp/proc/bk/det kept.
+Dry run: 1 H1, headings and links identical, JSON-LD 2 = 2 valid, 0 dev links.
+Checks: 6/6 servers; canonical/robots/title unchanged; 58 internal links ok; 27 jsDelivr media 200; 4 JSON-LD valid;
+1500 wide hero loops, film cards, 0 broken, no duplicates, no sideways scroll; narrow -> wide still builds the cards;
+phone 390 phone hero, 10.3 screens, no sideways scroll; no console errors; PageSpeed 95/100/100/100.
