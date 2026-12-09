@@ -41,6 +41,7 @@
   + '#kc #kc-film .pl>video{position:relative;z-index:2;display:block;height:100%!important;width:calc(var(--fh)*9/16)!important;max-width:none;margin:0 auto;object-fit:cover;border-radius:3px;box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 0 1px rgba(201,169,110,.18)}'
   + '#kc #kc-film .pr-sc{position:absolute;z-index:1;top:9%;height:82%;width:calc(var(--fh)*.82*9/16);padding:0;border:0;border-radius:3px;cursor:pointer;background:#0E1B1A center/cover no-repeat;opacity:.72;filter:saturate(.92);transition:opacity .5s ease,filter .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}'
   + '#kc #kc-film .pr-sc:hover,#kc #kc-film .pr-sc:focus-visible{opacity:1;filter:none}#kc #kc-film .pr-sc:focus-visible{outline:2px solid #C9A96E;outline-offset:3px}'
+  + '#kc figure img[role=button]{cursor:zoom-in}#kc figure img[role=button]:focus-visible{outline:2px solid #C9A96E!important;outline-offset:-4px!important}'
   + '#kc #kc-film .pr-sc.p{right:calc(50% + var(--fh)*9/32 + 20px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}'
   + '#kc #kc-film .pr-sc.n{left:calc(50% + var(--fh)*9/32 + 20px);-webkit-mask-image:linear-gradient(270deg,transparent,#000 30%);mask-image:linear-gradient(270deg,transparent,#000 30%)}'
   + '#kc #kc-film .pr-sc.p:hover{transform:translateX(-4px)}#kc #kc-film .pr-sc.n:hover{transform:translateX(4px)}'
@@ -135,13 +136,13 @@
   function open(i) { last = document.activeElement; show(i); lb.classList.add('op'); document.documentElement.style.overflow = 'hidden'; btns[0].focus(); }
   function close() { lb.classList.remove('op'); document.documentElement.style.overflow = ''; if (last && last.focus) last.focus(); }
   figs.forEach(function (f, i) {
-    f.setAttribute('tabindex', '0'); f.setAttribute('role', 'button');
-    f.setAttribute('aria-label', 'View larger photo: ' + (f.querySelector('img').alt || ''));
-    // the figure now acts as a button, so a figcaption inside it no longer has a figure to belong to (Lighthouse:
-    // "accessibility tree is not well-formed"); the button's label already carries the photo's description
-    var fcap = f.querySelector('figcaption'); if (fcap) fcap.setAttribute('aria-hidden', 'true');
+    // the button role goes on the img, not the figure: a <figure> with a <figcaption> may not take role="button"
+    // (axe aria-allowed-role, Lighthouse "accessibility tree is not well-formed"); clicking anywhere on the figure still opens
+    var t = f.querySelector('img') || f;
+    t.setAttribute('tabindex', '0'); t.setAttribute('role', 'button');
+    t.setAttribute('aria-label', 'View larger photo: ' + (t.alt || ''));
     f.addEventListener('click', function () { open(i); });
-    f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+    t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
   });
   lb.addEventListener('click', function (e) { if (e.target === lb || e.target === lb.firstChild) close(); });
   btns[0].addEventListener('click', close);
