@@ -2765,3 +2765,10 @@ DEV 352714603 / rec 5644319403 (/hmo-makeover-dev-m2x5), backup 'hmo-premium-dev
   @a679c9a) + footer compact. Old C hero (pairs of photos) removed.
 Dry run: h1 1, h2 6 = 6, links 86 = 86, JSON-LD 1 = 1, 0 stray. Checks: 6/6; 1500/1920 wide, 390 phone; 0 broken,
 no duplicates, no sideways scroll; footer 305/354/799; phone 6.9 screens.
+
+## HMO rethink (9 Dec 2026, DEV only)
+- Ish: no high-end bespoke kitchens on the HMO page, but the photos must still look good. The glide hero (shared kitchen) and then the old C hero were both dropped.
+- New glide hero `web-media-x@15de539/hmo/hero/abj-hmo-rooms-*`: Stori Zola Soft Matte Cashmere bedroom 1 (single bed, wardrobes, built-in desk) and Zola Soft Matte White bedroom 1 (wardrobe wall and desk). Caption "HMO rooms with fitted wardrobes & desks".
+- New intro `hmo/photos/abj-hmo-intro-storage-bed.webp` (Stori Zola Soft Matte White bedroom 2, bed with overhead storage) replaces the larder.
+- "What we fit" cards: HMO1 (kitchen with breakfast bar) and HMO2 (lounge with desk) swapped so the photos match "Shared kitchens" and "Shared lounges"; alts corrected.
+- Backups: hmo-dev-rooms-hero-20261209, hmo-dev-cardswap-20261209. Live /hmo-makeover untouched until Ish approves.
