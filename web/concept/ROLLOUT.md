@@ -2594,3 +2594,11 @@ Checks: 6/6 servers new; canonical/robots/title unchanged; 1500 wide: glide hero
 no sideways scroll, film + chapter cards, reviews band; phone 390: phone hero, 11.1 screens, no sideways scroll;
 all 53 internal links < 400, all 26 jsDelivr media 200; no console errors; PageSpeed 96/100/100/100.
 Same link/media/JSON-LD check on live Decors: 54 links ok, 26 media 200, 4 JSON-LD blocks valid.
+- 9 Dec ~12:50 Ish (screenshot of live Worktops at 1920): film carousel side cards missing. Cause: premium-pages built
+  the film stage only once at DOMContentLoaded and only if the window was >= 1025 px, so a page first opened in a
+  narrower window (or with a side panel open) never got the cards after widening. Reproduced on live (narrow -> 1920:
+  0 cards). premium-pages @abed425: stage() runs on ready, on window load and on the (min-width:1025px) media query
+  change; src also read from <source>. Repointed all six premium pages LIVE (worktops, kitchens, wardrobes, bedrooms,
+  media walls, decors; backups 'live-stagefix-<page>-20261209') and Worktops DEV. Kitchens/wardrobes/bedrooms also
+  get the brighter side cards (opacity .72, 30% edge fade) already approved on Media walls.
+  Verified: 6/6 servers on every page; cards present at 1920 and after 900 -> 1920 on all six.
