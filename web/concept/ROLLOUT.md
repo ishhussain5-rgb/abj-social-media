@@ -2708,3 +2708,7 @@ Media web-media-x @9cef818 bathroom/hero, bathroom/photos (branch now 9.1 MB).
 - Premium scripts + ABJ FOOTER COMPACT. No film section (none before). Cards/fp/booking unchanged.
 Dry run: h1 1, h2 9 = 9, links 89 = 89, JSON-LD 1 = 1, 0 stray. Checks: 6/6; 1500/1920 wide, 390 phone loops;
 0 broken, no duplicates, no sideways scroll; footer 296/343/763, no hidden links; phone 9.5 screens.
+- 9 Dec 17:00 (Ish: "zoomed in too much", then "it's my screen" - wide monitor): wide hero re-rendered to pull back to the
+  full frame (2700 -> 2880 px box) instead of pushing in; web-media-x @f970052, DEV hero paths moved to it (backup
+  'bathroom-dev-zoomout-20261209'). An object-position tweak for wide screens was tried, did not apply, and was dropped.
+  Note: Tilda's edge cache serves the plain URL up to 10 min after a publish; check the plain URL before sending links.
