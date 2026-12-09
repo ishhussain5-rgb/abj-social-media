@@ -2772,3 +2772,4 @@ no duplicates, no sideways scroll; footer 305/354/799; phone 6.9 screens.
 - New intro `hmo/photos/abj-hmo-intro-storage-bed.webp` (Stori Zola Soft Matte White bedroom 2, bed with overhead storage) replaces the larder.
 - "What we fit" cards: HMO1 (kitchen with breakfast bar) and HMO2 (lounge with desk) swapped so the photos match "Shared kitchens" and "Shared lounges"; alts corrected.
 - Backups: hmo-dev-rooms-hero-20261209, hmo-dev-cardswap-20261209. Live /hmo-makeover untouched until Ish approves.
+- Ish: "hmo also includes kitchen" → hero rebuilt as a 22 s loop `web-media-x@be84632/hmo/hero/abj-hmo-mix2-*`: tenant room (Zola Cashmere) → laundry | compact L-shaped kitchenette (panels swapped so the kitchen sits clear of the text overlay) → tenant room (Zola White) → utility | corner sink. Kitchen frames from the old abj-hmo-C clip (not the island kitchen). Caption "HMO rooms, shared kitchens & laundry". Backup hmo-dev-mix2-20261209.
