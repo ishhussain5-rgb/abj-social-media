@@ -2536,3 +2536,18 @@ in shared code. Removing them means republishing every page; asked Ish.
   "seating ... bedroom or kitchen"; brochure link no longer offers the media wall catalogue on this page (inline
   ABJ MOBILE rule /media-wall|alcove|decors/ -> /media-wall|alcove/, so it offers the main ABJ brochure).
   LIVE /bespoke-decors-peterborough still has the 19 s film from earlier today, which has 3 TV shots.
+- 9 Dec ~11:45 Ish: "now it's showing bedrooms ... we need to show decors only". DEV page now shows walls only, no beds,
+  no TVs (backups 'decors-premium-dev-wallsonly-20261209', 'decors-dev-mediaw-20261209'):
+  hero = Park Road IMG_5540 (oak meets lit stone) -> Fendale DSC03544 (oak slats above a door, gloss panels) -> hallway
+  oak slat coat wall (GBP December 2026 Drive photo), caption "Oak slats, stone and gloss panels"; intro = oak slats with
+  coat hooks; sty: Painted panels card removed (no panelling photo without a bed), Dark & dramatic -> woodgrain panels
+  with a lit oak niche (Laila WhatsApp 2024-11-04 16.34.28 (1)); fp main -> slatted wall with lit glass cabinets
+  (original abj-dc-lit-display, regraded), thumbs "Slats over a desk" (WhatsApp 16.25.56 (1)) and "A lit panel edge"
+  (IMG_5541); reviews band -> Laila hallway lit arch panel (IMG_5454); film -> 11 s, 3 chapters (Fendale DSC03540,
+  Laila IMG_8608 fluted doors, IMG_7486 fluted slope); premium-pages @670756a.
+  Drive Feature_Wall_1-9 images were looked at and NOT used: parametric art panels from the web, not ABJ work.
+- 9 Dec ~11:50 jsDelivr 50 MB limit: web-media-v passed 50 MB at a9b5c64 (52.8 MB), so new files there return 403
+  ("Package size exceeded"). New orphan branch web-media-w @35b1357 (15.7 MB) holds the Decors media; DEV Decors and
+  LIVE /bespoke-decors-peterborough film repointed to it (backup 'decors-live-mediaw-20261209', same film, no visible
+  change). Live Kitchens/Bedrooms heroes stay on web-media-v @2f22bb0 (48.1 MB, under the limit). PUT NEW MEDIA ON
+  web-media-w (or a new branch), never on web-media-v.
