@@ -2479,3 +2479,15 @@ Ish: make "Design it in 3D" more powerful, intuitive, a real journey, close to r
   Backup 'mediawalls-premium-live-20261209'. Dry run: 1 H1, headings/links/JSON-LD identical, 0 dev links.
   6/6 servers new; desktop 1500: hero 1920 loops, film cards, 0 broken, no sideways scroll; phone 390 OK.
   PageSpeed mobile 95 (LCP 2.3 s, CLS 0.002), desktop 98 (LCP 0.6 s, CLS 0); a11y/best practices/SEO 100.
+- 9 Dec ~10:30 designer3d.js v3.2 @c4b8c33, DEV 405333603 then LIVE 405423903 (backups 'dev-designer3d-v32-20261209',
+  'live-designer3d-v32-20261209'). Ish asked for all four extras; three built:
+  - Live guide price (PRICE table in the script = the kitchen / wardrobe / bedroom / mediawall bands from
+    calc/build_calc.py SERVICES; if those change, change both). Shown under the steps, in the finale card, in the PDF,
+    and added to the booking hand-off text ("Website guide price shown: ...").
+  - Design pack: one-page A4 PDF built in the browser with jsPDF 2.5.1 (jsDelivr +esm, loaded on click): picture,
+    choices, guide price, what happens next, contact details, link back to the design, "for ideas only" line.
+  - Before and after: in "Use your photo" mode, after Done, a "Before and after" button gives a draggable divider
+    (clip-path on the 3D canvas) with an opening sweep.
+  - NOT built: real ABJ finishes (needs board/worktop photos and the list of finishes ABJ actually sells from Ish).
+  Tested headless (price for all rooms, PDF download and page render, before/after on a photo, phone flow) and in
+  Chrome on DEV at 1500 wide (price box, options panel 280 px tall, jsPDF loads from jsDelivr). Live: 5/5 new.
