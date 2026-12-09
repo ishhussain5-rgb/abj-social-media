@@ -2470,3 +2470,12 @@ Ish: make "Design it in 3D" more powerful, intuitive, a real journey, close to r
   - ?d3hq=1 forces full quality (for testing on machines detected as low power).
   - Tested headless (all four rooms, finale, save) and in Chrome on the DEV page at 1500 wide: effects on, daylight
     patch on the floor, clean shading. Live designer still v2.
+
+## LIVE 9 Dec 2026 ~10:05: 3D designer v3.1 and premium Media walls
+- Live /design-your-room 405423903 rec 6052446503: script pin bebe3f5 -> 95dbc39 (v3.1). Backup
+  'live-designer3d-v31-20261209'. 5/5 fetches new; effects on, 5 steps, finale card, Book -> /bookingform, 0 dev links.
+- Live /media-walls 73279037 rec 5657536503: targeted edits (hero 4-shot looped film, sty, fp from DEV; q1 -> qt, rvx
+  removed; intro photo; booking photo img; premium-all @d39ab2a + premium-pages @d0b346f). Live intro/calc/det/film kept.
+  Backup 'mediawalls-premium-live-20261209'. Dry run: 1 H1, headings/links/JSON-LD identical, 0 dev links.
+  6/6 servers new; desktop 1500: hero 1920 loops, film cards, 0 broken, no sideways scroll; phone 390 OK.
+  PageSpeed mobile 95 (LCP 2.3 s, CLS 0.002), desktop 98 (LCP 0.6 s, CLS 0); a11y/best practices/SEO 100.
