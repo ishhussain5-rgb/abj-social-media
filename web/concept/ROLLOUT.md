@@ -2585,3 +2585,12 @@ no sideways scroll, height 8,503 -> 7,794) and phone 390 (phone hero, 11.2 scree
   sink) -> showroom IMG_2598 (white quartz island, black marble-effect back run). web-media-w @1c0b796
   worktops/hero/abj-worktops-glide-* (wide 4.3 MB, phone 1.5 MB); caption "Marble-effect and white quartz worktops".
   Backup 'worktops-dev-glide-20261209'. Checked 6/6 servers, plays and loops at 1920.
+
+## Premium Worktops page LIVE (9 Dec 2026 ~12:35; Ish: "amazing please make live")
+/luxury-worktops-abj 73545333 rec 5657537203, backup 'worktops-premium-live-20261209'. Same targeted method as Decors
+(hero/sty/fp/film from DEV, q1 -> qt, intro figure, booking img, VideoObject from DEV, premium scripts @1de6c7b).
+Dry run: 1 H1, h2 +1 ("What our customers say"), links identical, JSON-LD 2 = 2 valid, 0 dev links.
+Checks: 6/6 servers new; canonical/robots/title unchanged; 1500 wide: glide hero 1920 loops, 0 broken, no duplicates,
+no sideways scroll, film + chapter cards, reviews band; phone 390: phone hero, 11.1 screens, no sideways scroll;
+all 53 internal links < 400, all 26 jsDelivr media 200; no console errors; PageSpeed 96/100/100/100.
+Same link/media/JSON-LD check on live Decors: 54 links ok, 26 media 200, 4 JSON-LD blocks valid.
