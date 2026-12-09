@@ -92,7 +92,8 @@
       'abj-kitchens-film': [G + '7537ee3/films/premium/kitchens-ch/ch', [[0, 'Pop-up extractor'], [2.77, 'Pull-out coffee station'], [5.33, 'Pull-out larder'], [7.99, 'Wicker basket drawers'], [10.54, 'Under-lit worktops'], [13.34, 'Hidden tray storage'], [15.95, 'A drawer within a drawer']]],
       'abj-wardrobes-film': [G + '70118bb/films/premium/wardrobes-ch/ch', [[0, 'Sliding mirrored doors'], [3.41, 'Full-height hinged doors'], [6.07, 'Pull-down hanging rail'], [8.73, 'Internal drawers'], [12.5, 'Smooth sliding doors']]],
       'abj-bedrooms-film': [G + '67c3b46/films/bedrooms-ch/ch', [[0, 'Sliding wardrobe by the door'], [2.79, 'Drawers under the bed'], [5.59, 'Hanging space behind the doors'], [8.38, 'Drawers inside the wardrobe'], [11.18, 'Oak shelves for books']]],
-      'abj-mediawalls-film': [G + 'aee957d/mediawalls/ch/ch', [[0, 'Recessed TV above a long fire'], [2.86, 'Storage either side'], [4.05, 'Fluted doors'], [6.66, 'Marble-effect panel, oak slats'], [9.02, 'Floating unit with a long fire'], [12.27, 'Oak slat detail']]]
+      'abj-mediawalls-film': [G + 'aee957d/mediawalls/ch/ch', [[0, 'Recessed TV above a long fire'], [2.86, 'Storage either side'], [4.05, 'Fluted doors'], [6.66, 'Marble-effect panel, oak slats'], [9.02, 'Floating unit with a long fire'], [12.27, 'Oak slat detail']]],
+      'abj-decors-film': [G + 'e3e4df0/decors/ch/ch', [[0, 'Oak-effect slats, wall to wall'], [2.79, 'A lit stone panel behind the TV'], [5.59, 'Where slat meets stone'], [8.38, 'Dark slats behind a floating unit'], [11.18, 'Fluted doors around an oak niche'], [13.97, 'Fluted panels cut to a sloped ceiling']]]
     };
     var key = Object.keys(FILMS).filter(function (k) { return src.indexOf(k + '.mp4') > -1; })[0]; if (!key) return;
     var B = FILMS[key][0], ch = FILMS[key][1];
