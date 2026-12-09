@@ -2645,3 +2645,16 @@ bottom of the page the last row of links could never scroll far enough up to fad
 Heights (was 730 at 1920): 1920 296 (27% of a 1080 screen), 1600 345, 1440 343, 1366 342, 1280 363, 1100 410,
 1024 515, 768 582, phone 390 763 (unchanged layout, slimmer spacing). No sideways scroll or clipped links at any width.
 Next: on Ish's OK, make Office live (__golive + this block), then roll the block out to the other pages if he asks.
+
+## Compact footer LIVE on the 8 premium pages (9 Dec 2026 ~14:00; Ish: "can you do this on the other pages you have already done please?")
+Home 30601906, Kitchens 73297273, Wardrobes 73280437, Bedrooms 73297487, Media walls 73279037, Decors 73195791,
+Worktops 73545333, Storage 73372439. The `<!-- ABJ FOOTER COMPACT -->` block (copied from Office DEV) inserted right
+after `<!-- /ABJ A11Y -->`. Backups '<page>-before-footer-live-20261209' and '<page>-footer-fix-20261209'.
+- Live pages also carry the older `<!-- ABJ FOOTFIT -->` block (19 Nov: Rooms/More/ABJ as three rows), which fought the
+  new grid (1920 came out 407 px). Its desktop and tablet media queries are switched off by changing them to
+  `(min-width:99999px)` (3 desktop + 1 tablet query; a comment in the block says how to restore). Its phone rules stay.
+- Tablet fix on all 9 (incl. Office DEV): the address kept its line breaks (hiding <br> had run "Close" and
+  "Peterborough" together), now 2 columns; phone number, button and heading on one line.
+Checks (6/6 servers each): footer height 1920 315 px (was 461 before today), 1366 341, tablet 768 617 (home 706, centred
+CTA), phone 390 714 (unchanged); no sideways scroll, no hidden links at any width; visual check home desktop + tablet,
+Kitchens tablet. Office DEV: 296 / 342 / 555 / 763.
