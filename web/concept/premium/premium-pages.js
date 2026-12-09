@@ -95,6 +95,7 @@
       'abj-mediawalls-film': [G + 'aee957d/mediawalls/ch/ch', [[0, 'Recessed TV above a long fire'], [2.86, 'Storage either side'], [4.05, 'Fluted doors'], [6.66, 'Marble-effect panel, oak slats'], [9.02, 'Floating unit with a long fire'], [12.27, 'Oak slat detail']]],
       'abj-worktops-film': [G + '8295ee5/worktops/ch/ch', [[0, 'Marble-effect island'], [2.15, 'Waterfall edge'], [4.81, 'Undermounted sink'], [7.47, 'Drainer grooves'], [9.99, 'Black sparkle finish'], [12.5, 'Marble-effect, slim edge'], [13.91, 'Samples in our showroom']]],
       'abj-storage-film': [G + 'fc92dd4/storage/ch/ch', [[0, 'A pantry behind flat doors'], [4.38, 'Shelving, floor to ceiling'], [7.59, 'Shelves spaced to suit'], [10.6, 'Coffee and tea station'], [13.53, 'Drawers inside the cupboard'], [16.46, 'Closed, it disappears']]],
+      'abj-office-film': [G + '1171489/office/ch/ch', [[0, 'Built-in desk with shelving'], [2.86, 'Wall-to-wall desktop'], [5.52, 'Open shelves above'], [8.18, 'Desk set into a slatted wall'], [12.5, 'A study nook in the kitchen']]],
       'abj-decors-film': [G + '35b1357/decors/ch3/ch', [[0, 'Oak slats between gloss panels'], [2.79, 'Fluted doors around an oak niche'], [5.59, 'Fluted panels cut to a sloped ceiling']]]
     };
     var key = Object.keys(FILMS).filter(function (k) { return src.indexOf(k + '.mp4') > -1; })[0]; if (!key) return;
