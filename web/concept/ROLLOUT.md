@@ -2502,3 +2502,25 @@ Ish: make "Design it in 3D" more powerful, intuitive, a real journey, close to r
   'live-decors-film2-20261209'): new 19 s cut from photos only (Park Road IMG_5529/5531/5540/5548, Laila's living room
   IMG_8608/7486), web-media-v @a9b5c64 films/abj-decors-film.*; chapters, intro line and VideoObject JSON-LD updated.
   films/specs.py 'decors' still describes the old cut (EY footage is banned; do not rebuild from it).
+
+## Decors (wall panelling) page premium on DEV (9 Dec 2026 ~10:45; Ish: "Please proceed")
+DEV 352693503 / rec 5644298303 (/decors-dev-d8r4). Backups 'decors-premium-dev-20261209', 'decors-premium-dev-fp-20261209'.
+Media on web-media-v decors/ (@bad9800, fp main @1fedb0a). One room per slot:
+- Hero: one looped film (was two clips A/B), 3 gallery shots of the dark slatted wall with the marble-effect TV panel and
+  lit display (BespokeMediaWalls29 -> 34 -> Media_Wall_5), linear motion, 15.6 s, native loop, defer 150 ms.
+  A first cut from the Fendale DSLR photos was dropped (TV and door frame filled the frame); files left on the branch
+  as decors/hero/abj-decors-hero-* (unused).
+- Intro: static figure.mix (Stori Winter Nights, lit oak headboard panel), so the random pool picker is skipped.
+- sty: Slatted timber / Slats with shelving / Accent details regraded; Dark & dramatic -> Media_Wall_2 (was the hero
+  room); Painted panels -> Stori Aldana Marine 2 (was a 768 px window-seat photo). Living rooms = Decor_Style_2 (kept).
+- fp: main -> Fendale DSC03522 (oak slats + gloss panels; was the hero room), thumbs -> "Slats behind a desk"
+  (Stori Zola Cashmere 1A) and "Panelled headboard" (BespokeBedrooms52). Before: thumb 1 was the film's Park Road room
+  and thumb 2 the same render room as the Living rooms card.
+- Reviews: q1 -> qt band with photo (BespokeMediaWalls31) and the one existing review (MRM Rich). No panelling-specific
+  Google reviews on file, so only one quote; h2 "What our customers say" added.
+- Film: new cut (see above) + chapter cards (decors/ch/ch1-6, premium-pages @eeb6845 FILMS entry).
+- Scripts: premium-all @d39ab2a + premium-pages @eeb6845 after ABJ A11Y.
+Dry run: 1 H1, links 119 = 119, JSON-LD 2 = 2, h2 10 -> 11 (reviews heading). Checked 1500 wide (hero 1920 film loops,
+0 broken images, no sideways scroll, height 8,670 -> 7,897) and phone 390 (phone hero, no sideways scroll, 10.7 screens).
+Found: BespokeBedrooms19 and abj-bed53 sit in the intro photo pool inside every page's own record (about 69 pages), not
+in shared code. Removing them means republishing every page; asked Ish.
