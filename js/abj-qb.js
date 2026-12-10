@@ -28,7 +28,8 @@
   function pcText(state, mi) {
     if (state === 'bad') return ['That postcode doesn’t look right', 'no'];
     if (state !== 'ok') return ['', ''];
-    if (mi <= AREA) return ['✓ We cover your area, about ' + Math.max(1, mi) + ' miles from our showroom', ''];
+    if (mi <= 1) return ['✓ We cover your area, just round the corner from our showroom', ''];
+    if (mi <= AREA) return ['✓ We cover your area, about ' + mi + ' miles from our showroom', ''];
     return ['About ' + mi + ' miles away, a little outside our usual ' + AREA + '-mile area. Send it anyway and we’ll call to check.', 'no'];
   }
   window.ABJ_PC = { lookup: pcLookup, text: pcText,
