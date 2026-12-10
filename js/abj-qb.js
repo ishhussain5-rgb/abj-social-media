@@ -31,7 +31,8 @@
     if (mi <= AREA) return ['✓ We cover your area, about ' + Math.max(1, mi) + ' miles from our showroom', ''];
     return ['About ' + mi + ' miles away, a little outside our usual ' + AREA + '-mile area. Send it anyway and we’ll call to check.', 'no'];
   }
-  window.ABJ_PC = { lookup: pcLookup, text: pcText };
+  window.ABJ_PC = { lookup: pcLookup, text: pcText,
+    mi: function (r) { return Math.round(miles(HOME[0], HOME[1], r.latitude, r.longitude)); } };
 
   /* 1 + 2: quick form */
   [].forEach.call(document.querySelectorAll('form.qb'), function (f) {
