@@ -2813,3 +2813,12 @@ DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @
 - Booking page: phone version is already a two-step form (fs-step), so the planned "fold optional fields" change was dropped (it broke the steps on DEV and was reverted). The side panel already shows "4.9 on Google · minimum 12-month guarantee", so no extra trust line there.
 - DEV done and tested (fetch stubbed, no real enquiries sent): /bespoke-kitchens-dev-k7q2 and /bookingform-dev-k9b4. Validation messages, distance texts, payload fields, success panel, #hmo / #media-wall prefill, phone layout (1 column, 16px inputs, no sideways scroll) all checked.
 - Live rollout list prepared: 61 live pages with a #kc-book section (all except /pl /lt /ru, which would need translated forms) + /bookingform. Publishing to live was blocked pending Ish's explicit OK.
+- LIVE rollout (Ish: "Yes please", 10 Dec ~12:15), paused at Ish's request at 12:20 (laptop going with him). Backups tag qb-live-20261210.
+  Done and published (41): / , /abjfeeds, decors, media walls, office renovations, HMO, wardrobes, kitchens, bedrooms, hallways, storage,
+  worktops, gallery, FAQ, finance, about, upholstery, 12 town pages (Stamford ... Cambridge, Oakham), bathroom cabinetry, products we use,
+  both case studies, offers, sloping ceilings, under-stairs, sliding wardrobes, walk-in wardrobes, office fit-out, cabinet makers, alcove units.
+  (First attempt stopped after / and /abjfeeds when the laptop battery died; checked in Tilda that nothing was left saved-but-unpublished.)
+  Still to do (20 + booking page): kitchen design, kitchen cabinets, supply-only kitchens, utility/boot rooms, kitchen showroom,
+  bespoke vs off-the-shelf, St Neots, Corby, Kettering, shaker kitchens, handleless kitchens, March/Whittlesey/Chatteris, King's Lynn,
+  kitchen cost, media wall cost, Park Road media walls project, budget planner, kitchen fitters, design your room, 3D designs; then
+  /bookingform (distance check + #room tick). Then full checks on all 62.
