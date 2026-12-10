@@ -2798,3 +2798,8 @@ DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @
 - CLS problem found on About (phone CLS 0.67, PageSpeed 72): any change to the theme's .rvw .rvg reviews strip (premium-all.js's one-at-a-time slider CSS, or the same CSS inline) produced a big layout shift on phones. Fix on About DEV + live: the reviews strip class renamed rvg -> rvq everywhere in the block (CSS, markup, ABJ MOBILE counter), so premium-all's slider skips it and the theme layout stays. CLS 0.021 after. Watch for this on any page with a .rvw section (towns etc.) before adding premium-all.
 - Checks (both): title/canonical/robots unchanged, 1 H1, JSON-LD valid, no dev links, 53 internal links OK, all media 200, hero plays at 1920/1366/1024/390, no broken/duplicate images, no sideways scroll, footer 315/341/599/714, no console errors.
 - PageSpeed mobile: About 95/100/100/100. Finance 88/100/100/100 (LCP 3.5 s simulated: the video poster is now the LCP element; was a text-only header before).
+
+## Apple Maps check (10 Dec 2026, scheduled follow-up)
+- business.apple.com (info@, org AB Joinery Kitchens & Bedrooms Limited, location 1549662922637053803): location still "In Review" ("Sent for review on 4 Dec ... up to five days"). Cover photo in review, 34 photos in review. Nothing rejected.
+- Christmas special hours are already on the listing: 24-27 Dec closed, 31 Dec-3 Jan closed; normal hours (Mon-Fri 08:00-18:00, Sat 10:00-14:00) cover 21-23 and 28-30 Dec. No change made.
+- maps.apple.com search "ABJ Kitchens Peterborough" does not show the listing yet (expected while in review).
