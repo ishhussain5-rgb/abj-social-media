@@ -2822,3 +2822,13 @@ DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @
   bespoke vs off-the-shelf, St Neots, Corby, Kettering, shaker kitchens, handleless kitchens, March/Whittlesey/Chatteris, King's Lynn,
   kitchen cost, media wall cost, Park Road media walls project, budget planner, kitchen fitters, design your room, 3D designs; then
   /bookingform (distance check + #room tick). Then full checks on all 62.
+- 10 Dec ~13:00 (Ish back at the factory): remaining 20 pages + /bookingform done, all published, no errors.
+- Fix found on a 768px-wide laptop window: three fields in a narrow column were cramped ("e.g. Sarah Jc", "Postcode (optional)" on two lines).
+  Grid changed to repeat(auto-fit,minmax(170px,1fr)) and the postcode label to "Postcode" with placeholder "Optional"; republished on all
+  61 live pages + DEV Kitchens (backup tag qb-fix-live-20261210). Now 3 across at 1366, 2 at 1024, 1 at 768-wide windows and phones.
+- Checks: sitemap crawl of all 69 pages: 61 quick forms (every page with a booking section except /pl /lt /ru), script + key on each,
+  full-form link on each, 1 submit button each, JSON-LD valid everywhere, no -dev- links, one H1 per page (abjfeeds unchanged at 3).
+  Runtime at 1366/390 on home, kitchens, Stamford, kitchen cost, design your room, gallery: script loaded, form visible, no sideways
+  scroll, layout shift 0.000-0.034 except /design-your-room on phones (0.106, from the 3D designer widget, not the form).
+  Live /bookingform: #kitchen ticks Kitchen, #panelling ticks Other + "Wall panelling", CB2 1TN shows "about 31 miles", phone two-step intact.
+  No real enquiry was sent during testing.
