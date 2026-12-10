@@ -2803,3 +2803,13 @@ DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @
 - business.apple.com (info@, org AB Joinery Kitchens & Bedrooms Limited, location 1549662922637053803): location still "In Review" ("Sent for review on 4 Dec ... up to five days"). Cover photo in review, 34 photos in review. Nothing rejected.
 - Christmas special hours are already on the listing: 24-27 Dec closed, 31 Dec-3 Jan closed; normal hours (Mon-Fri 08:00-18:00, Sat 10:00-14:00) cover 21-23 and 28-30 Dec. No change made.
 - maps.apple.com search "ABJ Kitchens Peterborough" does not show the listing yet (expected while in review).
+
+## Quick booking (10 Dec 2026, Ish: "please implement all enhancements") - DEV so far
+- web/concept/quickbook/abj-qb.js (hosted web-media-x js/abj-qb.js, pages load @8587228 full sha .min.js; short-sha .min.js gave a cached 404) + abj-qb.css (inlined per page just before the booking section).
+- Quick form inside #kc-book: name, phone, postcode (optional) + "What is it for?" on general pages. Room fixed per page (data-room). Sends to web3forms with the booking form's key (window.ABJ_QB.k set in the page code, not in this repo) and the same field names, so the site-wide wrappers still log generate_lead and hand the lead to ABJ Factory. Subject "New Enquiry - <room> (quick form)". Success message replaces the form.
+- Postcode check (quick form + booking page): postcodes.io + distance from PE1 2AZ (52.593308,-0.257169); within 80 miles "We cover your area, about N miles"; further "a little outside our usual 80-mile area ... we'll call to check".
+- Room pages: every /bookingform link gets #room (kitchen, wardrobe, media-wall ...); the booking page ticks that room (Wall panelling / Storage / Bathroom / Upholstery tick Other and fill the text).
+- WhatsApp button in the booking section opens with a prefilled first line for that room.
+- Booking page: phone version is already a two-step form (fs-step), so the planned "fold optional fields" change was dropped (it broke the steps on DEV and was reverted). The side panel already shows "4.9 on Google · minimum 12-month guarantee", so no extra trust line there.
+- DEV done and tested (fetch stubbed, no real enquiries sent): /bespoke-kitchens-dev-k7q2 and /bookingform-dev-k9b4. Validation messages, distance texts, payload fields, success panel, #hmo / #media-wall prefill, phone layout (1 column, 16px inputs, no sideways scroll) all checked.
+- Live rollout list prepared: 61 live pages with a #kc-book section (all except /pl /lt /ru, which would need translated forms) + /bookingform. Publishing to live was blocked pending Ish's explicit OK.
