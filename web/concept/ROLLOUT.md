@@ -2859,3 +2859,15 @@ DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @
   1 Google Ads (AW-16881037733) generate_lead, 1 fbq Lead. Hit carries tt=internal (internal filter on, so not in realtime).
   GA4 last 28 days: 7 generate_lead / 7 users; the 90-day 2.0 ratio comes from late Sep-early Oct spikes (~21 events).
   No fix needed. Factory lead 1111 arrived (website, Kitchen) and was set is_test=true. Doc + Plaky updated.
+
+## Apple Maps check (14 Dec 2026 09:50, scheduled follow-up)
+- business.apple.com (info@, org AB Joinery Kitchens & Bedrooms Limited, location 1549662922637053803): still "In Review"
+  ("Sent for review on 4 Dec ... up to five days") - now 10 days, past Apple's estimate. All 34 photos still In Review. Nothing rejected.
+  Christmas special hours not touched. maps.apple.com not re-checked (listing can't show until approved).
+- Support route found: avatar (top right) > Support > "Send a Message" (Subject + Details form, email reply) or "Call Support"
+  (phone number by country). Message drafted for Ish (below); NOT sent - waiting for Ish's OK.
+  Subject: Location verification still in review after 10 days - ABJ Kitchens & Bedrooms
+  Details: location ABJ Kitchens & Bedrooms, 3 Brassey Close, Peterborough PE1 2AZ (location ID 1549662922637053803, org AB Joinery
+  Kitchens & Bedrooms Limited) sent for review 4 Dec, cover photo + 34 photos also in review, no request for more info; asks for
+  an update or what else is needed.
+- Plaky (weekly batch): "Apple Maps: still in review 14 Dec, support message drafted" - Waiting on Ish.
