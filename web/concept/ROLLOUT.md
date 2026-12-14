@@ -2873,3 +2873,13 @@ DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @
 - 14 Dec ~10:05 (Ish: "yes please"): message SENT via Support > Send a Message, text as drafted (signed Ish Hussain).
   Apple: "We will review your message and respond by email, typically within five business days"; confirmation emailed to info@.
 - Plaky (weekly batch): "Apple Maps: still in review 14 Dec, support message sent - waiting on Apple's email reply (by ~21 Dec)".
+## 14 Dec 2026 09:50+ (Ish: "Please action all and check Apple business status")
+- Apple Business: location still In Review (sent 4 Dec, "up to five days" - overdue), 34 photos In Review. One photo looks like the
+  banned grey Shaker waterfall-island kitchen (Eye Property) - asked Ish before deleting it.
+- Page-1 titles: "tv media wall unit" -> /media-walls (title already "Media Walls & TV Media Wall Units..." since 2 Dec);
+  "under stairs storage" -> /bespoke-storage-solutions + guides (titles already targeted 2 Dec); "kitchen installation" -> mostly
+  homepage (Ish's title, left). Changed /kitchen-fitters-peterborough 389763803 only: meta_title "Kitchen Fitters Peterborough |
+  In-House Team | ABJ" -> "Kitchen Fitters Peterborough | Kitchen Installation | ABJ"; meta_descr old "Kitchen fitters in
+  Peterborough: ABJ's own team fits the kitchens we design and make at our Brassey Close workshop. Free design visit, itemised
+  quote." -> "Kitchen installation in Peterborough by our own fitters. We design, make and fit your kitchen from our Brassey Close
+  workshop. Free design visit." Published alone, checked live.
