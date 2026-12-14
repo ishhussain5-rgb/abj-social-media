@@ -2854,3 +2854,8 @@ DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @
 - Result: 53 + 2 newer pages (/design-your-room 405423903, /3d-designs 405424003 - added to page_ids.json) saved and
   published one by one, 0 errors. Live crawl: 54/54 sitemap pages with p.fin now carry the span; JSON-LD valid; layout same
   (p.fin 179px at 1366, small still block). GSC re-index requested: / and /bespoke-wardrobes. Plaky items updated.
+- 14 Dec 08:35 GA4 lead test (Ish: "Yes please let's test the enquiry"): quick form on /bespoke-kitchens, name "TEST - Claude
+  GA4 check (please ignore)", showroom phone + PE1 2AZ. Network: 1 GA4 generate_lead (web3forms_success) + 1 form_submit_attempt,
+  1 Google Ads (AW-16881037733) generate_lead, 1 fbq Lead. Hit carries tt=internal (internal filter on, so not in realtime).
+  GA4 last 28 days: 7 generate_lead / 7 users; the 90-day 2.0 ratio comes from late Sep-early Oct spikes (~21 events).
+  No fix needed. Factory lead 1111 arrived (website, Kitchen) and was set is_test=true. Doc + Plaky updated.
