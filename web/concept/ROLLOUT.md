@@ -2865,9 +2865,11 @@ DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @
   ("Sent for review on 4 Dec ... up to five days") - now 10 days, past Apple's estimate. All 34 photos still In Review. Nothing rejected.
   Christmas special hours not touched. maps.apple.com not re-checked (listing can't show until approved).
 - Support route found: avatar (top right) > Support > "Send a Message" (Subject + Details form, email reply) or "Call Support"
-  (phone number by country). Message drafted for Ish (below); NOT sent - waiting for Ish's OK.
+  (phone number by country). Message drafted for Ish (below).
   Subject: Location verification still in review after 10 days - ABJ Kitchens & Bedrooms
   Details: location ABJ Kitchens & Bedrooms, 3 Brassey Close, Peterborough PE1 2AZ (location ID 1549662922637053803, org AB Joinery
   Kitchens & Bedrooms Limited) sent for review 4 Dec, cover photo + 34 photos also in review, no request for more info; asks for
   an update or what else is needed.
-- Plaky (weekly batch): "Apple Maps: still in review 14 Dec, support message drafted" - Waiting on Ish.
+- 14 Dec ~10:05 (Ish: "yes please"): message SENT via Support > Send a Message, text as drafted (signed Ish Hussain).
+  Apple: "We will review your message and respond by email, typically within five business days"; confirmation emailed to info@.
+- Plaky (weekly batch): "Apple Maps: still in review 14 Dec, support message sent - waiting on Apple's email reply (by ~21 Dec)".
