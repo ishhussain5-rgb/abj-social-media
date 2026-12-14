@@ -2832,3 +2832,25 @@ DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @
   scroll, layout shift 0.000-0.034 except /design-your-room on phones (0.106, from the 3D designer widget, not the form).
   Live /bookingform: #kitchen ticks Kitchen, #panelling ticks Other + "Wall panelling", CB2 1TN shows "about 31 miles", phone two-step intact.
   No real enquiry was sent during testing.
+
+## 14 Dec 2026: deep dive + first fixes (Ish: "pop these into plaky and make a start please with most important")
+- Deep dive doc: "ABJ Kitchens online deep dive" (https://claude.ai/artifact/Lbhn9iF1RbA39Hp38fDJ5i). GSC 3 months 721 clicks /
+  77.3K impr / pos 21.4; last 28 days 197 / 31K / 25.9. GA4 property is p475715913 (p558387506 is Cut & Edge, don't mix).
+  GBP Jul-Dec: 10,101 views, 535 web, 350 directions, 124 calls, 50 chats; 4.9 / 103 reviews.
+- Plaky (Website, Ish, 14 Dec): 14 items - deep dive Done, 10-13 Dec work Done (HMO/About/Finance, quick form, Apple, posts),
+  3 CRITICAL In progress (finance snippet, kitchens, quick fixes), Ads check Done (Waiting on Ish for budget), 5 HIGH To do
+  (media walls + wardrobes, page-1 titles, quiz, GBP housekeeping), MED x2, CHECK 15 Jan, IDEAS.
+- Finance snippet: Google showed the p.fin disclaimer as the homepage snippet. Google docs: data-nosnippet only on
+  span/div/section and must be in the HTML (not added by JS). Fix: `<p class="fin"><span data-nosnippet>...</span></p>`
+  (CSS uses descendant selectors only, so styling unchanged). 53 live pages, 1 record each (+28 chars), backups tag
+  nosnip-20261214, each page published alone. /terms-and-conditions text left as is (legal page).
+- GSC 404 report: 56 of 63 URLs now redirect; 7 are junk URLs that should 404 (/*, /bookingform*, {{link@url}} etc).
+  New validation started 14 Dec.
+- Google Ads: final URL is /kitchen-fitters-peterborough (live). /kitchen-fitters/peterborough is only the display path.
+  All time: 60 clicks, GBP58.95, 2 conversions. Deep-dive doc corrected.
+- GA4 generate_lead 48 events / 24 users: no GA4 custom events; site code dedupes within 60 s (gtag wrapper + n("lead")).
+  Cause not found without a real test send - needs Ish's OK for one test enquiry.
+- Homepage title NOT changed: Ish chose "Wardrobes & Media Walls..." on 2 Dec; kitchens re-check booked 15 Dec.
+- Result: 53 + 2 newer pages (/design-your-room 405423903, /3d-designs 405424003 - added to page_ids.json) saved and
+  published one by one, 0 errors. Live crawl: 54/54 sitemap pages with p.fin now carry the span; JSON-LD valid; layout same
+  (p.fin 179px at 1366, small still block). GSC re-index requested: / and /bespoke-wardrobes. Plaky items updated.
