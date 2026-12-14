@@ -2883,3 +2883,22 @@ DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @
   Peterborough: ABJ's own team fits the kitchens we design and make at our Brassey Close workshop. Free design visit, itemised
   quote." -> "Kitchen installation in Peterborough by our own fitters. We design, make and fit your kitchen from our Brassey Close
   workshop. Free design visit." Published alone, checked live.
+- Apple (Ish: "yes please", ~09:55): removed the grey Shaker waterfall-island kitchen photo from Apple Business (Delete permanently
+  ticked by default) - 33 photos left, all In Review. Arched lit-mirror dressing-table photo is still there (flag only).
+- Style quiz: old abj_quiz_* events (202 opens / 3 finishes) stopped - 0 in last 28 days; new style_quiz (abjtools) opens fine and
+  fires style_quiz {action:open}, but 0 opens in 28 days (small text link only). Left for the 15 Dec 10:30 tools review.
+- Banned photos: BespokeBedrooms19 + abj-bed53 removed from the intro photo POOL on all 67 live pages (tag bb19-20261214); also the
+  [url,alt] list entry on /bespoke-wardrobes, the gallery item(s) on /gallery and the pool on 389698703. /pl /lt /ru had BB19 as a
+  visible grid photo -> swapped for BespokeBedrooms25 (navy fitted bedroom, 640x800) with translated alts. Live crawl: 0 pages left.
+- Premium script: 9 pages (decors, media walls, wardrobes, kitchens, bedrooms, worktops, office, hallways, storage) moved from
+  premium-pages.js @abed425/@b43a1cd/@42112e8 to web-media-x @a679c9a premium-pages.min.js (only diff = a11y fpViewer fix).
+  Tag ppswitch-20261214. CLS after: media walls 390 0.003, kitchens 1366 0.001, hallways 390 0.002.
+- 3D designer phone CLS: /design-your-room 405423903 rec 6052446503 - static <div id="d3-price"> before .dz-go + style
+  #d3-cls-fix (phones: .dz-tabs:empty min-height 44px, #d3-price:empty 81px). CLS 390: 0.106 -> 0.048. Tag d3cls-20261214.
+- Translated quick forms LIVE on /pl 405424103, /lt 405424203, /ru 405424303 (tag qblang-20261214): abj-qb.js now has pl/lt/ru text
+  (form data-lang), web-media-x js/abj-qb.js @a7591a4a68ce7cafcbd32c98beac8f1288449144 (only these 3 pages load it); markup from
+  quickbook/lang_forms.py (web-media-x js/qb-lang-forms.json @fae9dfd); emails stay English + "(Polish page)" etc in notes.
+  Checked: PL validation + postcode texts, desktop buttons on one line, phone 390 no sideways scroll. No test lead sent.
+- Media walls DEV 352685103 (/media-walls-dev-m9t5): #kc-book moved to straight after #kc-cost (before #bp). Tag mw-bookup-20261214.
+  Waiting for Ish's OK before live (live page carries the quick form inside #kc-book; DEV doesn't have it).
+- GBP: no pending "Google update" visible in the edit panel for ABJ Kitchens; Merchant Center product issues not opened.
