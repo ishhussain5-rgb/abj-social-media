@@ -2902,3 +2902,12 @@ DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @
 - Media walls DEV 352685103 (/media-walls-dev-m9t5): #kc-book moved to straight after #kc-cost (before #bp). Tag mw-bookup-20261214.
   Waiting for Ish's OK before live (live page carries the quick form inside #kc-book; DEV doesn't have it).
 - GBP: no pending "Google update" visible in the edit panel for ABJ Kitchens; Merchant Center product issues not opened.
+
+## 3-week tools review (15 Dec 2026 10:30, scheduled; nothing changed on the site)
+- GA4 24 Nov-14 Dec (consenting visitors only, ~half): room_designer_3d 70 events / 7 users, all on /design-your-room (11 views,
+  8 users, 0 key events); service_chooser 31 / 11 users, all on the homepage (129 views, 79 users -> ~14% used it);
+  style_quiz 0; generate_lead 3 (all /bookingform). No custom dimensions in GA4, so the "action" param (deep/photo/AR/book/
+  whatsapp) can't be broken down - suggest registering an event-scoped "action" dimension (needs Ish's OK; not retroactive).
+- Service pages views: kitchens 39, media walls 39, wardrobes 18, bedrooms 8, kitchen design 2, others <2.
+- ABJ Factory: 8 website leads since 24 Nov (excl. test), 0 with "My design from your website" / quiz text.
+- Plaky: "3-week tools review" item (Done, 15 Dec).
