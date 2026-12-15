@@ -2911,3 +2911,14 @@ DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @
 - Service pages views: kitchens 39, media walls 39, wardrobes 18, bedrooms 8, kitchen design 2, others <2.
 - ABJ Factory: 8 website leads since 24 Nov (excl. test), 0 with "My design from your website" / quiz text.
 - Plaky: "3-week tools review" item (Done, 15 Dec).
+
+## 15 Dec 10:45 kitchen rankings re-check (scheduled; fix 2 of the 2 Dec GSC/GA4 doc)
+- GSC 1-14 Dec (query contains): "fitted kitchens peterborough" / 33.8 (206 impr; baseline 30.2), /bespoke-kitchens 43.4 (87;
+  baseline ~44); "bespoke kitchens peterborough" / 28.2, /bespoke-kitchens 41.3; "kitchen design peterborough"
+  /kitchen-design-peterborough 34.8, / 34.6, /bespoke-kitchens 77.9; /bespoke-kitchens "kitchens peterborough" 56.4.
+  /bespoke-kitchens page total 483 impr, pos 37.1.
+- Condition met (not top 20) but the homepage title was NOT changed: Ish chose the current "Wardrobes & Media Walls
+  Peterborough | ABJ Kitchens" himself on 2 Dec, after the plan was written. Proposed to Ish: "Kitchens, Wardrobes & Media
+  Walls Peterborough | ABJ" (52 chars). Waiting for his OK.
+- GBP link (?utm_campaign=gbp) 1-14 Dec: 589 impressions, 26 clicks, pos 3.9 (17-30 Nov: 931) - down 37%.
+- Doc Aky6EFnXRqETFAvf1QPjzL fixes table updated.
