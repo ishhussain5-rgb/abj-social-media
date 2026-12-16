@@ -2922,3 +2922,29 @@ DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @
   Walls Peterborough | ABJ" (52 chars). Waiting for his OK.
 - GBP link (?utm_campaign=gbp) 1-14 Dec: 589 impressions, 26 clicks, pos 3.9 (17-30 Nov: 931) - down 37%.
 - Doc Aky6EFnXRqETFAvf1QPjzL fixes table updated.
+
+## 16 Dec 2026 (Ish: "please go ahead" with the decisions list)
+- Homepage title (30601906, page settings, published alone): "Wardrobes & Media Walls Peterborough | ABJ Kitchens" ->
+  "Kitchens, Wardrobes & Media Walls Peterborough | ABJ" (52 chars). Description unchanged. Live checked: title, canonical, robots, 1 H1.
+- Google Ads: Ish keeps the GBP75 a month cap (no change).
+- GA4 p475715913: event-scoped custom dimension "Tool action" (parameter `action`) registered 16 Dec. Not retroactive:
+  room_designer_3d / service_chooser / style_quiz actions break down from 16 Dec onwards.
+- Style quiz removed: the quiz button (data-abj-quiz) taken off the 9 ABJ D3CTA sections and the homepage chooser
+  (abjtools.js still loads for the chooser). 3D sections made smaller: <style id="d3c-compact"> added after the D3CTA style
+  (desktop image column 4fr/7fr, 16:9 image, 32-52px padding, feature bullets hidden; phone 1 column, 5:2 image, 28px h2).
+  Heights: desktop 1536x639 548 -> 368 px; phone 390 627 -> 455 px. Pages: / 30601906, media walls 73279037, kitchens 73297273,
+  kitchen design 381512303, shaker 381737303, handleless 381737403, wardrobes 73280437, sliding 377674503, walk-in 377674603,
+  bedrooms 73297487. Tag quiz3d-20261216. Live: quiz buttons 0, compact on 9, 1 H1, JSON-LD valid, robots/titles unchanged.
+- Media walls DEV -> live: live 73279037 #kc-book (with the quick form) moved to straight after #kc-cost, as on DEV.
+  Tag mw-bookup-live-20261216. Live order: calc, (brochure strip), bk, bp, d3c, proc, det; quick form present; 0 broken images.
+- Offers premium on DEV 354002703 (/offers-dev-o8f2), tags offers-premium-dev-20261216 + offers-hero2-dev-20261216:
+  text header .ih -> glide hero (hero hm sm, ABJ HERO DEFER v2 copied from Finance DEV): showroom IMG_2597 (island with open
+  shelf) -> IMG_2579 (drawer opening under the dark worktop), 15 s, wide crop lowered and frames 12% darker for kicker contrast.
+  Media web-media-x @32cc110 offers/hero/abj-offers-kitchen-* (wide 1.07 MB, phone 0.74 MB). Kick "This month's offers ·
+  Peterborough" (no month, so it can't go stale); H1, intro and buttons unchanged; old side panel ("2 offers this month") dropped.
+  Premium block (premium-all @d39ab2a + premium-pages.min @a679c9a) + ABJ FOOTER COMPACT copied from Finance DEV after ABJ A11Y.
+  BespokeBedrooms19 + abj-bed53 removed from the DEV photo pool. Checked 1536: hero plays, 0 broken, 1 H1, no sideways scroll;
+  phone 390: phone hero plays, 7.7 screens, no sideways scroll.
+- FLAG: live /offers still shows the November offers (STORE26 / GLOW26, "orders signed 1-30 November"). Waiting for Ish/Alex to
+  confirm the December/January offer (Jan-Feb plan: January Fit Voucher, order by 23 Dec, GBP500 off kitchens - not confirmed).
+- Apple: removal of the arched lit-mirror photo waiting for Ish to sign in to Apple Business again (signed out).
