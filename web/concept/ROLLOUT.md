@@ -3011,3 +3011,10 @@ DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @
     @9), quartz / granite worktops peterborough (180 @14), Uppingham (157) + Rutland (156), dressing room fitters,
     interest-free kitchens 61 @28.6. "edge banding peterborough" 68 @3.4 belongs to Cut & Edge Express.
   - Not ABJ services (leave): kitchen extensions, HMO flooring, TV wall mounting, replacement doors.
+- Keyword check of live pages (20 Dec, text/H1/H2 counts + links). Already covered, no change needed: eaves/loft on
+  /fitted-wardrobes-sloping-ceilings (23/25), Uppingham 2 + Rutland 16 on Oakham, wall panelling in Decors title/H1,
+  dressing room on /walk-in-wardrobes (14), interest-free/0% on /flexible-finance, Quartz & Granite in worktops title.
+  Missing: "office design"/"interior design" on both office pages (0); /bespoke-office-renovations is a HOME office page but
+  ranks for business office searches; "kitchen showroom" phrase 0 on showroom page (only "showroom"); "attic" 0 on sloping
+  page; sloping-ceilings blog guide has no link to /fitted-wardrobes-sloping-ceilings; /bespoke-wardrobes has no interiors
+  heading and 0 "made to measure"; Decors has 0 "cladding"/"wall panels"; homepage has 0 "kitchen showroom".
