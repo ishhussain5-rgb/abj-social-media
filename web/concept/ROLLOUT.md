@@ -2989,3 +2989,10 @@ DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @
   alternates, 63 404s (validation running since 14 Dec), 17 crawled-not-indexed (old village pages crawled Jul-Aug,
   thank-you, rss/sitemap, a design-your-room ?room= URL). Breadcrumbs 45 valid, Videos 9 valid; video indexing 2 indexed,
   16 "not on a watch page". Core Web Vitals: not enough Chrome data. HTTPS 66 good.
+- GA4 changes (Ish: "Yes please", 20 Dec 17:16):
+  - Custom dimensions added (event scope): "Button type" = cta_type, "Button position" = cta_location. Data from now on.
+  - Custom event phone_tap (cta_tap where cta_type equals call) created on the web stream. Test on live /media-walls (dialler
+    blocked, internal traffic): one tap sends ONE GA4 phone_call (key event, sent at once) + cta_tap cta_type=call
+    cta_location=page. So phone_call already works; phone_tap was briefly a key event, then unmarked to avoid counting every
+    call twice. phone_tap stays as a plain event. The low phone_call figure means few people tap to call on the site.
+  - "purchase" key event: Google locks it ("Key event can't be unmarked"). It never fires, so left as is.
