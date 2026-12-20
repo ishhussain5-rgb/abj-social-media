@@ -2968,3 +2968,5 @@ DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @
 - YouTube: 28 Shorts live (15 Oct-11 Nov); main service pages already carry their own films + VideoObject, so no embeds.
 - Plaky: 4 duplicate/superseded items closed; kitchens rebuild + YouTube items Done; wardrobe item reworded (reviews/links);
   Google profile item notes Merchant Center; new Done item for today.
+- 20 Dec 16:55: Apple Good to Know saved (In Review): Wheelchair Accessible, Walk-Ins Welcome, Accepts Apple Pay, Cash,
+  Contactless, Credit Cards, Debit Cards. Not set: Appointments Only (clashes with walk-ins), parking (no Apple attribute).
