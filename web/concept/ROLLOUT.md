@@ -2996,3 +2996,18 @@ DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @
     cta_location=page. So phone_call already works; phone_tap was briefly a key event, then unmarked to avoid counting every
     call twice. phone_tap stays as a plain event. The low phone_call figure means few people tap to call on the site.
   - "purchase" key event: Google locks it ("Key event can't be unmarked"). It never fires, so left as is.
+- Keyword gap check (GSC 3 months, 1,000 queries, read-only, 20 Dec):
+  - Big Peterborough terms ranking page 2-3 with pages already in place: kitchens peterborough 2,070 @26.6, fitted wardrobes
+    peterborough 1,708 @19.4, fitted kitchens peterborough 1,656 @23.2, kitchen design peterborough 1,623 @24.0, kitchen
+    showroom peterborough 866 @28.3, kitchen suppliers peterborough 763 @38.3, kitchen cabinets peterborough 773 @39.4,
+    kitchens for sale peterborough 531 @36.4, kitchen fitters peterborough 727 @17.1, kitchen installation peterborough 740 @8.9.
+  - Wrong page ranking: showroom searches land on the homepage (1,393 @22.6) not /kitchen-showroom-peterborough (237 @28.5);
+    office searches land on /bespoke-office-renovations (1,934 @23.8) not /office-fit-out-peterborough (567 @30.3);
+    sloping-ceiling searches land on the blog guide (491 @25.9, last 2 weeks) not /fitted-wardrobes-sloping-ceilings
+    (77 @52.1); worktop searches on quartz-vs-granite guide (144 @25.5) not /luxury-worktops-abj (67 @38.6).
+    Old duplicate /tpost/ blog URLs no longer show (redirects working).
+  - Words missing or weak on pages: office (interior) design peterborough (~1,500 impr across variants, @15-48), eaves /
+    loft / attic wardrobes (~650), bespoke wardrobe interiors 282 @45, wall panelling / cladding / panels (~500, decors page
+    @9), quartz / granite worktops peterborough (180 @14), Uppingham (157) + Rutland (156), dressing room fitters,
+    interest-free kitchens 61 @28.6. "edge banding peterborough" 68 @3.4 belongs to Cut & Edge Express.
+  - Not ABJ services (leave): kitchen extensions, HMO flooring, TV wall mounting, replacement doors.
