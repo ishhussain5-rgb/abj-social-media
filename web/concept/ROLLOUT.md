@@ -2948,3 +2948,23 @@ DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @
 - FLAG: live /offers still shows the November offers (STORE26 / GLOW26, "orders signed 1-30 November"). Waiting for Ish/Alex to
   confirm the December/January offer (Jan-Feb plan: January Fit Voucher, order by 23 Dec, GBP500 off kitchens - not confirmed).
 - Apple: removal of the arched lit-mirror photo waiting for Ish to sign in to Apple Business again (signed out).
+
+## 20 Dec 2026 (Ish: "proceed with all the items you are able to do now")
+- 3D sections: line "For ideas only. Your ABJ designer draws up the real design at your free visit." (<p class="d3c-n">) added
+  after the D3CTA buttons on the 9 service pages (media walls 73279037, kitchens 73297273, kitchen design 381512303, shaker
+  381737303, handleless 381737403, wardrobes 73280437, sliding 377674503, walk-in 377674603, bedrooms 73297487); CSS
+  `#kc .d3c-n{margin:14px 0 0;font-size:13px;line-height:1.5;opacity:.75}` prepended inside <style id="d3c-compact">.
+  Tag d3note-20261220. Live: note on all 9, 1 H1, JSON-LD valid; desktop section 367 px, phone 390 510 px, no sideways scroll.
+- Apple Business (verified 16 Dec, live on Maps per Ish 20 Dec): name/address/phone/website/About/33 photos/normal hours
+  correct; special hours already closed 24-27 Dec + 31 Dec-3 Jan (Ish confirmed). Added primary action Schedule ->
+  https://abjkitchensandbedrooms.co.uk/bookingform and categories Cabinetmaking Service + Furniture Store (both In Review).
+  Good to Know (walk-ins, wheelchair accessible, credit/debit/contactless/Apple Pay/cash) not saved yet - signed out.
+- GBP Christmas hours checked: closed 24, 25, 26, 31 Dec, 1 + 2 Jan; 28 Dec open 8-6 (matches Apple).
+- Merchant Center (ABJ Kitchens 5819586868): 15 products, 6 'Limited' for missing price (+2 missing availability) - by
+  design (no prices before a visit); clears once Alex approves from-prices. No change.
+- Checked, no change needed: /bespoke-kitchens already complete; Search Console (20 Sep-18 Dec, '*kitchens peterborough'):
+  homepage pos 19.1 (3,893 impr), /bespoke-kitchens 39.9 (706). '*wardrobe': homepage 22.4, /bespoke-wardrobes 33.7 (5,827),
+  sloping-ceilings guide 29.1 (2,921) - old /tpost/ URLs already redirect. Next lever is reviews + local links, not content.
+- YouTube: 28 Shorts live (15 Oct-11 Nov); main service pages already carry their own films + VideoObject, so no embeds.
+- Plaky: 4 duplicate/superseded items closed; kitchens rebuild + YouTube items Done; wardrobe item reworded (reviews/links);
+  Google profile item notes Merchant Center; new Done item for today.
