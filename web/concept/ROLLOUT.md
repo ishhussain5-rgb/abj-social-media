@@ -3018,3 +3018,24 @@ DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @
   ranks for business office searches; "kitchen showroom" phrase 0 on showroom page (only "showroom"); "attic" 0 on sloping
   page; sloping-ceilings blog guide has no link to /fitted-wardrobes-sloping-ceilings; /bespoke-wardrobes has no interiors
   heading and 0 "made to measure"; Decors has 0 "cladding"/"wall panels"; homepage has 0 "kitchen showroom".
+- Keyword wording published live (Ish: "Yes please go ahead and publish", 20 Dec 17:39). abjRec tag kw-20261220 (office page
+  dry-run tag kw-office-20261220 only); backups IndexedDB abj_svc_bak 'live-<pid>-<rec>-before-kw-20261220' in the Tilda tab.
+  Each page saved + published alone:
+  - /office-fit-out-peterborough 377674703: H2 + aria-label "Office design in 3D, fitted with minimal disruption"; "show you the
+    office interior design in 3D"; H2 "Office design, fit-out and refurbishment in Peterborough". (Meta title unchanged.)
+  - /bespoke-office-renovations 73279381: H2 "Home offices and fitted workspaces in Peterborough"; business-refit sentence ->
+    "...printer storage for your home. Fitting out a business office? See our office design and fit-out service" (link).
+  - /kitchen-showroom-peterborough 381512703: H2 "Kitchen showroom and bedroom showroom in Peterborough", H2 "Plan your visit
+    to our kitchen showroom", "has a kitchen and bedroom showroom and workshop".
+  - / 30601906: link text "our kitchen showroom at Brassey Close".
+  - /fitted-wardrobes-sloping-ceilings 377674203: H2 "Show us your loft or attic room", H2 "...eaves, attics & loft conversions...".
+  - /bespoke-wardrobes 73280437: H2 "Wardrobe interiors planned around what you actually own", H2 "Fitted, made to measure
+    wardrobes in Peterborough".
+  - /bespoke-decors-peterborough 73195791: H2 "Slats, flutes and wall panels", H2 "Bespoke wall panelling and cladding in
+    Peterborough", "slatted timber wall cladding, painted panelling, wall panels and lit feature walls".
+  - Blog guide zrfe5suhm1 (Feeds, /submit/ body 'text' rewritten in flight, old body in feeds.tilda.cc localStorage
+    'abj_feed_bak_zrfe5suhm1-before-kwlink-20261220'): opening paragraph "made-to-measure fitted wardrobes" now links to
+    /fitted-wardrobes-sloping-ceilings. Editor closed without a second save.
+  - Checked live: new wording on all 7 pages, 1 H1 each, JSON-LD valid (2-5 blocks each), no DEV links; at 390 and 1440 no
+    sideways scroll, new H2s wrap 1-3 lines (sloping bottom H2 4 lines on phone, as before roughly). Blog: link visible, 1
+    visible H1.
