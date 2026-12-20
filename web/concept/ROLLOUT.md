@@ -2970,3 +2970,22 @@ DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @
   Google profile item notes Merchant Center; new Done item for today.
 - 20 Dec 16:55: Apple Good to Know saved (In Review): Wheelchair Accessible, Walk-Ins Welcome, Accepts Apple Pay, Cash,
   Contactless, Credit Cards, Debit Cards. Not set: Appointments Only (clashes with walk-ins), parking (no Apple attribute).
+
+## GA4 + Search Console audit (20 Dec 2026, read-only, no changes made)
+- GA4 (22 Nov-19 Dec): 189 users, 271 sessions, 2,122 events, 23 key events. Stream G-NNLJJB4115, enhanced measurement on,
+  internal-traffic rule + Exclude filter active, retention 14 months, consent mode OK. Links: Search Console, Business
+  Profile (19 Nov), Google Ads 146-518-0413 (personalised ads on) + 984-932-6043 (personalised ads OFF). Google signals off,
+  user-provided data off. Only custom dimension: "Tool action".
+- All 12 form_submit_attempt and all 8 generate_lead are on /bookingform. Factory: 13 website leads in the same dates
+  (+21 WhatsApp, 13 phone, 12 Trello, 2 Facebook) - GA4 misses about 1 in 3 web enquiries (cookie declines / blockers).
+- cta_tap 73 (cta_type, cta_location not registered) vs phone_call 1. email_click has no data: no mailto links on the
+  homepage or /bookingform. Most WhatsApp links have no pre-filled text, so WhatsApp leads can't be tied to a page.
+- Pages with traffic but 0 key events: /media-walls (44 users), /bespoke-wardrobes (18), /about-abj (14). Homepage 110 users,
+  23 s average engagement, 3 key events.
+- Leads in ABJ Factory carry no landing page / UTM / gclid, so jobs can't be traced back to Ads or Google pages.
+- GSC (3 months): 706 clicks, 81.3K impressions, CTR 0.9%, position 22.6; about 150 clicks are brand searches.
+  "kitchens peterborough" 2,070 impr at 26.6; "fitted wardrobes peterborough" 1,708 at 19.4.
+- Indexing: 82 indexed; sitemap.xml 69 pages + sitemap-feeds 8 (both read OK). Not indexed: 81 redirects, 27 canonical
+  alternates, 63 404s (validation running since 14 Dec), 17 crawled-not-indexed (old village pages crawled Jul-Aug,
+  thank-you, rss/sitemap, a design-your-room ?room= URL). Breadcrumbs 45 valid, Videos 9 valid; video indexing 2 indexed,
+  16 "not on a watch page". Core Web Vitals: not enough Chrome data. HTTPS 66 good.
