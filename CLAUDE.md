@@ -69,6 +69,7 @@ The scripts still contain absolute paths from the session that made them, so upd
 - `used_source_files.txt`: shoot photos and raw clips already used, so later months stay fresh.
 
 ## Website (web/)
+- Town landing pages: generator `web/concept/towns2/gen.py` + `data/<slug>.json` on main; built page sources on the **web-towns** branch (keeps main under 50 MB). See ROLLOUT.md.
 - `web/service-pages/` holds the DEV service-page layer, served to the site through jsDelivr; its videos live on the `web-media-a` to `web-media-e` branches. See its README. Never clear `web/` or those branches with the monthly media clean-up. Keep `main` under 50 MB (jsDelivr limit).
 
 ## Next due

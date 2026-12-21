@@ -3126,3 +3126,17 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
   uppingham 491162303, raunds 491170403, higham-ferrers 491170903, rushden 491173603, downham-market 491176703,
   burton-latimer 491180903. Fix: framed hero card class renamed tw-card (theme .card forced width 500px) on ramsey,
   rushden, burton-latimer (backups ...-before-cardfix-20261221).
+
+## Town pages batches 3+ (21 Dec 2026, Ish: "go ahead with the rest and make them live")
+- Pipeline unchanged (towngo.js abjTW.imgs -> gen.py -> abjTW.go), plus:
+  - Page sources (towns2/<slug>.html) now live on the **web-towns** branch (main passed jsDelivr's 50 MB limit at
+    a7b6037; main back to ~52.2 MB after moving them). `towns2/publish_src.sh <worktree> <msg> slugs...` copies, commits,
+    pushes and prints the commit for abjTW.go. abjTW.build fetches from raw.githubusercontent (commit-pinned).
+  - towngo.js: photos encoded under 100 kB (quality then width steps), heroes aim for 230 kB at q>=0.56;
+    `abjTW.relight(slug, id[, keys])` re-encodes live pages' photos and swaps URLs in the record (abjRec backup).
+  - gen.py: `map_label` for long names (Oadby & Wigston, Flitwick & Ampthill, Letchworth).
+- Live (page ids in IndexedDB abj_towns 'live' on tilda.cc): Cambourne, Desborough, Rothwell, Boston, Wellingborough,
+  Sleaford, Soham, Melton Mowbray, Market Harborough, Sandy, Bedford, Biggleswade, Kempston, Sawston, Oadby & Wigston,
+  Olney, Newmarket, Mildenhall, Northampton, Brandon, Royston, Hunstanton, Swaffham, Bingham ... (batches continue).
+- Health checker additions drafted: sitehealth/health_towns_1221.js (town credits, name in title/H1/schema, breadcrumb,
+  share image, form, town-vs-town similarity). To be inserted at the end of the rollout.
