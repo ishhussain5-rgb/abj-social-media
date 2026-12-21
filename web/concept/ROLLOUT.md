@@ -3061,3 +3061,14 @@ DEV home 350369803 rec 5643988903; backups abj_svc_bak 'dev-350369803-5643988903
   1366: 214x206); .csv .pl aspect 9:16 -> 4:5, height clamp(440px,66vh,600px), video object-fit cover at 50% 30%
   (1920: 287x510 -> 480x600; 1366: 403x504). Square tried first: cut the burned-in titles/labels. All 6 tab films checked:
   titles and chapter labels stay in frame. Section heights 1920: fp 790, csv 776 (screen 911). Backups '-q1d-', '-q1e-'.
+
+## Homepage polish round LIVE (21 Dec 2026 ~13:50; Ish: "yes please make live")
+Live home 30601906 rec 5657646303, targeted edits on the LIVE code (backup abj_svc_bak tag 'polish-q1-live-20261221').
+Intro figure -> sage loft crop @1f861db + caption "Made to measure in our Peterborough workshop"; rail Storage & pantries ->
+dc-lit-display, Home offices -> office-t-openplan @f58f336; <style id="abj-polish-q1"> (all #kc#kc, desktop rules in
+min-width 1025): rail figure = photo height, case-study thumbs fill columns, film 4:5 at clamp(440px,66vh,600px) cover 50% 30%,
+.ws .stt hidden, .chs kicker #C9A96E, intro caption shadow.
+Dry run: headings, links and JSON-LD identical, 1 H1, no DEV links. Checked live (cache-busted): 1920 - polish present,
+sage intro, 0 broken, no repeated photos, rail 330x364 photo = frame, thumbs 330x246, film 480x600, stats hidden, kicker gold,
+JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no sideways scroll; 390 - no sideways scroll,
+0 broken, phone layout unchanged.
