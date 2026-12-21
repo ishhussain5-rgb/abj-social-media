@@ -3039,3 +3039,20 @@ DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @
   - Checked live: new wording on all 7 pages, 1 H1 each, JSON-LD valid (2-5 blocks each), no DEV links; at 390 and 1440 no
     sideways scroll, new H2s wrap 1-3 lines (sloping bottom H2 4 lines on phone, as before roughly). Blog: link visible, 1
     visible H1.
+
+## Homepage polish round on DEV (21 Dec 2026; Ish: "yes please" to the quick wins)
+DEV home 350369803 rec 5643988903; backups abj_svc_bak 'dev-350369803-5643988903-before-polish-q1-dev-20261221', '-q1b-', '-q1c-'.
+- Dropped after checking: snow (Ish's own request 7 Dec, ends 6 Jan by itself); slow fade-ins (0.6 s, screenshots caught
+  them mid-fade); workshop film (Ish rejected workshop frames 7 Dec); light-section kickers (already #7A5C27, contrast >5).
+- Intro photo: kc-kr-detail (yellow stools + bookshelf, captioned as the workshop) -> sage loft wardrobes crop
+  web-media-x @1f861db home/abj-sage-loft-intro.webp (1080x720 from media_abj-b-sage-loft, graded; not used elsewhere on
+  home or in the menu). Caption "Made to measure in our Peterborough workshop" + text-shadow. (Walk-in drawers tried first:
+  same photo is a frame of the workshop reel, so not used; @3b112f8 file unused.)
+- "Everywhere else" rail: Storage & pantries -> media_abj-dc-lit-display (lit glass display cabinet); Home offices ->
+  f58f336 media/l/74e75bd-abj-office-t-openplan (oak bookcase + desk). Study nook rejected: identical to the menu's
+  "Fitted desk nook" photo.
+- <style id="abj-polish-q1">: desktop rail figure height = image height (was 3:4 frame 440 px vs 364 px photo = beige
+  strip); workshop band stats row (.ws .stt) hidden (same 4 figures as the intro); chooser kicker "Not sure where to
+  start?" #7A5C27 on dark green -> #C9A96E (needed #kc#kc to beat an !important :not() chain).
+- Checked DEV at 1920: 0 broken images, no duplicate photos, rail cards 364/364, 1 H1, no sideways scroll; phone 390:
+  sw 371, rail 216/216, 0 broken. Waiting for Ish's sign-off before the live homepage (30601906).
