@@ -1,0 +1,249 @@
+D = """Cambridgeshire|Cambridge|52.205,0.119|city
+Cambridgeshire|Ely|52.399,0.262|city
+Cambridgeshire|Huntingdon|52.331,-0.183|town
+Cambridgeshire|St Ives|52.333,-0.075|town
+Cambridgeshire|St Neots|52.229,-0.268|town
+Cambridgeshire|Wisbech|52.666,0.159|town
+Cambridgeshire|March|52.551,0.088|town
+Cambridgeshire|Whittlesey|52.558,-0.130|town
+Cambridgeshire|Chatteris|52.456,0.053|town
+Cambridgeshire|Ramsey|52.450,-0.106|town
+Cambridgeshire|Yaxley|52.512,-0.256|town
+Cambridgeshire|Sawston|52.124,0.170|town
+Cambridgeshire|Cambourne|52.218,-0.064|town
+Cambridgeshire|Soham|52.334,0.337|town
+Lincolnshire|Stamford|52.652,-0.480|town
+Lincolnshire|Bourne|52.768,-0.378|town
+Lincolnshire|Market Deeping|52.677,-0.317|town
+Lincolnshire|Spalding|52.787,-0.153|town
+Lincolnshire|Holbeach|52.804,0.014|town
+Lincolnshire|Long Sutton|52.786,0.122|town
+Lincolnshire|Boston|52.977,-0.023|town
+Lincolnshire|Sleaford|52.999,-0.410|town
+Lincolnshire|Grantham|52.912,-0.640|town
+Lincolnshire|Lincoln|53.230,-0.540|city
+Lincolnshire|North Hykeham|53.183,-0.587|town
+Lincolnshire|Gainsborough|53.399,-0.775|town
+Lincolnshire|Louth|53.367,-0.005|town
+Lincolnshire|Skegness|53.144,0.336|town
+Lincolnshire|Mablethorpe|53.340,0.261|town
+Lincolnshire|Horncastle|53.208,-0.115|town
+Lincolnshire|Market Rasen|53.388,-0.337|town
+Lincolnshire|Grimsby|53.567,-0.080|town
+Lincolnshire|Cleethorpes|53.560,-0.030|town
+Lincolnshire|Scunthorpe|53.588,-0.654|town
+Lincolnshire|Brigg|53.552,-0.489|town
+Lincolnshire|Barton-upon-Humber|53.684,-0.437|town
+Rutland|Oakham|52.670,-0.728|town
+Rutland|Uppingham|52.587,-0.723|town
+Northamptonshire|Kettering|52.398,-0.726|town
+Northamptonshire|Corby|52.488,-0.701|town
+Northamptonshire|Wellingborough|52.302,-0.694|town
+Northamptonshire|Rushden|52.289,-0.601|town
+Northamptonshire|Higham Ferrers|52.306,-0.594|town
+Northamptonshire|Raunds|52.345,-0.537|town
+Northamptonshire|Thrapston|52.397,-0.538|town
+Northamptonshire|Oundle|52.481,-0.468|town
+Northamptonshire|Northampton|52.240,-0.903|city
+Northamptonshire|Daventry|52.256,-1.160|town
+Northamptonshire|Towcester|52.133,-0.990|town
+Northamptonshire|Brackley|52.032,-1.147|town
+Northamptonshire|Desborough|52.441,-0.821|town
+Northamptonshire|Rothwell|52.423,-0.802|town
+Northamptonshire|Burton Latimer|52.364,-0.678|town
+Leicestershire|Leicester|52.636,-1.133|city
+Leicestershire|Loughborough|52.772,-1.206|town
+Leicestershire|Melton Mowbray|52.765,-0.886|town
+Leicestershire|Market Harborough|52.477,-0.921|town
+Leicestershire|Hinckley|52.541,-1.373|town
+Leicestershire|Coalville|52.723,-1.370|town
+Leicestershire|Lutterworth|52.455,-1.200|town
+Leicestershire|Oadby & Wigston|52.597,-1.092|town
+Leicestershire|Ashby-de-la-Zouch|52.746,-1.476|town
+Leicestershire|Shepshed|52.768,-1.296|town
+Leicestershire|Syston|52.700,-1.073|town
+Nottinghamshire|Nottingham|52.954,-1.158|city
+Nottinghamshire|Newark-on-Trent|53.076,-0.809|town
+Nottinghamshire|Mansfield|53.147,-1.198|town
+Nottinghamshire|Worksop|53.302,-1.124|town
+Nottinghamshire|Retford|53.322,-0.943|town
+Nottinghamshire|Beeston|52.925,-1.215|town
+Nottinghamshire|West Bridgford|52.930,-1.127|town
+Nottinghamshire|Arnold|53.000,-1.127|town
+Nottinghamshire|Hucknall|53.038,-1.205|town
+Nottinghamshire|Sutton-in-Ashfield|53.125,-1.261|town
+Nottinghamshire|Southwell|53.077,-0.955|town
+Nottinghamshire|Bingham|52.950,-0.953|town
+Derbyshire|Derby|52.922,-1.476|city
+Derbyshire|Ilkeston|52.971,-1.309|town
+Derbyshire|Long Eaton|52.898,-1.271|town
+Derbyshire|Chesterfield|53.235,-1.421|town
+Derbyshire|Swadlincote|52.774,-1.557|town
+Derbyshire|Belper|53.024,-1.482|town
+Derbyshire|Ripley|53.050,-1.407|town
+Derbyshire|Matlock|53.138,-1.555|town
+Derbyshire|Ashbourne|53.017,-1.732|town
+Derbyshire|Bakewell|53.214,-1.676|town
+Derbyshire|Buxton|53.259,-1.911|town
+Derbyshire|Dronfield|53.302,-1.475|town
+South Yorkshire|Sheffield|53.383,-1.465|city
+South Yorkshire|Rotherham|53.430,-1.357|town
+South Yorkshire|Doncaster|53.523,-1.133|city
+South Yorkshire|Barnsley|53.553,-1.479|town
+East Yorkshire|Hull|53.744,-0.333|city
+East Yorkshire|Beverley|53.842,-0.428|town
+East Yorkshire|Goole|53.703,-0.876|town
+North Yorkshire|Selby|53.784,-1.067|town
+North Yorkshire|York|53.960,-1.080|city
+West Yorkshire|Leeds|53.800,-1.549|city
+West Yorkshire|Wakefield|53.683,-1.497|city
+West Yorkshire|Pontefract|53.692,-1.312|town
+Staffordshire|Burton upon Trent|52.806,-1.637|town
+Staffordshire|Tamworth|52.633,-1.695|town
+Staffordshire|Lichfield|52.682,-1.826|city
+Staffordshire|Stafford|52.806,-2.117|town
+Staffordshire|Stoke-on-Trent|53.003,-2.180|city
+Staffordshire|Cannock|52.691,-2.032|town
+Staffordshire|Uttoxeter|52.898,-1.866|town
+West Midlands|Birmingham|52.486,-1.890|city
+West Midlands|Solihull|52.412,-1.778|town
+West Midlands|Sutton Coldfield|52.563,-1.822|town
+West Midlands|Walsall|52.586,-1.982|town
+West Midlands|Wolverhampton|52.587,-2.129|city
+West Midlands|West Bromwich|52.519,-1.995|town
+West Midlands|Dudley|52.512,-2.081|town
+West Midlands|Coventry|52.408,-1.511|city
+Warwickshire|Nuneaton|52.523,-1.468|town
+Warwickshire|Bedworth|52.479,-1.471|town
+Warwickshire|Rugby|52.370,-1.265|town
+Warwickshire|Leamington Spa|52.292,-1.536|town
+Warwickshire|Warwick|52.282,-1.585|town
+Warwickshire|Kenilworth|52.343,-1.578|town
+Warwickshire|Stratford-upon-Avon|52.192,-1.707|town
+Warwickshire|Atherstone|52.578,-1.551|town
+Oxfordshire|Oxford|51.752,-1.258|city
+Oxfordshire|Banbury|52.063,-1.340|town
+Oxfordshire|Bicester|51.900,-1.153|town
+Oxfordshire|Witney|51.786,-1.485|town
+Oxfordshire|Abingdon|51.671,-1.283|town
+Oxfordshire|Didcot|51.609,-1.241|town
+Oxfordshire|Thame|51.746,-0.975|town
+Oxfordshire|Henley-on-Thames|51.536,-0.903|town
+Oxfordshire|Wallingford|51.600,-1.125|town
+Oxfordshire|Chipping Norton|51.942,-1.546|town
+Buckinghamshire|Milton Keynes|52.041,-0.759|city
+Buckinghamshire|Aylesbury|51.817,-0.812|town
+Buckinghamshire|High Wycombe|51.629,-0.749|town
+Buckinghamshire|Buckingham|51.999,-0.987|town
+Buckinghamshire|Amersham|51.676,-0.607|town
+Buckinghamshire|Chesham|51.706,-0.611|town
+Buckinghamshire|Beaconsfield|51.611,-0.644|town
+Buckinghamshire|Marlow|51.571,-0.776|town
+Buckinghamshire|Olney|52.153,-0.701|town
+Buckinghamshire|Newport Pagnell|52.087,-0.722|town
+Bedfordshire|Bedford|52.136,-0.467|town
+Bedfordshire|Luton|51.879,-0.417|town
+Bedfordshire|Dunstable|51.886,-0.521|town
+Bedfordshire|Leighton Buzzard|51.917,-0.660|town
+Bedfordshire|Biggleswade|52.087,-0.264|town
+Bedfordshire|Sandy|52.131,-0.297|town
+Bedfordshire|Flitwick & Ampthill|52.015,-0.495|town
+Bedfordshire|Kempston|52.116,-0.500|town
+Bedfordshire|Houghton Regis|51.905,-0.522|town
+Hertfordshire|Stevenage|51.902,-0.202|town
+Hertfordshire|Hitchin|51.949,-0.283|town
+Hertfordshire|Letchworth Garden City|51.979,-0.229|town
+Hertfordshire|Baldock|51.990,-0.188|town
+Hertfordshire|Royston|52.048,-0.024|town
+Hertfordshire|Hertford|51.796,-0.078|town
+Hertfordshire|Ware|51.811,-0.028|town
+Hertfordshire|Welwyn Garden City|51.801,-0.205|town
+Hertfordshire|Hatfield|51.763,-0.226|town
+Hertfordshire|St Albans|51.752,-0.336|city
+Hertfordshire|Harpenden|51.815,-0.355|town
+Hertfordshire|Hemel Hempstead|51.753,-0.449|town
+Hertfordshire|Watford|51.656,-0.390|town
+Hertfordshire|Berkhamsted|51.760,-0.565|town
+Hertfordshire|Tring|51.796,-0.660|town
+Hertfordshire|Bishop's Stortford|51.872,0.159|town
+Hertfordshire|Hoddesdon|51.761,-0.011|town
+Hertfordshire|Cheshunt|51.700,-0.031|town
+Hertfordshire|Rickmansworth|51.639,-0.471|town
+Hertfordshire|Potters Bar|51.693,-0.180|town
+Hertfordshire|Borehamwood|51.654,-0.276|town
+Hertfordshire|Bushey|51.643,-0.360|town
+Hertfordshire|Radlett|51.685,-0.318|town
+Essex|Chelmsford|51.736,0.479|city
+Essex|Colchester|51.889,0.904|city
+Essex|Harlow|51.768,0.095|town
+Essex|Saffron Walden|52.023,0.239|town
+Essex|Braintree|51.878,0.553|town
+Essex|Witham|51.800,0.640|town
+Essex|Great Dunmow|51.873,0.361|town
+Essex|Halstead|51.945,0.640|town
+Essex|Brentwood|51.621,0.305|town
+Essex|Billericay|51.628,0.419|town
+Essex|Basildon|51.576,0.488|town
+Essex|Southend-on-Sea|51.538,0.714|city
+Essex|Rayleigh|51.586,0.605|town
+Essex|Epping|51.700,0.110|town
+Essex|Loughton|51.650,0.073|town
+Essex|Maldon|51.731,0.677|town
+Essex|Clacton-on-Sea|51.789,1.156|town
+Essex|Harwich|51.940,1.284|town
+Suffolk|Ipswich|52.057,1.148|town
+Suffolk|Bury St Edmunds|52.247,0.712|town
+Suffolk|Newmarket|52.245,0.405|town
+Suffolk|Haverhill|52.083,0.434|town
+Suffolk|Sudbury|52.038,0.731|town
+Suffolk|Stowmarket|52.188,0.998|town
+Suffolk|Mildenhall|52.344,0.511|town
+Suffolk|Brandon|52.447,0.624|town
+Suffolk|Hadleigh|52.044,0.958|town
+Suffolk|Felixstowe|51.962,1.351|town
+Suffolk|Woodbridge|52.094,1.318|town
+Suffolk|Lowestoft|52.475,1.751|town
+Suffolk|Beccles|52.458,1.564|town
+Suffolk|Bungay|52.456,1.437|town
+Suffolk|Halesworth|52.343,1.502|town
+Suffolk|Saxmundham|52.214,1.491|town
+Suffolk|Southwold|52.327,1.681|town
+Norfolk|King's Lynn|52.754,0.396|town
+Norfolk|Downham Market|52.600,0.383|town
+Norfolk|Hunstanton|52.940,0.490|town
+Norfolk|Swaffham|52.649,0.686|town
+Norfolk|Dereham|52.681,0.940|town
+Norfolk|Thetford|52.414,0.751|town
+Norfolk|Watton|52.571,0.828|town
+Norfolk|Norwich|52.630,1.297|city
+Norfolk|Wymondham|52.570,1.116|town
+Norfolk|Attleborough|52.517,1.018|town
+Norfolk|Diss|52.376,1.108|town
+Norfolk|Fakenham|52.830,0.848|town
+Norfolk|Wells-next-the-Sea|52.954,0.851|town
+Norfolk|Holt|52.907,1.091|town
+Norfolk|Cromer|52.931,1.302|town
+Norfolk|Sheringham|52.943,1.210|town
+Norfolk|North Walsham|52.821,1.385|town
+Norfolk|Aylsham|52.794,1.252|town
+Norfolk|Great Yarmouth|52.608,1.730|town
+Berkshire|Reading|51.454,-0.978|town
+Berkshire|Wokingham|51.411,-0.834|town
+Berkshire|Maidenhead|51.522,-0.719|town
+Berkshire|Windsor|51.483,-0.604|town
+Berkshire|Slough|51.510,-0.595|town
+Berkshire|Bracknell|51.416,-0.751|town
+Greater London|Enfield|51.652,-0.081|London borough
+Greater London|Barnet|51.653,-0.200|London borough
+Greater London|Harrow|51.580,-0.334|London borough
+Greater London|Hampstead & Highgate|51.560,-0.165|London area
+Greater London|Central London|51.507,-0.128|London
+Greater London|Romford|51.575,0.183|London area
+Greater London|Richmond|51.461,-0.303|London area
+Greater London|Kingston upon Thames|51.412,-0.300|London borough
+Greater London|Croydon|51.376,-0.098|London borough
+Greater London|Bromley|51.406,0.014|London borough
+Kent|Dartford|51.446,0.219|town
+Kent|Sevenoaks|51.272,0.190|town
+Surrey|Woking|51.319,-0.558|town
+Surrey|Guildford|51.236,-0.570|town"""
