@@ -3105,3 +3105,13 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
   (site LocalBusiness/WebSite + BreadcrumbList + Service/FAQPage), 0 DEV links, quick form renders + styled, ABJ_QB present.
   Combined /fitted-kitchens-bedrooms-march-whittlesey-chatteris left unchanged (re-targeting it needs Ish's OK).
   To do: llms.txt / llms-full.txt line, footer "Areas we cover" link (site-wide), quick form AREA still 80 miles.
+- 21 Dec 16:10-16:50 next on the list (towns without their own page, nearest first): Yaxley on DEV.
+  DEV page 491051503 /fitted-kitchens-bedrooms-yaxley-dev-y5k2 (duplicated from Whittlesey DEV), noindex, canonical cleared.
+  <main> = towns2/yaxley.html (@abd2d7b + phone fix), own <style id="abj-town-yx">, quick form + its style copied in.
+  Different layout from Whittlesey: split hero (St Peter's spire), "How close is Yaxley?" sketch map (SVG, not to scale),
+  "A village with a long memory" timeline (Domesday 1086, St Peter's Grade I, C15 spire, Norman Cross depot 1796,
+  6,272 prisoners 1810, eagle memorial 1914/1990/2005, 9,409 people 2021 - Wikipedia + Historic England list entry
+  1274392), "Village life" photo strip, "What we make" index list with hover preview (phone: thumbnails), three
+  home-type cards, 4-step band, booking, 6 FAQs. Commons photos (yaxley-*.webp on Tilda CDN): Dave Kelly, Tim Heaton,
+  Richard Humphrey x2, Geographer; all CC BY-SA 2.0, credited. Image map saved in tilda.cc IndexedDB abj_towns/'yaxley-imgs'.
+  Checked 1920 + 390: 1 H1, 0 broken, 0 visible repeats, JSON-LD valid, no sideways scroll, form renders.
