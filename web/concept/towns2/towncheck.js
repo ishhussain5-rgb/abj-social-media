@@ -15,7 +15,7 @@ window.abjTWcheck = async function (slugs) {
       const ld = [...d.querySelectorAll('script[type="application/ld+json"]')].map(x => { try { JSON.parse(x.textContent); return 1; } catch (e) { return 0; } });
       const imgs = [...d.querySelectorAll('#kc img')].filter(i => !i.closest('.tw-idx,.yx-idx') && !/logo-roundel/.test(i.getAttribute('src') || ''));
       const srcs = imgs.map(i => (i.getAttribute('src') || '').split('?')[0]);
-      const base = srcs.map(x => x.split('/').pop().replace(/^media_(l_)?/, '').replace(/^[0-9a-f]{7}-/, ''));
+      const base = srcs.map(x => x.split('/').slice(-2).join('/').replace(/media_(l_)?/, ''));
       const dup = base.filter((x, i) => x && base.indexOf(x) !== i);
       let bad = 0;
       await Promise.all([...new Set(srcs)].filter(Boolean).map(u => new Promise(res => { const im = new Image(); im.onload = () => res(); im.onerror = () => { bad++; res(); }; im.src = u; })));
