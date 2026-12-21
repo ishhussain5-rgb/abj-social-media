@@ -1,0 +1,17 @@
+{"slug":"sleaford","name":"Sleaford","county":"Lincolnshire","lat":52.999,"lon":-0.410,"abj_offset":8,
+"map_near":["Grantham","Boston","Spalding"],
+"hero":{"variant":"frame","kicker":"Sleaford &middot; NG34 &middot; North Kesteven","lead":"Bespoke kitchens, wardrobes, bedrooms and media walls for Sleaford homes, from the Georgian fronts near the Market Place to the family homes and new builds around Quarrington and Holdingham. Designed at your home, made in our Peterborough workshop and fitted by our own team.","alt":"Sleaford Market Square with St Denys&rsquo; church spire","cap":"Sleaford Market Square"},
+"modules":[
+ {"type":"timeline","kicker":"Sleaford through the centuries","title":"A market town on the Slea","img":"ALMS","alt":"Carre&rsquo;s Hospital almshouses, a stone range on Eastgate, Sleaford","cap":"Carre&rsquo;s Hospital almshouses","note":"St Denys&rsquo; stone broach spire, fronting the Market Place, is counted among the oldest in England.",
+  "items":[["1123","Work starts on Sleaford Castle for the Bishops of Lincoln."],["1794","The Sleaford Navigation opens along the River Slea."],["1878","The Navigation is abandoned."],["1905","The vast Bass Maltings, 13 acres of brick, is completed."],["2002","The Hub arts centre opens in a former seed warehouse."],["2021","The census counts 19,807 people in the town."]]},
+ {"type":"strip","kicker":"Around the town","title":"River, brick and stone","text":"The Slea runs right through the middle of town, past old wharves, brick terraces and fine Georgian houses.","items":[
+  {"img":"WHARF","alt":"Old buildings on Navigation Wharf by the River Slea, Sleaford","title":"Navigation Wharf","text":"Where the boats once came in."},
+  {"img":"BRIDGE","alt":"A green iron footbridge over the River Slea in Sleaford","title":"Over the Slea","text":"Footbridges and brick terraces."},
+  {"img":"WESTGATE","alt":"Westgate House, a pale Georgian house in Sleaford","title":"Westgate House","text":"Georgian proportions, tall windows."}]},
+ {"type":"cards","title":"Planned around your Sleaford home","text":"Three kinds of home, three different starting points.","types":["georgian","terrace","newbuild"],"notes":{"newbuild":"Newer homes in Quarrington and Holdingham"}},
+ {"type":"bento","title":"What we make for Sleaford homes","text":"Designed in 3D at your home, built in our Peterborough workshop and fitted by our own team.","rooms":["kitchen","wardrobe","bedroom","media","storage"]},
+ {"type":"route","kicker":"Peterborough to Sleaford","title":"North to your door","text":"Sleaford is about 29 miles from Brassey Close as the crow flies. We plan design visits and full fitting days so the work is done properly, without rushing.","tip":["Market day plans?","Sleaford&rsquo;s market runs on Mondays, Fridays and Saturdays. Tell us what suits and we&rsquo;ll book around it."]}],
+"villages":["Quarrington","Holdingham","Old Sleaford","Ruskington","Heckington","Leasingham"],
+"faq":[["Do you cover Sleaford and the villages nearby?","Yes. We design and fit in Sleaford, Quarrington, Holdingham and Old Sleaford, and villages including Ruskington, Heckington and Leasingham."],"far","uneven","time","cost","samples"],
+"det_text":"Our showroom and workshop are at 3 Brassey Close, Peterborough PE1 2AZ. Come and see the doors, finishes and worktops in person, or <a href=\"tel:01733686767\">call 01733 686767</a> and we&rsquo;ll talk through your room.",
+"rel":[["/about-abj","About ABJ"],["/gallery","Gallery"],["/flexible-finance","Finance"],["/fitted-kitchens-bedrooms-boston","Boston"]]}

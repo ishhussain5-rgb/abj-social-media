@@ -1,0 +1,18 @@
+{"slug":"soham","name":"Soham","county":"Cambridgeshire","lat":52.334,"lon":0.337,"abj_offset":12,
+"map_near":["Ely","Newmarket","Chatteris"],
+"hero":{"variant":"full","kicker":"Soham &middot; CB7 &middot; between Ely and Newmarket","lead":"Bespoke kitchens, wardrobes, bedrooms and media walls for Soham homes, from cottages near St Andrew&rsquo;s to bungalows and new builds on the edge of the fen. Designed at your home, made in our Peterborough workshop and fitted by our own team.","alt":"Downfield Windmill in Soham against a blue sky","cap":"Downfield Windmill, Soham"},
+"modules":[
+ {"type":"stats","kicker":"Soham at a glance","lead":"A fen town with roots in a 7th-century abbey, a church tower full of bells and a mere that was once <em>the largest lake in England</em>, long since drained for farmland.","nums":[["c.630","St Felix founds an abbey at Soham"],["1792","Olaudah Equiano marries Susannah Cullen at St Andrew&rsquo;s"],["1,400","Acres of Soham Mere drained and farmed by 1813"],["12,336","People in Soham at the 2021 census"]]},
+ {"type":"quote","quote":"On 2 June 1944, railwaymen moved a burning ammunition wagon <em>clear of the town</em>. Two of them gave their lives.","source":"Driver Benjamin Gimbert and fireman James Nightall were awarded the George Cross"},
+ {"type":"mosaic","kicker":"Around the town","title":"Windmills, lode and fen","text":"Two windmills, a 12th-century church and the waterways that drain the fen. Whatever your Soham home looks like, we design furniture to suit it.","items":[
+  {"img":"CHURCH","alt":"St Andrew&rsquo;s Church, Soham, with its tall tower","title":"St Andrew&rsquo;s","text":"A 15th-century tower holding ten bells."},
+  {"img":"NORTH","alt":"Northfield, or Shade, Windmill in Soham","title":"Northfield Windmill","text":"Also known as Shade Mill."},
+  {"img":"SWANS","alt":"Two swans on Soham Lode","title":"Soham Lode","text":"Swans on the water just outside town."},
+  {"img":"FEN","alt":"Open grassland at Wet Horse Fen, Soham","title":"Wet Horse Fen","text":"Big skies on the edge of town."}]},
+ {"type":"tabs","title":"Ideas for your kind of Soham home","text":"Pick the home that sounds most like yours.","types":["cottage","bungalow","newbuild"],"notes":{"cottage":"Older homes near the church"}},
+ {"type":"index","title":"What we make for Soham homes","rooms":["kitchen","wardrobe","bedroom","media","storage","office"]},
+ {"type":"band"}],
+"villages":["Fordham","Isleham","Wicken","Barway","Stretham","Littleport"],
+"faq":[["Do you cover Soham and the villages nearby?","Yes. We design and fit in Soham and nearby villages including Fordham, Isleham, Wicken, Barway and Stretham, as well as Littleport."],"far","newbuild","time","cost","showroom"],
+"det_text":"Our showroom and workshop are at 3 Brassey Close, Peterborough PE1 2AZ. Come and see the doors, finishes and worktops in person, or <a href=\"tel:01733686767\">call 01733 686767</a> and we&rsquo;ll talk through your room.",
+"rel":[["/about-abj","About ABJ"],["/gallery","Gallery"],["/flexible-finance","Finance"],["/fitted-kitchens-bedrooms-ely","Ely"]]}
