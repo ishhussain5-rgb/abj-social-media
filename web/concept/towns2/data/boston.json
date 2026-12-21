@@ -1,0 +1,19 @@
+{"slug":"boston","name":"Boston","county":"Lincolnshire","lat":52.977,"lon":-0.023,"abj_offset":1,
+"map_near":["Spalding","Holbeach","Sleaford"],
+"hero":{"variant":"full","kicker":"Boston &middot; PE21 &middot; on the River Witham","lead":"Bespoke kitchens, wardrobes, bedrooms and media walls for Boston homes, from the Georgian houses near the Market Place to the family homes and new builds around town. Designed at your home, made in our Peterborough workshop and fitted by our own team.","alt":"The tower of St Botolph&rsquo;s, the Boston Stump, above the River Witham","cap":"Boston Stump and the River Witham"},
+"modules":[
+ {"type":"timeline","kicker":"Boston through the centuries","title":"A port town with a famous tower","img":"GUILD","alt":"The brick Guildhall in Boston, now a museum","cap":"The Guildhall, Boston","note":"St Botolph&rsquo;s, known as the Stump, is described as the largest parish church in England.",
+  "items":[["1125","The Boston May Fair is already being held, and still is each May."],["1607","Pilgrims trying to leave for Holland are brought before the court in the Guildhall."],["1633","Vicar John Cotton emigrates and helps found and name Boston, Massachusetts."],["1762","An act of Parliament straightens and embanks the River Witham."],["1819","The seven-storey Maud Foster Windmill is completed."],["2021","The census counts 45,339 people in the town."]]},
+ {"type":"mosaic","kicker":"Around the town","title":"Market, mill and river","text":"One of England&rsquo;s largest marketplaces, a working windmill and the Stump watching over it all.","items":[
+  {"img":"AERIAL","alt":"Boston&rsquo;s rooftops and river seen from above","title":"Boston from above","text":"Red roofs either side of the Witham."},
+  {"img":"MKT","alt":"Market Place in Boston with St Botolph&rsquo;s church behind","title":"Market Place","text":"Market days every Wednesday and Saturday."},
+  {"img":"MILL","alt":"The Maud Foster Windmill in Boston","title":"Maud Foster Windmill","text":"Seven storeys, five sails, working again."},
+  {"img":"WITHAM","alt":"The Boston Stump seen across the River Witham","title":"The Stump","text":"Visible for miles across the flat land."}]},
+ {"type":"map","kicker":"North from Peterborough","title":"How far is Boston from us?","text":"Boston is about 28 miles from our Brassey Close workshop as the crow flies, up through Spalding. We plan design visits and full fitting days so the job gets done properly, without rushing.","dl":[["28 mi","As the crow flies"],["Free","Design visit at home"],["1&ndash;2 wks","Fitting"]]},
+ {"type":"cards","title":"Planned around your Boston home","text":"Three kinds of home, three different starting points.","types":["georgian","terrace","newbuild"],"notes":{"georgian":"Town houses near the Market Place"}},
+ {"type":"bento","rev":true,"title":"What we make for Boston homes","text":"Designed in 3D at your home, built in our Peterborough workshop and fitted by our own team.","rooms":["kitchen","wardrobe","bedroom","media","office"]},
+ {"type":"band"}],
+"villages":["Fishtoft","Kirton","Wyberton","Sutterton","Swineshead","Frampton"],
+"faq":[["Do you cover Boston and the villages around it?","Yes. We design and fit in Boston and nearby villages including Fishtoft, Kirton, Wyberton, Sutterton, Swineshead and Frampton."],["Is Boston too far for you?","No. It&rsquo;s about 28 miles from our workshop as the crow flies. We plan design visits and fitting days so the work is done properly, without rushing."],"uneven","time","cost","samples"],
+"det_text":"Our showroom and workshop are at 3 Brassey Close, Peterborough PE1 2AZ. Come and see the doors, finishes and worktops in person, or <a href=\"tel:01733686767\">call 01733 686767</a> and we&rsquo;ll talk through your room.",
+"rel":[["/about-abj","About ABJ"],["/gallery","Gallery"],["/flexible-finance","Finance"],["/fitted-kitchens-bedrooms-spalding","Spalding"]]}

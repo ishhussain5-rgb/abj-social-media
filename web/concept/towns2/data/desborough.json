@@ -1,0 +1,17 @@
+{"slug":"desborough","name":"Desborough","county":"Northamptonshire","lat":52.441,"lon":-0.821,"abj_offset":21,
+"map_near":["Rothwell","Kettering","Market Harborough"],
+"hero":{"variant":"frame","kicker":"Desborough &middot; NN14 &middot; Ise Valley","lead":"Bespoke kitchens, wardrobes, bedrooms and media walls for Desborough homes, from the stone cottages on Lower Street to the family homes and new builds around town. Designed at your home, made in our Peterborough workshop and fitted by our own team.","alt":"Golden stone houses along Lower Street, Desborough","cap":"Lower Street, Desborough"},
+"modules":[
+ {"type":"quote","quote":"The Desborough Mirror, a 1st-century bronze mirror found here, is now one of the treasures of the <em>British Museum</em>.","source":"Craft has a long history in Desborough"},
+ {"type":"timeline","kicker":"Desborough through the years","title":"Weaving, shoes and corsets","img":"CORSET","alt":"The former corset factory building in Desborough","cap":"The former corset factory","note":"The old Co-op corset factory still makes lingerie and swimwear today.",
+  "items":[["c.1225","St Giles&rsquo;s church is built, now the town&rsquo;s oldest surviving building."],["1800s","Desborough becomes a centre for weaving and shoemaking."],["1863","The town&rsquo;s Co-operative Society is founded."],["1857&ndash;1968","Desborough has its own railway station."],["2003","The A6 bypass opens on 14 August."],["2021","The census counts 11,910 people in the town."]]},
+ {"type":"strip","kicker":"Around the town","title":"Stone, brick and good company","text":"Old inns and golden stone in the centre, with newer homes all around. Whatever your Desborough home looks like, we design furniture to suit it.","items":[
+  {"img":"OAK","alt":"The Oak Tree pub, a stone building in Desborough","title":"The Oak Tree","text":"Stone walls and a slate roof."},
+  {"img":"GEORGE","alt":"The George, a stone pub in Desborough","title":"The George","text":"A landmark in the town centre."}]},
+ {"type":"tabs","title":"Ideas for your kind of Desborough home","text":"Pick the home that sounds most like yours.","types":["cottage","semi","newbuild"],"notes":{"cottage":"Stone cottages in the old centre"}},
+ {"type":"bento","title":"What we make for Desborough homes","text":"Designed in 3D at your home, built in our Peterborough workshop and fitted by our own team.","rooms":["kitchen","wardrobe","bedroom","media","storage"]},
+ {"type":"band"}],
+"villages":["Rothwell","Rushton","Braybrooke","Stoke Albany","Pipewell"],
+"faq":[["Do you cover Desborough and the villages nearby?","Yes. We design and fit in Desborough and nearby places including Rothwell, Rushton, Braybrooke, Stoke Albany and Pipewell."],"uneven","far","time","cost","showroom"],
+"det_text":"Our showroom and workshop are at 3 Brassey Close, Peterborough PE1 2AZ. Come and see the doors, finishes and worktops in person, or <a href=\"tel:01733686767\">call 01733 686767</a> and we&rsquo;ll talk through your room.",
+"rel":[["/about-abj","About ABJ"],["/gallery","Gallery"],["/flexible-finance","Finance"],["/fitted-kitchens-bedrooms-rothwell","Rothwell"]]}

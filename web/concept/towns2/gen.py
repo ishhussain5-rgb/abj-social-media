@@ -176,6 +176,7 @@ CSS = r"""
 #kc .tw-mos.m4 figure:nth-child(4){grid-column:10/13;grid-row:2/3}
 #kc .tw-strip{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(12px,1.4vw,22px);margin-top:clamp(28px,3vw,44px)}
 #kc .tw-strip figure{height:clamp(260px,38vh,400px)}
+#kc .tw-strip.s2{grid-template-columns:1fr 1fr}
 #kc .tw-mos img,#kc .tw-strip img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 #kc .tw-mos figure:hover img,#kc .tw-strip figure:hover img{transform:scale(1.04)}
 #kc .tw-mos figure:after,#kc .tw-strip figure:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,14,13,.78) 0%,rgba(8,14,13,.25) 42%,rgba(8,14,13,0) 62%);pointer-events:none}
@@ -411,7 +412,7 @@ def m_photos(d, m):
         cls = 'tw-mos' + (' m4' if len(it) == 4 else '')
         figs = ''.join('<figure class="rv"><img loading="lazy" src="{{%s}}" alt="%s"><figcaption><i>%02d</i><b>%s</b><span>%s</span></figcaption></figure>' % (x['img'], x['alt'], i + 1, x['title'], x['text']) for i, x in enumerate(it))
     else:
-        cls = 'tw-strip'
+        cls = 'tw-strip' + (' s2' if len(it) == 2 else '')
         figs = ''.join('<figure class="rv"><img loading="lazy" src="{{%s}}" alt="%s"><figcaption><b>%s</b><span>%s</span></figcaption></figure>' % (x['img'], x['alt'], x['title'], x['text']) for x in it)
     return ('<section class="tw-ph" aria-label="Around %s"><div class="w">\n <div class="sh rv"><div><span class="kick">%s</span><h2 style="margin-top:16px">%s</h2></div><p>%s</p></div>\n <div class="%s">%s</div>\n <p class="tw-cr">Photos from Wikimedia Commons: {{CREDITS}}.</p>\n</div></section>'
             % (d['name'], m['kicker'], m['title'], m['text'], cls, figs))
