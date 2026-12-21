@@ -1,0 +1,18 @@
+{"slug":"swaffham","name":"Swaffham","county":"Norfolk","lat":52.649,"lon":0.686,"abj_offset":16,
+"map_near":["Downham Market","King's Lynn","Dereham"],
+"hero":{"variant":"full","kicker":"Swaffham &middot; PE37 &middot; Breckland market town","lead":"Bespoke kitchens, wardrobes, bedrooms and media walls for Swaffham homes, from the Georgian houses around the Market Place to the flint cottages, bungalows and new builds around town. Designed at your home, made in our Peterborough workshop and fitted by our own team.","alt":"The domed Market Cross on Swaffham Market Place, topped by a statue of Ceres","cap":"The Market Cross, Swaffham","pos":"50% 55%"},
+"modules":[
+ {"type":"map","kicker":"Out to Breckland","title":"How far is Swaffham from us?","text":"Swaffham sits on the edge of the Brecks, about 39 miles from our Brassey Close workshop as the crow flies. We plan design visits and full fitting days so the work is done properly, without rushing.","dl":[["39 mi","As the crow flies"],["Free","Design visit at home"],["1&ndash;2 wks","Fitting"]]},
+ {"type":"timeline","kicker":"Swaffham through the centuries","title":"Pedlars, angels and <em>a market cross</em>","img":"NAVE","alt":"Looking down the nave of St Peter and St Paul&rsquo;s church, Swaffham, under its timber roof","cap":"Inside St Peter and St Paul","note":"Legend says a Swaffham pedlar dreamed of treasure, walked to London Bridge, and came home to find it buried in his own garden.",
+  "items":[["1454","Work starts on St Peter and St Paul, with wooden angels high in its roof."],["1783","The Earl of Orford gives the town its Market Cross, with Ceres on top."],["1858","The Corn Hall is finished."],["1880s","Howard Carter, who later found Tutankhamun&rsquo;s tomb, grows up here."],["1999","Swaffham&rsquo;s first big wind turbine starts turning."],["2021","The census counts 8,434 people in Swaffham."]]},
+ {"type":"strip","kicker":"Around the town","title":"Market Place and <em>flint</em>","text":"A wide Georgian market place, a great church and flint in the walls.","items":[
+  {"img":"MARKET","alt":"Georgian buildings around Swaffham Market Place","title":"Market Place","text":"The heart of the town for centuries."},
+  {"img":"CHURCH","alt":"St Peter and St Paul&rsquo;s church, Swaffham, with its tall tower","title":"St Peter and St Paul","text":"A big church for a market town."},
+  {"img":"FLINT","alt":"Flint and brick houses on London Street, Swaffham","title":"London Street","text":"Flint and brick, Norfolk style."}]},
+ {"type":"cards","title":"Planned around your Swaffham home","text":"Three kinds of home, three different starting points.","types":["georgian","cottage","bungalow"],"notes":{"georgian":"Town houses around the Market Place"}},
+ {"type":"index","title":"What we make for Swaffham homes","rooms":["kitchen","wardrobe","bedroom","storage","media","office"]},
+ {"type":"band"}],
+"villages":["Castle Acre","Sporle","North Pickenham","South Pickenham","Narborough","Beachamwell","Necton","Great Cressingham"],
+"faq":[["Do you cover Swaffham and the villages nearby?","Yes. We design and fit in Swaffham and nearby villages including Castle Acre, Sporle, North Pickenham, South Pickenham, Narborough, Beachamwell, Necton and Great Cressingham."],"far","time","cost","uneven","showroom"],
+"det_text":"Our showroom and workshop are at 3 Brassey Close, Peterborough PE1 2AZ. Come and see the doors, finishes and worktops in person, or <a href=\"tel:01733686767\">call 01733 686767</a> and we&rsquo;ll talk through your room.",
+"rel":[["/about-abj","About ABJ"],["/gallery","Gallery"],["/fitted-kitchens-bedrooms-downham-market","Downham Market"],["/fitted-kitchens-bedrooms-kings-lynn","King's Lynn"]]}
