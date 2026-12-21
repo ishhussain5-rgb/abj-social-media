@@ -3072,3 +3072,24 @@ Dry run: headings, links and JSON-LD identical, 1 H1, no DEV links. Checked live
 sage intro, 0 broken, no repeated photos, rail 330x364 photo = frame, thumbs 330x246, film 480x600, stats hidden, kicker gold,
 JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no sideways scroll; 390 - no sideways scroll,
 0 broken, phone layout unchanged.
+
+## 21 Dec 2026 - town landing pages: Whittlesey (DEV only)
+- Ish: "create a landing page for each location ... unique ... images reflect the town ... do the first one Whittlesey and
+  show me in dev". Town list = Sheet "Towns within 100 miles of Peterborough".
+- DEV page 490902603 /fitted-kitchens-bedrooms-whittlesey-dev-w7h3 (duplicated from Fenland DEV 381698103 via
+  comm=dublicatepage; noindex, private). Rec 7098413003 = live Fenland block (381737503 / rec5752263503) with <main>
+  replaced by web/concept/towns2/whittlesey.html (@a7b24ee) + its own <style id="abj-town-wh">. Backups in IndexedDB
+  abj_svc_bak 'dev-490902603-7098413003-before-whittlesey-*-20261221'.
+- Settings: title "Fitted Kitchens & Bedrooms Whittlesey DEV (private test - do not delete)", SEO/OG title
+  "Fitted Kitchens, Wardrobes & Bedrooms Whittlesey | ABJ", description 145 chars.
+- New sections (not the town template): hero (Market Place at golden hour), "Whittlesey, close to home" figures
+  (1680 / 171 ft / 6 mi / 12 mo), "A town built from its own clay" (brick + cob walls, Barr's Street), "A short walk
+  through Whittlesey" mosaic (Buttercross, St Mary's spire, Straw Bear, Briggate River, Nene Washes; phone = swipe rail),
+  "Ideas for your kind of Whittlesey home" tabs (terrace / cottage / post-war semi / new build), bento of 5 services,
+  "From Brassey Close to your door" timeline + villages (Coates, Eastrea, King's Dyke, Pondersbridge, Turves) + Straw Bear
+  booking tip, booking section, 6 Whittlesey FAQs, Service + FAQPage JSON-LD. No prices, no reviews, no radius wording.
+- Town photos: 7 Wikimedia Commons photos (Richard Humphrey x6 CC BY-SA 2.0, Robert Eva CC BY-SA 2.0), resized in the
+  browser and uploaded to Tilda CDN (whittlesey-*.webp), credits line under the mosaic. ABJ photos from media/premium
+  @e4eb7e5, none shared with the menu.
+- Checked: 1 H1, 30 images 0 broken 0 repeats (menu included), JSON-LD 2/2 valid, no sideways scroll at 1920 or 390.
+- Not live. Overlap with the combined March/Whittlesey/Chatteris page to settle before going live.
