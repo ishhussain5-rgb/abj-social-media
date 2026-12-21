@@ -80,6 +80,18 @@ HOMES = {
    'A compact kitchen run to the ceiling and a bed wall with storage all round.', 'storage', '/bespoke-storage-solutions', 'See storage ideas'),
 }
 
+HOME_IMG = {
+ 'cottage': ['media_kc-inframe-s.webp', 'media_kc-shaker-s.webp', 'media_abj-b-sage-loft.webp'],
+ 'terrace': ['media_abj-dc-dark-slat.webp', 'media_l_74e75bd-abj-mediawalls-t-display.webp', 'media_kc-run-s.webp'],
+ 'georgian': ['abj-w-shaker-corner.webp', 'abj-w-walnut-hinged-mirror.webp', 'media_kc-shaker-s.webp'],
+ 'semi': ['media_abj-office-t-home.webp', 'media_abj-b-sage-loft.webp', 'abj-w-navy-overbed.webp'],
+ 'family': ['media_kc-handleless-l.webp', 'media_kc-kr-dining-l.webp', 'media_kc-kr-light-s.webp'],
+ 'newbuild': ['media_l_1230508-abj-b-fluted-cashmere.webp', 'abj-w-white-wall-bedroom.webp', 'media_l_1230508-abj-w-sliding-white.webp'],
+ 'bungalow': ['abj-w-grey-woodgrain.webp', 'media_l_1230508-abj-w-sliding-white.webp', 'media_l_1230508-abj-b-classic-grey.webp'],
+ 'barn': ['media_l_74e75bd-abj-storage-t-pantry.webp', 'media_l_1230508-abj-w-walkin-oak.webp', 'media_kc-kr-dining-l.webp'],
+ 'flat': ['media_abj-w-walkin-shelves.webp', 'media_l_74e75bd-abj-storage-t-pantry.webp', 'media_l_74e75bd-abj-mediawalls-t-minimal.webp'],
+}
+
 CSS = r"""
 #kc .tw-num{padding:clamp(64px,6vw,110px) 0 clamp(52px,5vw,84px)}
 #kc .tw-num .lead{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,44px);line-height:1.18;max-width:24em;margin-top:22px}
@@ -107,8 +119,8 @@ CSS = r"""
 #kc .tw-hs figcaption{position:absolute;right:22px;bottom:20px;z-index:2;font:500 10.5px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 #kc .tw-hf{position:relative;min-height:clamp(640px,94svh,980px);overflow:hidden;background:#111;display:flex;align-items:flex-end}
 #kc .tw-hf:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,14,13,.5),rgba(8,14,13,0) 26%);pointer-events:none}
-#kc .tw-hf .card{position:relative;z-index:2;margin:0 0 clamp(36px,6vh,72px) var(--pad);max-width:640px;background:rgba(243,238,230,.96);color:var(--ink);padding:clamp(28px,3vw,48px)}
-#kc .tw-hf h1{color:var(--ink);font-size:clamp(36px,3.6vw,60px);margin:16px 0 16px}
+#kc .tw-hf .card{position:relative;z-index:2;margin:0 0 clamp(36px,6vh,72px) var(--pad);width:min(660px,calc(100% - 2*var(--pad)));background:rgba(243,238,230,.96);color:var(--ink);padding:clamp(28px,3vw,48px)}
+#kc .tw-hf h1{color:var(--ink);font-size:clamp(36px,3.4vw,56px);margin:16px 0 16px;max-width:none}
 #kc .tw-hf h1 em{color:var(--g2)}
 #kc .tw-hf p{color:var(--mut);font-size:clamp(15px,1.05vw,17px)}
 #kc .tw-hf .cap{position:absolute;right:var(--pad);bottom:22px;z-index:2;font:500 10.5px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7)}
@@ -422,8 +434,9 @@ def m_homes(d, m, used):
     keys = m['types']
     imgs = {}
     for k in keys:
+        pref = [x for f in HOME_IMG.get(k, []) for x in ABJ if x[0] == f and x[0] not in used]
         room = HOMES[k][4]
-        cand = [a for a in ABJ[d.get('abj_offset', 0):] + ABJ if a[2] == room and a[0] not in used] or [a for a in ABJ if a[0] not in used]
+        cand = pref or [a for a in ABJ[d.get('abj_offset', 0):] + ABJ if a[2] == room and a[0] not in used] or [a for a in ABJ if a[0] not in used]
         imgs[k] = cand[0]; used.add(cand[0][0])
     note = m.get('notes', {})
     if m['type'] == 'tabs':
@@ -444,7 +457,7 @@ def m_make(d, m, used):
     rooms = m.get('rooms', ['kitchen', 'wardrobe', 'bedroom', 'media', 'storage'])
     picks = []
     for r in rooms:
-        cand = [a for a in ABJ[d.get('abj_offset', 0):] + ABJ if a[2] == r and a[0] not in used]
+        cand = [a for a in ABJ[d.get('abj_offset', 0):] + ABJ if a[2] == r and a[0] not in used] or [a for a in ABJ[d.get('abj_offset', 0):] + ABJ if a[2] in ('storage', 'bedroom', 'wardrobe') and a[0] not in used]
         a = cand[0]; used.add(a[0]); picks.append((r, a))
     v = d.get('abj_offset', 0) % 3
     if m['type'] == 'bento':
