@@ -329,7 +329,7 @@ def miles(a, b):
 def sketch(d):
     """SVG sketch: workshop, Peterborough, the town and up to 3 neighbouring places, projected to scale."""
     t = (d['lat'], d['lon'])
-    pts = [('ABJ WORKSHOP', WS, 'ws'), ('Peterborough', PBO, 'city'), (d['name'], t, 'town')]
+    pts = [('ABJ WORKSHOP', WS, 'ws'), ('Peterborough', PBO, 'city'), (d.get('map_label', d['name'].replace('&amp;', '&')), t, 'town')]
     for n in d.get('map_near', []):
         pl = [p for p in PLACES if p[0] == n]
         if pl:
