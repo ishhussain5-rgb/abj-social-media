@@ -3093,3 +3093,15 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
   @e4eb7e5, none shared with the menu.
 - Checked: 1 H1, 30 images 0 broken 0 repeats (menu included), JSON-LD 2/2 valid, no sideways scroll at 1920 or 390.
 - Not live. Overlap with the combined March/Whittlesey/Chatteris page to settle before going live.
+- 21 Dec 15:30-16:10 Whittlesey LIVE (Ish: "amazing please publish and move down the list now"):
+  page 491021303 /fitted-kitchens-bedrooms-whittlesey (duplicated from live Fenland 381737503, so indexable), rec code =
+  DEV code. Settings: title/meta/OG "Fitted Kitchens, Wardrobes & Bedrooms Whittlesey | ABJ", description, canonical
+  .../fitted-kitchens-bedrooms-whittlesey, OG image og-abj-whittlesey.jpg (1200x630 crop of the Market Place photo).
+  Page HEAD: breadcrumb Home > Fitted Kitchens, Wardrobes & Bedrooms Whittlesey + twitter title/description.
+  Fix found on the live check: the quick form (form.qb) and its <style> live inside the booking section / <main>, so the
+  new <main> had dropped them; copied both from live Fenland into Whittlesey live + DEV (backups ...-before-whittlesey-
+  qbform/qbstyle-20261221). Template now has {{QBSTYLE}} / {{QBFORM}} placeholders.
+  Live check: 200, indexable, canonical self, in sitemap.xml, 1 H1, 30 images 0 broken 0 repeats, JSON-LD all valid
+  (site LocalBusiness/WebSite + BreadcrumbList + Service/FAQPage), 0 DEV links, quick form renders + styled, ABJ_QB present.
+  Combined /fitted-kitchens-bedrooms-march-whittlesey-chatteris left unchanged (re-targeting it needs Ish's OK).
+  To do: llms.txt / llms-full.txt line, footer "Areas we cover" link (site-wide), quick form AREA still 80 miles.
