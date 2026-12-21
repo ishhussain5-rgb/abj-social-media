@@ -3056,3 +3056,8 @@ DEV home 350369803 rec 5643988903; backups abj_svc_bak 'dev-350369803-5643988903
   start?" #7A5C27 on dark green -> #C9A96E (needed #kc#kc to beat an !important :not() chain).
 - Checked DEV at 1920: 0 broken images, no duplicate photos, rail cards 364/364, 1 H1, no sideways scroll; phone 390:
   sw 371, rail 216/216, 0 broken. Waiting for Ish's sign-off before the live homepage (30601906).
+- 21 Dec ~13:45 (Ish: case-study thumbs too small; "See the work in motion" video too narrow, blank space - desktop):
+  abj-polish-q1 desktop rules: .fp .sm2 figures fill their grid columns, height clamp(200px,27vh,260px) (1920: 182 -> 330x246;
+  1366: 214x206); .csv .pl aspect 9:16 -> 4:5, height clamp(440px,66vh,600px), video object-fit cover at 50% 30%
+  (1920: 287x510 -> 480x600; 1366: 403x504). Square tried first: cut the burned-in titles/labels. All 6 tab films checked:
+  titles and chapter labels stay in frame. Section heights 1920: fp 790, csv 776 (screen 911). Backups '-q1d-', '-q1e-'.
