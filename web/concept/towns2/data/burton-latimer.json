@@ -1,0 +1,17 @@
+{"slug":"burton-latimer","name":"Burton Latimer","county":"Northamptonshire","lat":52.364,"lon":-0.678,"abj_offset":13,
+"map_near":["Kettering","Wellingborough","Thrapston"],
+"hero":{"variant":"frame","kicker":"Burton Latimer &middot; NN15 &middot; near Kettering","lead":"Bespoke kitchens, wardrobes, bedrooms and media walls for Burton Latimer homes, from the older streets near St Mary&rsquo;s to the newer estates around town. Designed at your home, made in our Peterborough workshop and fitted by our own team.","alt":"Burton Latimer Hall, a Grade I listed stone house","cap":"Burton Latimer Hall"},
+"modules":[
+ {"type":"stats","kicker":"Burton Latimer at a glance","lead":"A small town with a Grade I hall, a 12th-century church and a famous breakfast made at the old watermill since the 1930s. Ironstone, clothing and shoes all played their part here; <em>making things is in the town&rsquo;s blood</em>.","nums":[["1622","The date of the town&rsquo;s Jacobean house, once a school"],["1760","The Harpur family become owners of Burton Latimer Hall"],["1872","Ironstone quarrying begins, lasting until 1921"],["10,444","People in Burton Latimer at the 2021 census"]]},
+ {"type":"split","kicker":"Local know-how","title":"Old walls, <em>painted stories</em>","img":"CHURCH","alt":"St Mary&rsquo;s church, Burton Latimer, with its tower and spire","cap":"St Mary&rsquo;s, Burton Latimer","text":"St Mary the Virgin keeps its medieval wall paintings and a 15th-century chancel screen, proof that good craft lasts. We bring the same care to Burton Latimer kitchens and bedrooms, whether the house is old stone or a brand new build.","items":["A free design visit at home, with every wall measured.","Your room drawn in 3D before anything is made.","Built in our Peterborough workshop and fitted by our own team."]},
+ {"type":"strip","kicker":"Around the town","title":"Burton Latimer, close up","text":"A pub on the high street, eleven acres of pocket park and the railway that once stopped here.","items":[
+  {"img":"PUB","alt":"The Olde Victoria pub in Burton Latimer","title":"The Olde Victoria","text":"An old favourite in town."},
+  {"img":"POCKET","alt":"Water and trees in Burton Latimer Pocket Park","title":"Pocket Park","text":"Eleven acres, home to a duck race each June."},
+  {"img":"STN","alt":"The former Burton Latimer railway station beside the line","title":"The old station","text":"Open from 1857 to 1950."}]},
+ {"type":"tabs","title":"Ideas for your kind of Burton Latimer home","text":"Pick the home that sounds most like yours.","types":["semi","family","newbuild"]},
+ {"type":"bento","title":"What we make for Burton Latimer homes","text":"Designed in 3D at your home, built in our Peterborough workshop and fitted by our own team.","rooms":["kitchen","wardrobe","bedroom","media","storage"]},
+ {"type":"band"}],
+"villages":["Finedon","Isham","Barton Seagrave","Cranford","Kettering"],
+"faq":[["Do you cover Burton Latimer and the villages nearby?","Yes. We design and fit in Burton Latimer and nearby places including Finedon, Isham, Barton Seagrave, Cranford and Kettering."],"newbuild","time","cost","guarantee","showroom"],
+"det_text":"Our showroom and workshop are at 3 Brassey Close, Peterborough PE1 2AZ. Come and see the doors, finishes and worktops in person, or <a href=\"tel:01733686767\">call 01733 686767</a> and we&rsquo;ll talk through your room.",
+"rel":[["/about-abj","About ABJ"],["/gallery","Gallery"],["/flexible-finance","Finance"],["/fitted-kitchens-bedrooms-kettering","Kettering"]]}
