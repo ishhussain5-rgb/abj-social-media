@@ -77,7 +77,8 @@
     },
     async build(slug, commit) {
       const map = await get(slug + '-imgs'); if (!map) throw 'no images for ' + slug;
-      let m = await (await fetch('https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@' + commit + '/web/concept/towns2/' + slug + '.html')).text();
+      // raw.githubusercontent, not jsDelivr: jsDelivr refuses commits once the repo passes 50 MB
+      let m = await (await fetch('https://raw.githubusercontent.com/ishhussain5-rgb/abj-social-media/' + commit + '/web/concept/towns2/' + slug + '.html', { cache: 'no-store' })).text();
       if (!m.includes('<main>')) throw 'html not found';
       for (const k of map.order) m = m.split('{{' + k + '}}').join(map[k].url);
       const used = map.order.filter(k => m.includes(map[k].url) || k === 'HERO');
