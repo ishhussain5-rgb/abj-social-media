@@ -46,11 +46,18 @@
         for (const it of list) {
           if (map[it.k]) { log.push(it.k + ' kept'); continue; }
           const c = await commons(it.file);
-          const tw = Math.min(it.w || 1100, c.bm.width), th = Math.round(c.bm.height * tw / c.bm.width);
-          const cv = new OffscreenCanvas(tw, th); const x = cv.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c.bm, 0, 0, tw, th);
-          let q = it.q || 0.74, blob = await cv.convertToBlob({ type: 'image/webp', quality: q });
-          const cap = it.k === 'HERO' ? 260 : 190; // kB: busy photos come out heavy, so step the quality down
-          while (blob.size / 1024 > cap && q > 0.44) { q = Math.round((q - 0.06) * 100) / 100; blob = await cv.convertToBlob({ type: 'image/webp', quality: q }); }
+          // Encode under 100 kB (the site health checker's limit): step the quality down, then the width.
+          // Heroes keep their quality (Ish kept full-quality heroes in Nov): they aim for 230 kB and never go below q0.56.
+          const hero = it.k === 'HERO', lim = hero ? 230000 : 100000, minW = hero ? 1600 : 720, minQ = hero ? 0.56 : 0.5;
+          let tw = Math.min(it.w || 1100, c.bm.width), th, blob, q;
+          for (;;) {
+            th = Math.round(c.bm.height * tw / c.bm.width);
+            const cv = new OffscreenCanvas(tw, th); const x = cv.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c.bm, 0, 0, tw, th);
+            q = it.q || 0.74; blob = await cv.convertToBlob({ type: 'image/webp', quality: q });
+            while (blob.size > lim && q > minQ) { q = Math.round((q - 0.06) * 100) / 100; blob = await cv.convertToBlob({ type: 'image/webp', quality: q }); }
+            if (blob.size <= lim || tw <= minW) break;
+            tw = Math.max(minW, Math.round(tw * 0.86));
+          }
           const url = await upload(w, blob, slug + '-' + it.k.toLowerCase() + '-' + tw + '.webp', 'image/webp');
           map[it.k] = { url, w: tw, h: th, kb: Math.round(blob.size / 1024), cap: it.cap, page: c.page, artist: c.artist, lic: c.lic, licurl: c.licurl };
           if (!map.order.includes(it.k)) map.order.push(it.k);
@@ -127,18 +134,23 @@
       if (!/saved pub/.test(r)) throw 'save/publish: ' + r;
       return id + ' ' + r;
     },
-    // Re-encode a live page's hero lighter: same Commons file, new upload, URL swapped in the saved record (backed up).
-    async rehero(slug, id, q) {
-      const map = await get(slug + '-imgs'); const h = map && map.HERO; if (!h) throw 'no hero';
-      const file = decodeURIComponent(h.page.split('/File:')[1]).replace(/_/g, ' ');
-      const oldUrl = h.url; delete map.HERO; await put(slug + '-imgs', map);
-      try { await this.imgs(slug, [{ k: 'HERO', file, w: 1680, q: q || 0.58, cap: h.cap }]); }
-      catch (e) { map.HERO = h; await put(slug + '-imgs', map); throw e; }
-      const n = (await get(slug + '-imgs')).HERO;
+    // Re-encode a live page's photos under 100 kB: same Commons files, new uploads, URLs swapped in the saved record
+    // (abjRec backs the old record up first). keys: which photos (default: every one over 100 kB).
+    async relight(slug, id, keys) {
+      const map = await get(slug + '-imgs'); if (!map) throw 'no images for ' + slug;
+      keys = keys || map.order.filter(k => map[k] && map[k].kb > (k === 'HERO' ? 250 : 98));
+      if (!keys.length) return 'nothing over 100 kB';
+      const old = {}, list = [];
+      for (const k of keys) { const h = map[k]; old[k] = h; list.push({ k, file: decodeURIComponent(h.page.split('/File:')[1]).replace(/_/g, ' '), w: k === 'HERO' ? 1680 : 1100, q: k === 'HERO' ? 0.6 : 0.7, cap: h.cap }); delete map[k]; }
+      await put(slug + '-imgs', map);
+      try { await this.imgs(slug, list); }
+      catch (e) { const m2 = (await get(slug + '-imgs')) || map; for (const k of keys) if (!m2[k]) m2[k] = old[k]; await put(slug + '-imgs', m2); throw e; }
+      const nm = await get(slug + '-imgs'); const swaps = keys.map(k => [old[k].url, nm[k].url]);
       window.__devOnly = false; window.__r = [];
-      await abjRec(+id, old => old.includes(oldUrl) ? old.split(oldUrl).join(n.url) : null, slug + '-rehero-' + new Date().toISOString().slice(0, 10).replace(/-/g, ''));
-      return h.kb + 'k -> ' + n.kb + 'k ' + window.__r.join(';');
+      await abjRec(+id, code => { let c = code, n = 0; for (const [a, b] of swaps) if (c.includes(a)) { c = c.split(a).join(b); n++; } return n ? c : null; }, slug + '-relight-' + new Date().toISOString().slice(0, 10).replace(/-/g, ''));
+      return keys.map(k => k + ' ' + old[k].kb + '>' + nm[k].kb + 'k').join(' ') + ' | ' + window.__r.join(';');
     },
+    rehero(slug, id) { return this.relight(slug, id, ['HERO']); },
     async checkSettings(id) {
       td__showform__EditPageSettings(+id); let f = null;
       for (let i = 0; i < 30 && !f; i++) { await W(500); f = document.querySelector('#popup_pagesettings #formpageedit'); }
