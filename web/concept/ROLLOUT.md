@@ -3115,3 +3115,14 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
   home-type cards, 4-step band, booking, 6 FAQs. Commons photos (yaxley-*.webp on Tilda CDN): Dave Kelly, Tim Heaton,
   Richard Humphrey x2, Geographer; all CC BY-SA 2.0, credited. Image map saved in tilda.cc IndexedDB abj_towns/'yaxley-imgs'.
   Checked 1920 + 390: 1 H1, 0 broken, 0 visible repeats, JSON-LD valid, no sideways scroll, form renders.
+- 21 Dec evening, town pages going live in distance order (Ish: "go ahead with the rest and make them live and give me
+  the live links"). Pipeline: towns2/data/<slug>.json (facts from Wikipedia, checked per town) -> towns2/gen.py
+  (modules: hero full/split/frame, stats, map sketch, timeline, split story, mosaic/strip, tabs/cards homes,
+  bento/index services, route/band process, quote; each town its own mix, order and copy) -> towns2/towngo.js in the
+  Tilda projects tab: abjTW.imgs (Commons -> webp -> Tilda CDN, map in IndexedDB abj_towns) and abjTW.go (duplicate
+  live Whittlesey 491021303, settings incl. canonical + OG image, HEAD breadcrumb/twitter, record via abjRec, publish).
+  towns2/towncheck.js checks live pages (index, canonical, H1, JSON-LD, form, DEV links, repeats, broken, sitemap).
+  Live so far: yaxley 491101903, ramsey 491155703, holbeach 491158203, thrapston 491160503, long-sutton 491161503,
+  uppingham 491162303, raunds 491170403, higham-ferrers 491170903, rushden 491173603, downham-market 491176703,
+  burton-latimer 491180903. Fix: framed hero card class renamed tw-card (theme .card forced width 500px) on ramsey,
+  rushden, burton-latimer (backups ...-before-cardfix-20261221).
