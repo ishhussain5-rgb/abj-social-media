@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 node_modules/
 work/
+
+# Town page sources live on the web-towns branch (main must stay under jsDelivr 50 MB)
+web/concept/towns2/*.html
