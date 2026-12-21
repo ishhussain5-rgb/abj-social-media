@@ -119,7 +119,7 @@ CSS = r"""
 #kc .tw-hs figcaption{position:absolute;right:22px;bottom:20px;z-index:2;font:500 10.5px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 #kc .tw-hf{position:relative;min-height:clamp(640px,94svh,980px);overflow:hidden;background:#111;display:flex;align-items:flex-end}
 #kc .tw-hf:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,14,13,.5),rgba(8,14,13,0) 26%);pointer-events:none}
-#kc .tw-hf .card{position:relative;z-index:2;margin:0 0 clamp(36px,6vh,72px) var(--pad);width:min(660px,calc(100% - 2*var(--pad)));background:rgba(243,238,230,.96);color:var(--ink);padding:clamp(28px,3vw,48px)}
+#kc .tw-hf .tw-card{position:relative;z-index:2;margin:0 0 clamp(36px,6vh,72px) var(--pad);width:min(660px,calc(100% - 2*var(--pad)));background:rgba(243,238,230,.96);color:var(--ink);padding:clamp(28px,3vw,48px)}
 #kc .tw-hf h1{color:var(--ink);font-size:clamp(36px,3.4vw,56px);margin:16px 0 16px;max-width:none}
 #kc .tw-hf h1 em{color:var(--g2)}
 #kc .tw-hf p{color:var(--mut);font-size:clamp(15px,1.05vw,17px)}
@@ -268,7 +268,7 @@ CSS = r"""
 #kc .tw-hs .t{padding:28px var(--pad) 38px}#kc .tw-hs h1{font-size:35px;margin:14px 0}#kc .tw-hs p{font-size:15px}
 #kc .tw-hs .acts,#kc .tw-hf .acts{gap:16px;margin-top:20px}#kc .tw-hs .stamp{display:none}
 #kc .tw-hf{min-height:0;display:block;padding-top:42svh}#kc .tw-hf>img{height:52svh}
-#kc .tw-hf .card{margin:0;max-width:none;padding:26px var(--pad) 34px}#kc .tw-hf h1{font-size:34px;margin:12px 0}#kc .tw-hf .cap{bottom:auto;top:calc(42svh - 34px)}
+#kc .tw-hf .tw-card{margin:0;max-width:none;padding:26px var(--pad) 34px}#kc .tw-hf h1{font-size:34px;margin:12px 0}#kc .tw-hf .cap{bottom:auto;top:calc(42svh - 34px)}
 #kc .tw-sp .g,#kc .tw-sp.rev .g{grid-template-columns:1fr;min-height:0}#kc .tw-sp.rev figure{order:0}
 #kc .tw-sp figure{height:28vh;min-height:210px}#kc .tw-sp .t{padding:34px var(--pad) 40px}#kc .tw-sp h2{font-size:31px}
 #kc .tw-sp li{padding:10px 0;font-size:14px}#kc .tw-sp ul{margin-top:20px}
@@ -381,7 +381,7 @@ def hero(d):
         return ('<section class="tw-hs" aria-label="%s">\n <div class="t">\n  <span class="kick">%s</span>\n  <h1>%s</h1>\n  <p>%s</p>\n  %s\n  <div class="stamp">%s</div>\n </div>\n <figure><img src="{{HERO}}" alt="%s" fetchpriority="high"%s><figcaption>%s</figcaption></figure>\n</section>'
                 % (label, h['kicker'], h1(d), h['lead'], acts, st, h['alt'], (' style="object-position:%s"' % h['pos']) if h.get('pos') else '', h['cap']))
     # frame: photo with a cream card
-    return ('<section class="tw-hf" aria-label="%s">\n <img src="{{HERO}}" alt="%s" fetchpriority="high"%s>\n <div class="card">\n  <span class="kick">%s</span>\n  <h1>%s</h1>\n  <p>%s</p>\n  %s\n </div>\n <span class="cap">%s</span>\n</section>'
+    return ('<section class="tw-hf" aria-label="%s">\n <img src="{{HERO}}" alt="%s" fetchpriority="high"%s>\n <div class="tw-card">\n  <span class="kick">%s</span>\n  <h1>%s</h1>\n  <p>%s</p>\n  %s\n </div>\n <span class="cap">%s</span>\n</section>'
             % (label, h['alt'], (' style="object-position:%s"' % h['pos']) if h.get('pos') else '', h['kicker'], h1(d), h['lead'], acts.replace('class="lnk"', 'class="lnk" style="color:var(--ink)"'), h['cap']))
 
 def m_stats(d, m):
