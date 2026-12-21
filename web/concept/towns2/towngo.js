@@ -48,7 +48,9 @@
           const c = await commons(it.file);
           const tw = Math.min(it.w || 1100, c.bm.width), th = Math.round(c.bm.height * tw / c.bm.width);
           const cv = new OffscreenCanvas(tw, th); const x = cv.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c.bm, 0, 0, tw, th);
-          const blob = await cv.convertToBlob({ type: 'image/webp', quality: it.q || 0.74 });
+          let q = it.q || 0.74, blob = await cv.convertToBlob({ type: 'image/webp', quality: q });
+          const cap = it.k === 'HERO' ? 260 : 190; // kB: busy photos come out heavy, so step the quality down
+          while (blob.size / 1024 > cap && q > 0.44) { q = Math.round((q - 0.06) * 100) / 100; blob = await cv.convertToBlob({ type: 'image/webp', quality: q }); }
           const url = await upload(w, blob, slug + '-' + it.k.toLowerCase() + '-' + tw + '.webp', 'image/webp');
           map[it.k] = { url, w: tw, h: th, kb: Math.round(blob.size / 1024), cap: it.cap, page: c.page, artist: c.artist, lic: c.lic, licurl: c.licurl };
           if (!map.order.includes(it.k)) map.order.push(it.k);
@@ -124,6 +126,18 @@
       const r = window.__r.join(';');
       if (!/saved pub/.test(r)) throw 'save/publish: ' + r;
       return id + ' ' + r;
+    },
+    // Re-encode a live page's hero lighter: same Commons file, new upload, URL swapped in the saved record (backed up).
+    async rehero(slug, id, q) {
+      const map = await get(slug + '-imgs'); const h = map && map.HERO; if (!h) throw 'no hero';
+      const file = decodeURIComponent(h.page.split('/File:')[1]).replace(/_/g, ' ');
+      const oldUrl = h.url; delete map.HERO; await put(slug + '-imgs', map);
+      try { await this.imgs(slug, [{ k: 'HERO', file, w: 1680, q: q || 0.58, cap: h.cap }]); }
+      catch (e) { map.HERO = h; await put(slug + '-imgs', map); throw e; }
+      const n = (await get(slug + '-imgs')).HERO;
+      window.__devOnly = false; window.__r = [];
+      await abjRec(+id, old => old.includes(oldUrl) ? old.split(oldUrl).join(n.url) : null, slug + '-rehero-' + new Date().toISOString().slice(0, 10).replace(/-/g, ''));
+      return h.kb + 'k -> ' + n.kb + 'k ' + window.__r.join(';');
     },
     async checkSettings(id) {
       td__showform__EditPageSettings(+id); let f = null;
