@@ -43,9 +43,9 @@
   };
   window.abjSheet = async function (key, from, n) {
     const L = (window.__C[key] || []).slice(from, from + n);
-    document.body.innerHTML = '<div id=sh style="display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:4px;background:#fff;font:10px/1.2 sans-serif"></div>';
+    document.body.style.margin = 0; document.body.innerHTML = '<div id=sh style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:100vw;box-sizing:border-box;gap:4px;padding:4px;background:#fff;font:10px/1.2 sans-serif"></div>';
     const sh = document.getElementById('sh');
-    L.forEach((x, i) => { const d = document.createElement('div'); d.innerHTML = '<img src="' + x.th + '" style="width:100%;height:105px;object-fit:cover;display:block"><div style="height:13px;overflow:hidden;white-space:nowrap">' + (from + i) + ' ' + x.t.replace(/^File:/, '').replace(/</g, '') + '</div>'; sh.appendChild(d); });
+    L.forEach((x, i) => { const d = document.createElement('div'); d.innerHTML = '<img src="' + x.th + '" style="width:100%;height:92px;object-fit:cover;display:block"><div style="height:13px;overflow:hidden;white-space:nowrap">' + (from + i) + ' ' + x.t.replace(/^File:/, '').replace(/</g, '') + '</div>'; sh.appendChild(d); });
     window.scrollTo(0, 0);
     await Promise.all([...sh.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; setTimeout(r, 8000); })));
     return L.length;
