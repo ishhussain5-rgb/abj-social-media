@@ -3149,3 +3149,16 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
   Buxton, Stoke-on-Trent, Great Yarmouth, Lowestoft, Southwold, Southend-on-Sea, Dartford, Sevenoaks, Bromley, Croydon,
   Kingston upon Thames, Reading, Bracknell, Wokingham, Woking, Guildford. York (~101 mi) left out.
 - Re-heroes: Beverley (Eastgate), Leeds (landscape Town Hall), Bromley (lighter encode).
+
+### Status at end of 22 Dec 2026 (pause, carry on 23 Dec)
+- Live and checked (towncheck all OK): every town page except the 32 below. 100 went live on 22 Dec (Tilda 100/day limit hit 10:11).
+- Waiting (built, photos uploaded, sources on web-towns ddf4cc1747cf87fccb690ff8267380a40df11eeb): dudley, felixstowe, hull,
+  clacton-on-sea, wolverhampton, didcot, stafford, harwich, hoddesdon, goole, barnsley, beverley, pontefract, selby,
+  wakefield, leeds, buxton, stoke-on-trent, great-yarmouth, lowestoft, southwold, southend-on-sea, dartford, sevenoaks,
+  bromley, croydon, kingston-upon-thames, reading, bracknell, wokingham, woking, guildford.
+- Restart: Tilda projects tab in Chrome -> eval towngo.js + abjrec.js from main -> window.__runQ(list, 'ddf4cc1...')
+  with titles 'Fitted Kitchens, Wardrobes & Bedrooms <Name> | ABJ' and the standard description. It skips anything in
+  IndexedDB abj_towns 'live' (no duplicates) and waits 20 min on the 100/day error.
+- Then: towncheck the 32 in batches of 4 (laptop crashes under heavy load), send links, insert sitehealth/health_towns_1221.js
+  into checker 347729303 (backup first), run scans, fix heavy heroes (bromley ~282k, hull 365k, beverley 250k, reading 279k),
+  resubmit sitemap in Search Console, update llms.txt, Plaky weekly log.
