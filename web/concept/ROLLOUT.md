@@ -3162,3 +3162,12 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
 - Then: towncheck the 32 in batches of 4 (laptop crashes under heavy load), send links, insert sitehealth/health_towns_1221.js
   into checker 347729303 (backup first), run scans, fix heavy heroes (bromley ~282k, hull 365k, beverley 250k, reading 279k),
   resubmit sitemap in Search Console, update llms.txt, Plaky weekly log.
+- 22 Dec 11:00-12:00: abj-qb.js AREA 100 (web-media-x 72e6ba0f09bef57986e0f5a69520c4379d63dd86). abjRec tag area100-20261222
+  on 43 pages (39 with visible "80-mile"/"80 miles" + whittlesey base 491021303 + /pl /lt /ru): 80->100 in text, schema
+  FAQ and the mobile tooltip, abj-qb @8587228/@a7591a4 -> @72e6ba0f. Job left running in the Tilda tab (24/43 done, 0 errors,
+  at 11:52); verify by recrawl next session. The other ~220 pages still load abj-qb @8587228 (80-mile postcode message).
+- llms.txt / llms-full.txt: 100 miles + all ~230 town pages by county (repo eaf697f, Tilda saved; old text in
+  tilda.cc IndexedDB abj_svc_bak 'llms-before-20261222').
+- Site health checker 347729303: health_towns_1221.js inserted (tag towns-20261222), page loads with no console errors.
+  Ish ran the SEO scan himself at 11:54.
+- Not done (Ish's call): 50 live heroes over 240 kB (full-quality heroes kept since Nov); January Pinterest/TikTok prep.
