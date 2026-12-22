@@ -3,12 +3,12 @@
       Sends to web3forms with the same key and field names as the full booking form, so the site-wide
       fetch wrappers still record the lead (GA4 generate_lead, Meta) and hand it to ABJ Factory.
       The key comes from window.ABJ_QB.k, set in the page code (never stored in this public repo).
-   2. Postcode check: postcodes.io lookup + distance from the showroom (PE1 2AZ); 80-mile service area.
+   2. Postcode check: postcodes.io lookup + distance from the showroom (PE1 2AZ); 100-mile service area.
    3. Full booking page (#abj-booking-form): tick the room from the link's #hash, open "more details" when a
       hidden optional field has an error. */
 (function () {
   var C = window.ABJ_QB || {}, MAIL = 'info@abjkitchensandbedrooms.co.uk';
-  var HOME = [52.593308, -0.257169], AREA = 80;
+  var HOME = [52.593308, -0.257169], AREA = 100;
   var PC = /^\s*[A-PR-UWYZ][A-HK-Y]?\d[A-Z\d]?\s*\d[ABD-HJLNP-UW-Z]{2}\s*$/i;
   /* 14 Dec 2026: Polish, Lithuanian and Russian text for the quick forms on /pl, /lt and /ru (form data-lang).
      Emails to ABJ stay in English and say which language the customer used. */
