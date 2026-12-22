@@ -3140,3 +3140,12 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
   Olney, Newmarket, Mildenhall, Northampton, Brandon, Royston, Hunstanton, Swaffham, Bingham ... (batches continue).
 - Health checker additions drafted: sitehealth/health_towns_1221.js (town credits, name in title/H1/schema, breadcrumb,
   share image, form, town-vs-town similarity). To be inserted at the end of the rollout.
+
+## Town pages 81-100 miles (22 Dec 2026, Ish: "go ahead ... truly one of a kind")
+- Chrome restarted overnight and the go-live queue stopped; restarted from a fresh projects tab (towngo.js + abjrec.js,
+  queue in window.__runQ, skips slugs already in IndexedDB 'live', waits 20 min on Tilda's 100/day limit).
+- New: towns2/commonspick.js (Commons photo picker: abjCands, abjSheet, abjNames) replaces the lost in-tab helpers.
+- Built (data on main, sources on web-towns ddf4cc1): Goole, Barnsley, Beverley, Pontefract, Selby, Wakefield, Leeds,
+  Buxton, Stoke-on-Trent, Great Yarmouth, Lowestoft, Southwold, Southend-on-Sea, Dartford, Sevenoaks, Bromley, Croydon,
+  Kingston upon Thames, Reading, Bracknell, Wokingham, Woking, Guildford. York (~101 mi) left out.
+- Re-heroes: Beverley (Eastgate), Leeds (landscape Town Hall), Bromley (lighter encode).
