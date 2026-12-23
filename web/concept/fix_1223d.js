@@ -5,7 +5,7 @@
    (same place in the page, so load order is unchanged). Optional: csso-minify the inline styles that are left
    (restructure off, so rules are never merged or reordered). Needs abjrec.js. */
 (function () {
-  const REF = 'dda6374';
+  const REF = '9b3a758';
   const IDS = ['2bfcc52aca.css', 'd7b4fe9cf7.css', '76c987a096.css', '936df0c1b9.js', '90c9e0cb61.js', 'fab9015c28.css',
     '96afe67833.css', 'e3183c9d0a.css', '031cc3c4e4.css', '0a9281a89e.css', '335c3b0a45.css'];
   const base = 'https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@' + REF + '/web/shared/';
