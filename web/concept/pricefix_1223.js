@@ -31,6 +31,10 @@
     R('LED lighting from around £200, slatted panels from around £125\\.', () => 'LED lighting and slatted panels are optional extras.'),
     R('(LED lighting|Glass display doors|Slatted acoustic panels|Drawers):? from around £\\d[\\d,]*', (m, a) => a + ': optional extra'),
     R('From around £1,000(?![\\d,])', () => 'The simplest option'),
+    R('Compact from <b>£2,500</b>', () => 'Priced <b>after the visit</b>'),
+    R('Medium <b>£7,000(?:–|&ndash;|-)£9,500</b>', () => 'Itemised <b>quote</b>'),
+    R('From around <b>£1,000</b>', () => 'Priced <b>after the visit</b>'),
+    R(' ?Wardrobes start from around £1,400 and media walls from around £1,000\\.', () => ''),
   ];
   window.abjPriceRules = RULES;
   window.abjPriceApply = function (code) {
@@ -54,7 +58,7 @@
     }
     // 2 head code
     const hc = await post('/projects/get/getheadcode/', { comm: 'getheadcode', projectid: 6121364, pageid: pid, csrf: getCSRF() });
-    let head = null; try { const j = JSON.parse(hc); head = j.headcode != null ? j.headcode : (j.data && j.data.headcode); } catch (e) { head = null; }
+    let head = null; try { const j = JSON.parse(hc); head = (j.page && j.page.headcode) != null ? j.page.headcode : (j.headcode != null ? j.headcode : (j.data && j.data.headcode)); } catch (e) { head = null; }
     if (typeof head === 'string' && /(£|&pound;)\d/.test(head)) {
       const { c, n } = abjPriceApply(head);
       let c2 = c.replace(/(<meta name="twitter:description" content=")[^"]*(£|&pound;)[^"]*(")/, (m, a, _, z) => a + (settings && settings.descr ? settings.descr.replace(/"/g, '&quot;') : 'Free design visit, then an itemised quote.') + z);
