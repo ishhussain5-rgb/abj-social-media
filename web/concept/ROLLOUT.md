@@ -3271,3 +3271,11 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
 - WARNING: main is 57.5 MB, over jsDelivr's 50 MB package limit, so NEW commits on main can't be served by jsDelivr
   (older pinned commits such as premium-all @d39ab2a still work). Biggest: test/route_test.mp4 5.8 MB,
   towns2/repl_1223c*.json 5.7 MB (rewrite working files), media/2026-12/pinterest 6.2 MB. Ask Ish before removing anything.
+- 18:49 scan: 96/100 (2 items: 23 heroes, Large HTML 28). Since then:
+  - 7 heroes from the best-effort pass re-done with `soft` (full-width ones at 1200 px): Bedford 235>84, Kempston 192>81, Hitchin 142>63,
+    Barnet 98, Scunthorpe 85, Berkhamsted 88, Nuneaton 87 kB. All 23 listed heroes now under 100 kB.
+  - Large HTML: 29 pages slimmed (shared blocks) + c7893ea56d.js (homepage gallery/menu script, rebuilt exactly from mobile.html + small
+    edit list, SHA checked) on 15 pages; homepage and Budget Planner leftover inline CSS minified with csso (restructure off).
+    Whole-site re-measure: 0 pages over 300 kB (largest Budget Planner 288 kB). Homepage, Budget Planner, Gallery, Bespoke Kitchens:
+    every element's computed style identical at 1280 and 390 px (only fade-in timing noise).
+  - web-shared branch now @bd96df6 (12 files). Pages slimmed first point at @9b3a758; both commits stay on the branch, never delete it.
