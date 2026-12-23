@@ -3243,3 +3243,8 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
   @e4eb7e55 (all 38 files exist there). /areas-we-cover added to both llms files. Yaxley: index list thumbnails now
   360px Tilda copies (no repeated photo) + hub link; Long Sutton hub link. width/height added on HMO, Upholstery,
   Bespoke Kitchens (checked: no distortion).
+- 23 Dec ~17:15: scan-fix pass done on all 229 town pages + 70 others. Heroes (Ish: "whatever you recommend"):
+  herofix_1223.js re-made from Commons under 100 kB where possible, split heroes min 1000 px / q0.5, full/frame
+  heroes min 1200 px / q0.42 (checked Ramsey visually); a few detailed photos stay slightly over 100 kB at that floor.
+  Bedford + Kempston heroes (map URL differs from record) could not get under 100 kB at the floor, left as they were;
+  Whittlesey hero 177 -> 91 kB. Settings-changed pages re-published. Fresh scan started (Gentle) ~17:15.
