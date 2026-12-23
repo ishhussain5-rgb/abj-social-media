@@ -3258,3 +3258,16 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
 - Left as they are (already at the 1000 px floor, 116-181 kB): Yaxley, Holbeach, Long Sutton, Raunds, Brandon, Letchworth, Beeston,
   Stafford, Hull, Cannock, Walsall, Burton, Cheshunt, Solihull, Matlock, Sutton-in-Ashfield. Going lower would visibly soften them.
 - Large HTML (28 pages, Low) not touched: would need shared code moved out of the pages; ask Ish first.
+
+## 23 Dec 2026 (late): heading for 100
+- Last 16 heroes (Yaxley, Holbeach, Long Sutton, Raunds, Brandon, Letchworth, Beeston, Stafford, Hull, Cannock, Walsall, Burton,
+  Cheshunt, Solihull, Matlock, Sutton-in-Ashfield) now 73-98 kB at FULL width: abjShrink `soft` option (@ea4f601) adds a faint
+  0.5-0.9 px blur before WebP encoding (invisible once the browser scales the photo, cuts size far more than lower quality).
+- Large HTML: identical CSS/JS blocks repeated on many pages moved to shared files (fix_1223d.js `abjSlimPage(id)`).
+  Files: branch **web-shared** (orphan, tiny), web/shared/<sha10>.css|js, served from
+  cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@9b3a758/web/shared/. Each file is an exact copy of the live inline block
+  (SHA-256 checked in the browser before any page is changed). Same position in the page, so load order is unchanged.
+  Bespoke Kitchens 337>276 kB; computed styles of every element identical at 1280 and 390 px. 29 pages done.
+- WARNING: main is 57.5 MB, over jsDelivr's 50 MB package limit, so NEW commits on main can't be served by jsDelivr
+  (older pinned commits such as premium-all @d39ab2a still work). Biggest: test/route_test.mp4 5.8 MB,
+  towns2/repl_1223c*.json 5.7 MB (rewrite working files), media/2026-12/pinterest 6.2 MB. Ask Ish before removing anything.
