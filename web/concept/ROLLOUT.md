@@ -3248,3 +3248,13 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
   heroes min 1200 px / q0.42 (checked Ramsey visually); a few detailed photos stay slightly over 100 kB at that floor.
   Bedford + Kempston heroes (map URL differs from record) could not get under 100 kB at the floor, left as they were;
   Whittlesey hero 177 -> 91 kB. Settings-changed pages re-published. Fresh scan started (Gentle) ~17:15.
+
+## 23 Dec 2026 (evening): push past 90/100
+- Homepage (30601906): premium-all.js now uses the short hash @d39ab2a, like every other page (fixes "Older ABJ script").
+- fix_1223c.js `abjImgPass(id)` run on all 230 town pages + Whittlesey: images over 100 kB re-saved (heroes floor 1000 px / q0.4,
+  others 600 px / q0.45), width/height added where missing (17 on Whittlesey). 60 pages changed, none failed.
+- Second pass (abjShrink `best` option, @07fd4fa): heroes that could not reach 100 kB accepted if at least 35% smaller, full-width
+  heroes kept at 1200 px. Bedford 574>235 kB, Kempston 453>192, Hitchin 245>142, Barnet, Scunthorpe, Berkhamsted, Nuneaton ~105-118.
+- Left as they are (already at the 1000 px floor, 116-181 kB): Yaxley, Holbeach, Long Sutton, Raunds, Brandon, Letchworth, Beeston,
+  Stafford, Hull, Cannock, Walsall, Burton, Cheshunt, Solihull, Matlock, Sutton-in-Ashfield. Going lower would visibly soften them.
+- Large HTML (28 pages, Low) not touched: would need shared code moved out of the pages; ask Ish first.
