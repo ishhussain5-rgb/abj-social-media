@@ -19,7 +19,7 @@
     // split heroes sit in half the screen: 1000 px is plenty; full-width heroes keep 1280 px and may go to q0.42
     let variant = 'full';
     try { variant = (await (await fetch('https://raw.githubusercontent.com/ishhussain5-rgb/abj-social-media/main/web/concept/towns2/data/' + slug + '.json?nc=' + Date.now())).json()).hero.variant; } catch (e) {}
-    window.__hmw = variant === 'split' ? 1000 : 1280; window.__hmq = variant === 'split' ? 0.5 : 0.42;
+    window.__hmw = variant === 'split' ? 1000 : 1200; window.__hmq = variant === 'split' ? 0.5 : 0.42;
     delete map.HERO; await abjTW.put(slug + '-imgs', map);
     try {
       await T.imgs(slug, [{ k: 'HERO', file: decodeURIComponent(old.page.split('/File:')[1]).replace(/_/g, ' '), w: Math.min(1600, old.w || 1600), q: 0.62, cap: old.cap }]);
