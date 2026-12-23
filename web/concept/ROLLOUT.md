@@ -3213,3 +3213,12 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
   wording) rewrote those per town into data/*.json (route module now has m['steps']; gen.py uses it) and wrote
   repl_1223.json (old -> new HTML per page). Local re-check with the checker's own rule (5-word shingles over the local
   selectors, flag > 35%): 136 -> 0 flagged, highest pair 30%. Live records updated with uwWorker (abj_towns 'uw__done').
+- 23 Dec ~14:30: Ish: "every page has to be unique and cannot have any repeated sentences". Pass 3 `towns2/localise.py`
+  (+ `residual()`): every sentence shared between the 228 data pages rewritten per town (town/village/distance in each),
+  FAQs paired Q/A pools, duplicate "Is X too far" FAQ dropped. `diff3.py` turns old/new HTML into live pairs
+  (repl_1223c.json; repl_1223c_pre2.json for pages pass 2 hadn't reached). All 228 applied, every pair found.
+  19 older pages (original 17 + Whittlesey + Yaxley): `oldfix_1223.js` hand-written town versions of the 47 shared
+  sentences. Ish: "take the prices out" -> the £2,500 / £7,000-£9,500 (and Oakham wardrobes/media wall) guides removed
+  from all 18 older location pages. Kolforn credit blob (licence text + email) trimmed on Fakenham/Norwich/Great Yarmouth.
+  Live re-check of all 247 town pages: 0 repeated sentences (only the "(CC BY-SA 4.0)." licence label in credits).
+  Prices still elsewhere (not asked): homepage FAQ, /bespoke-kitchens meta description, cost guide pages, site chat answers.
