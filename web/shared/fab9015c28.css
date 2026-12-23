@@ -1,0 +1,100 @@
+/* Computers, tablets and phones. Every link stays; only the short brand blurb is hidden.
+   Works with both footer versions (.mf columns and the homepage's .acc columns).
+   Undo: delete from the ABJ FOOTFIT marker to /ABJ FOOTFIT and publish. */
+@media (min-width:1025px){
+/* v2 (19 Nov, Ish: "squished" - wanted the look he got at 90% zoom): text about 10% smaller, more air between
+   columns and rows, social links under the logo instead of crowding the top row */
+#kc .ft{padding-top:28px!important;padding-bottom:14px!important}
+#kc .ft .ft-top{padding-bottom:20px!important;align-items:center}
+#kc .ft .ft-top h2{font-size:clamp(26px,2vw,32px)!important;margin:0!important}
+#kc .ft .ft-top .acts{margin-left:auto!important}
+/* middle (19 Nov v3, Ish: the two-column Rooms/More lists "looked crap"): Rooms, More and ABJ as three neat lines
+   like the towns row - gold label, links in one row, fine divider between lines; brand left, Visit right */
+#kc .ft .ft-g{grid-template-columns:minmax(222px,232px) minmax(0,1fr) max-content!important;grid-template-rows:repeat(3,auto);column-gap:clamp(32px,3.2vw,60px)!important;row-gap:0!important;padding-top:22px!important;padding-bottom:18px!important;align-items:start}
+#kc .ft .ft-g>.ft-b{grid-column:1;grid-row:1/4}
+#kc .ft .ft-g>.ft-v{grid-column:3;grid-row:1/4}
+#kc .ft .ft-g>:not(.ft-b):not(.ft-v){grid-column:2;display:flex!important;align-items:baseline;gap:0 20px;padding:13px 0!important;margin:0!important;border-bottom:1px solid rgba(243,238,230,.09)}
+#kc .ft .ft-g>:nth-child(2){grid-row:1;padding-top:0!important}
+#kc .ft .ft-g>:nth-child(3){grid-row:2}
+#kc .ft .ft-g>:nth-child(4){grid-row:3;border-bottom:0!important}
+#kc .ft .ft-g>:not(.ft-b):not(.ft-v)>:first-child{flex:0 0 58px;margin:0!important;font-size:10px!important}
+#kc .ft .ft-g>:not(.ft-b):not(.ft-v)>:first-child::after,#kc .ft .ft-g>:not(.ft-b):not(.ft-v)>:first-child::before{display:none!important}
+#kc .ft .ft-g>:not(.ft-b):not(.ft-v) ul{display:flex!important;flex-wrap:wrap;gap:8px 17px!important;margin:0!important;padding:0!important;list-style:none;max-height:none!important;overflow:visible!important}
+#kc .ft .ft-g>:not(.ft-b):not(.ft-v) li{margin:0!important;padding:0!important}
+#kc .ft .ft-g>:not(.ft-b) li a{font-size:12.5px!important;line-height:1.4!important;white-space:nowrap;opacity:.9}
+#kc .ft .ft-v>:first-child{margin-bottom:14px!important;font-size:10px!important}
+#kc .ft .ft-b>p{display:none!important}
+#kc .ft .ft-b .lg b{white-space:nowrap}
+#kc .ft .ft-b .rt{font-size:9.5px!important;letter-spacing:.12em!important}
+#kc .ft .ft-b .ft-s{display:grid!important;grid-template-columns:repeat(6,31px);gap:7px!important;margin:20px 0 0!important;padding:0!important;border:0!important}
+#kc .ft .ft-b .ft-s a.ff-ic{width:31px;height:31px}
+#kc .ft .ft-b .ft-s a.ff-ic svg{width:15px;height:15px}
+#kc .ft .ft-v,#kc .ft .ft-v address{font-size:12px!important;line-height:1.75!important}
+#kc .ft .ft-v address{margin:0!important}
+#kc .ft .ft-v address a{white-space:nowrap}
+#kc .ft .ft-v .lnk{margin-top:10px!important;font-size:10px!important}
+#kc .ft .ft-ar{display:flex!important;align-items:baseline;gap:24px;padding-top:14px!important;padding-bottom:14px!important;border-top:1px solid rgba(243,238,230,.08)}
+#kc .ft .ft-ar>:first-child{margin:0!important;flex:0 0 auto;white-space:nowrap;font-size:10px!important}
+#kc .ft .ft-ar .ft-a{flex:1 1 auto;display:flex!important;flex-wrap:wrap;gap:6px 14px!important}
+#kc .ft .ft-ar .ft-a a{font-size:11.5px!important;opacity:.85}
+#kc .ft .ft-l{padding-top:14px!important;margin-top:0!important;border-top:1px solid rgba(243,238,230,.12)}
+#kc .ft .ft-l span,#kc .ft .ft-l nav a{font-size:11.5px!important;line-height:1.6!important}
+}
+/* laptops: slightly smaller; a long line of links wraps under itself, still lined up after its label */
+@media (min-width:1025px) and (max-width:1439px){
+#kc .ft .ft-g{grid-template-columns:minmax(160px,190px) minmax(0,1fr) max-content!important;column-gap:32px!important}
+#kc .ft .ft-g>:not(.ft-b):not(.ft-v){gap:0 18px}
+#kc .ft .ft-g>:not(.ft-b):not(.ft-v) ul{gap:7px 18px!important}
+#kc .ft .ft-g>:not(.ft-b) li a{font-size:12px!important}
+#kc .ft .ft-b .ft-s{grid-template-columns:repeat(3,34px);gap:8px!important}
+#kc .ft .ft-b .ft-s a.ff-ic{width:34px;height:34px}
+}
+/* tablets 761-1024px: brand row on top, then four link columns side by side */
+@media (min-width:761px) and (max-width:1024px){
+#kc .ft{padding-top:28px!important;padding-bottom:12px!important}
+#kc .ft .ft-top{padding-bottom:16px!important}
+#kc .ft .ft-g{grid-template-columns:repeat(4,minmax(0,1fr))!important;column-gap:20px!important;row-gap:18px!important;padding-top:18px!important;padding-bottom:12px!important;align-items:start}
+#kc .ft .ft-b{grid-column:1/-1!important;display:flex!important;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+#kc .ft .ft-b>p{display:none!important}
+#kc .ft .ft-b .rt{margin:0!important}
+#kc .ft .ft-g>:not(.ft-b)>:first-child{margin-bottom:10px!important}
+#kc .ft .ft-g>:not(.ft-b) ul{display:grid!important;grid-template-columns:minmax(0,1fr)!important;row-gap:4px!important}
+#kc .ft .ft-g>:not(.ft-b) li a{font-size:13px!important}
+#kc .ft .ft-v,#kc .ft .ft-v address{font-size:12.5px!important;line-height:1.55!important}
+#kc .ft .ft-v address{margin:0!important}
+#kc .ft .ft-ar{display:flex!important;align-items:baseline;gap:18px;padding-top:4px!important;padding-bottom:8px!important}
+#kc .ft .ft-ar>:first-child{margin:0!important;flex:0 0 auto;white-space:nowrap}
+#kc .ft .ft-ar .ft-a{flex:1 1 auto;display:flex!important;flex-wrap:wrap;gap:6px 11px!important}
+#kc .ft .ft-ar .ft-a a{font-size:12px!important}
+#kc .ft .ft-s{padding-top:10px!important;padding-bottom:10px!important}
+#kc .ft .ft-l{padding-top:10px!important;margin-top:0!important}
+}
+/* phones: brand blurb hidden, social links on one line */
+@media (max-width:760px){
+#kc .ft .ft-b>p{display:none!important}
+#kc .ft .ft-ar{padding-bottom:12px!important}
+#kc .ft .ft-s{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start;gap:10px!important;padding-top:10px!important}
+#kc .ft .ft-s a.ff-ic{width:44px;height:44px}
+#kc .ft .ft-s a.ff-ic svg{width:20px;height:20px}
+}
+/* social logo icons (all screen sizes); the platform name stays in the link for screen readers and search engines */
+#kc .ft .ft-s{align-items:center}
+#kc .ft .ft-s a.ff-ic{display:inline-flex!important;align-items:center;justify-content:center;width:40px;height:40px;padding:0!important;margin:0!important;border:0!important;background:none!important;color:var(--lin,#F3EEE6)!important;opacity:.78;transition:opacity .2s,color .2s;font-size:0!important;letter-spacing:0!important}
+#kc .ft .ft-s a.ff-ic::before,#kc .ft .ft-s a.ff-ic::after{display:none!important}
+#kc .ft .ft-s a.ff-ic:hover,#kc .ft .ft-s a.ff-ic:focus-visible{opacity:1;color:var(--go,#C9A96E)!important}
+#kc .ft .ft-s a.ff-ic svg{width:18px;height:18px;display:block}
+#kc .ft .ft-s .ff-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* finish (all screen sizes): soft gold glow, gold hairline on top, gold italic last word in the heading,
+   social logos in fine circles that fill gold on hover, gold underline on link hover */
+#kc .ft{position:relative;background-image:radial-gradient(1100px 420px at 8% -12%,rgba(201,169,110,.11),transparent 62%),radial-gradient(900px 340px at 100% 115%,rgba(159,211,174,.05),transparent 60%)!important}
+#kc .ft::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent 0,rgba(201,169,110,.65) 50%,transparent 100%);pointer-events:none}
+#kc .ft .ft-top h2 .ff-em{font-style:italic;color:var(--go,#C9A96E)}
+#kc .ft .ft-s a.ff-ic{border:1px solid rgba(243,238,230,.22)!important;border-radius:50%;opacity:.9}
+#kc .ft .ft-s a.ff-ic:hover,#kc .ft .ft-s a.ff-ic:focus-visible{background:var(--go,#C9A96E)!important;border-color:var(--go,#C9A96E)!important;color:#0E1B1A!important;opacity:1}
+#kc .ft .ft-g li a,#kc .ft .ft-a a,#kc .ft .ft-l nav a{background:linear-gradient(var(--go,#C9A96E),var(--go,#C9A96E)) 0 100%/0 1px no-repeat;transition:background-size .35s ease,color .2s}
+#kc .ft .ft-g li a:hover,#kc .ft .ft-a a:hover,#kc .ft .ft-l nav a:hover{background-size:100% 1px;color:var(--go,#C9A96E)!important;opacity:1}
+@media (min-width:1025px){
+#kc .ft .ft-b .lg{display:inline-flex}
+#kc .ft .ft-l span{opacity:.6}
+#kc .ft .ft-l nav a{opacity:.75}
+}
