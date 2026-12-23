@@ -475,10 +475,14 @@ def m_make(d, m, used):
 def m_process(d, m):
     vil = d.get('villages', [])
     if m['type'] == 'route':
-        steps = [('Step 1', 'Design visit', 'We come to your %s home, measure up and talk through how you use the room. Free, with no obligation.' % d['name']),
-                 ('Step 2', '3D design &amp; quote', 'See the room in 3D before anything is made, with a quote that lists every cabinet, door and fitting.'),
-                 ('4&ndash;6 weeks', 'Made in Peterborough', 'Every piece is built to your measurements in our Brassey Close workshop.'),
-                 ('1&ndash;2 weeks', 'Fitted by our team', 'Our own fitters install it, backed by our 12-month guarantee.')]
+        st = m.get('steps') or ['We come to your %s home, measure up and talk through how you use the room. Free, with no obligation.' % d['name'],
+                                'See the room in 3D before anything is made, with a quote that lists every cabinet, door and fitting.',
+                                'Every piece is built to your measurements in our Brassey Close workshop.',
+                                'Our own fitters install it, backed by our 12-month guarantee.']
+        steps = [('Step 1', 'Design visit', st[0]),
+                 ('Step 2', '3D design &amp; quote', st[1]),
+                 ('4&ndash;6 weeks', 'Made in Peterborough', st[2]),
+                 ('1&ndash;2 weeks', 'Fitted by our team', st[3])]
         line = ''.join('<div><i>%s</i><h3>%s</h3><p>%s</p></div>' % s for s in steps)
         foot = '<div class="tw-foot rv"><div class="tw-vill"><b>Places around %s we cover</b><ul>%s</ul></div><div class="tw-tip"><b>%s</b><p>%s</p></div></div>' % (
             d['name'], ''.join('<li>%s</li>' % v for v in vil), m['tip'][0], m['tip'][1]) if vil else ''
