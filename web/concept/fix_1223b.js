@@ -41,7 +41,7 @@
       if (blob.size <= lim || tw <= minW) break;
       tw = Math.max(minW, Math.round(tw * 0.9));
     }
-    if (blob.size > 100 * 1024) { map[k] = { url, kb: Math.round(blob.size / 1024), failed: 1 }; await abjTW.put('shrink-map', map); return map[k]; }
+    if (blob.size > 100 * 1024 && !(o.best && blob.size < src.size * o.best)) { map[k] = { url, kb: Math.round(blob.size / 1024), failed: 1 }; await abjTW.put('shrink-map', map); return map[k]; }
     const name = (url.split('/').pop().split('?')[0].replace(/\.(webp|jpe?g|png)$/i, '')).slice(0, 60) + '-s' + tw + '.webp';
     const nu = await upload(blob, name);
     map[k] = { url: nu, w: tw, h: th, kb: Math.round(blob.size / 1024), q, from: Math.round(src.size / 1024) };
