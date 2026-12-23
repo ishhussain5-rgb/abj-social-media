@@ -68,7 +68,7 @@
     }
     // 3 record
     const byUrl = {}; if (map) for (const k of Object.keys(map)) { const v = map[k]; if (v && v.url && v.w) byUrl[v.url] = [v.w, v.h]; }
-    const code0 = await abjCode(+id); const srcs = [...new Set([...(code0 || '').matchAll(/<img[^>]*?\ssrc="([^"]+)"/g)].map(x => x[1]))];
+    const cobj = await abjCode(+id) || {}; const code0 = Object.keys(cobj).filter(k => k !== '_title').map(k => String(cobj[k])).join('\n'); const srcs = [...new Set([...code0.matchAll(/<img[^>]*?\ssrc="([^"]+)"/g)].map(x => x[1]))];
     for (const s of srcs) { let u = s; for (const [a, b] of swaps) if (u === a) u = b; if (!byUrl[u] && /^https?:/.test(u)) await getDims(u); }
     const tf = code => {
       let c = code, ch = 0;
