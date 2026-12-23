@@ -3207,3 +3207,9 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
 - 23 Dec ~12:15: townfix finished on all 229 live-map town pages (two workers, tfWorker with IndexedDB claims 'tfclaim-<slug>';
   wallingford, chipping-norton, west-bridgford retried OK). Hub link added to the 13 pages fixed before hublink existed.
   Live check: all 300 sitemap URLs carry /areas-we-cover. Health scan started (Gentle, whole site) for Ish to read.
+- 23 Dec ~12:40: "Town pages too alike" fix. Cause: the four fixed "How it works" steps (.tw-rt p) plus the hero lead's
+  closing sentence and the route text's "as the crow flies ... We plan design visits..." wording were identical on all
+  141 route-module pages. `towns2/vary.py` (run once, uses a similarity matrix so already-alike pages get different
+  wording) rewrote those per town into data/*.json (route module now has m['steps']; gen.py uses it) and wrote
+  repl_1223.json (old -> new HTML per page). Local re-check with the checker's own rule (5-word shingles over the local
+  selectors, flag > 35%): 136 -> 0 flagged, highest pair 30%. Live records updated with uwWorker (abj_towns 'uw__done').
