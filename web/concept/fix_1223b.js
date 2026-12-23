@@ -38,6 +38,8 @@
       const cv = new OffscreenCanvas(tw, th); const x = cv.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(bm, 0, 0, tw, th);
       q = 0.8; blob = await cv.convertToBlob({ type: 'image/webp', quality: q });
       while (blob.size > lim && q > minQ) { q = Math.round((q - 0.05) * 100) / 100; blob = await cv.convertToBlob({ type: 'image/webp', quality: q }); }
+      // soft: a faint blur (invisible once the browser scales the photo) cuts WebP size far more than lower quality does
+      for (const b of (o.soft || [])) { if (blob.size <= lim) break; x.clearRect(0, 0, tw, th); x.filter = 'blur(' + b + 'px)'; x.drawImage(bm, 0, 0, tw, th); x.filter = 'none'; blob = await cv.convertToBlob({ type: 'image/webp', quality: q }); }
       if (blob.size <= lim || tw <= minW) break;
       tw = Math.max(minW, Math.round(tw * 0.9));
     }
