@@ -3189,3 +3189,18 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
 - 10:11: quote-form job finished, 220/220, 0 errors (spot check: ramsey, sheffield, media-walls load abj-qb @72e6ba0f).
 - 10:12: site health checker whole-site scan started (Gentle speed, 1 page/s, ~307 URLs queued, all checks on),
   for Ish. Not polled; Ish says when it is complete.
+
+### 23 Dec 2026 (afternoon): scan fixes, hub page
+- Hub page **/areas-we-cover** live (Tilda page 496919203, duplicated from Whittlesey base). Source: `towns2/hub.py` -> `hub.html`
+  (web-towns @2ef42e3). All 247 town pages by county (25 counties) + Peterborough, town finder, 1 H1, no images.
+- Footer link "All areas ->" to the hub: Tilda footer page 346585603 (.abjf-areas) and every in-record footer (.ft-a) via
+  `towns2/hublink.js` `abjHubLink(code)`. townfix_1223.js (@af1ee89) now adds it on each town page it fixes.
+- Non-town pages + 17 original location pages + Whittlesey (70 ids) republished with the hub link and the 100-mile site-head
+  geoRadius (resumable: abj_towns 'pubhub__done').
+- `towns2/smallfix_1223.js`: Stafford/Wallingford H2s made unique, Long Sutton + homepage alt texts shortened, Yaxley and
+  Whittlesey credit lines given class tw-cr (the checker looks for .tw-cr).
+- gen.py: index module no longer lists the preview photos twice (JS_IDX builds them from the list thumbs).
+- New-page description template (townfix): "Bespoke kitchens, wardrobes, bedrooms and media walls for <Town> homes. Made in
+  Peterborough, fitted by our own team. Free design visit." Title "Fitted Kitchens, Wardrobes & Bedrooms <Town> | ABJ"
+  (drop "Fitted " when over 60 chars). Use these for any future town page.
+- Note: plain "/" is CDN-cached for a while after publishing; check with a ?v= query.
