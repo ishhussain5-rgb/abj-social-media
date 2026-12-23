@@ -24,7 +24,7 @@
 #kc .tw-hs figcaption{position:absolute;right:22px;bottom:20px;z-index:2;font:500 10.5px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 #kc .tw-hf{position:relative;min-height:clamp(640px,94svh,980px);overflow:hidden;background:#111;display:flex;align-items:flex-end}
 #kc .tw-hf:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,14,13,.5),rgba(8,14,13,0) 26%);pointer-events:none}
-#kc .tw-hf .card{position:relative;z-index:2;margin:0 0 clamp(36px,6vh,72px) var(--pad);width:min(660px,calc(100% - 2*var(--pad)));background:rgba(243,238,230,.96);color:var(--ink);padding:clamp(28px,3vw,48px)}
+#kc .tw-hf .tw-card{position:relative;z-index:2;margin:0 0 clamp(36px,6vh,72px) var(--pad);width:min(660px,calc(100% - 2*var(--pad)));background:rgba(243,238,230,.96);color:var(--ink);padding:clamp(28px,3vw,48px)}
 #kc .tw-hf h1{color:var(--ink);font-size:clamp(36px,3.4vw,56px);margin:16px 0 16px;max-width:none}
 #kc .tw-hf h1 em{color:var(--g2)}
 #kc .tw-hf p{color:var(--mut);font-size:clamp(15px,1.05vw,17px)}
@@ -81,6 +81,7 @@
 #kc .tw-mos.m4 figure:nth-child(4){grid-column:10/13;grid-row:2/3}
 #kc .tw-strip{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(12px,1.4vw,22px);margin-top:clamp(28px,3vw,44px)}
 #kc .tw-strip figure{height:clamp(260px,38vh,400px)}
+#kc .tw-strip.s2{grid-template-columns:1fr 1fr}
 #kc .tw-mos img,#kc .tw-strip img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 #kc .tw-mos figure:hover img,#kc .tw-strip figure:hover img{transform:scale(1.04)}
 #kc .tw-mos figure:after,#kc .tw-strip figure:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,14,13,.78) 0%,rgba(8,14,13,.25) 42%,rgba(8,14,13,0) 62%);pointer-events:none}
@@ -173,7 +174,7 @@
 #kc .tw-hs .t{padding:28px var(--pad) 38px}#kc .tw-hs h1{font-size:35px;margin:14px 0}#kc .tw-hs p{font-size:15px}
 #kc .tw-hs .acts,#kc .tw-hf .acts{gap:16px;margin-top:20px}#kc .tw-hs .stamp{display:none}
 #kc .tw-hf{min-height:0;display:block;padding-top:42svh}#kc .tw-hf>img{height:52svh}
-#kc .tw-hf .card{margin:0;max-width:none;padding:26px var(--pad) 34px}#kc .tw-hf h1{font-size:34px;margin:12px 0}#kc .tw-hf .cap{bottom:auto;top:calc(42svh - 34px)}
+#kc .tw-hf .tw-card{margin:0;max-width:none;padding:26px var(--pad) 34px}#kc .tw-hf h1{font-size:34px;margin:12px 0}#kc .tw-hf .cap{bottom:auto;top:calc(42svh - 34px)}
 #kc .tw-sp .g,#kc .tw-sp.rev .g{grid-template-columns:1fr;min-height:0}#kc .tw-sp.rev figure{order:0}
 #kc .tw-sp figure{height:28vh;min-height:210px}#kc .tw-sp .t{padding:34px var(--pad) 40px}#kc .tw-sp h2{font-size:31px}
 #kc .tw-sp li{padding:10px 0;font-size:14px}#kc .tw-sp ul{margin-top:20px}
@@ -205,7 +206,7 @@
  <div class="t">
   <span class="kick">Raunds &middot; NN9 &middot; Nene Valley</span>
   <h1>Fitted kitchens, wardrobes &amp; bedrooms in <em>Raunds</em></h1>
-  <p>Bespoke kitchens, wardrobes, bedrooms and media walls for Raunds homes, from the old shoe-town terraces to the newer roads on the edge of town. Designed at your home, made in our Peterborough workshop and fitted by our own team.</p>
+  <p>Bespoke kitchens, wardrobes, bedrooms and media walls for Raunds homes, from the old shoe-town terraces to the newer roads on the edge of town. Planned with you at home, then built and fitted by ABJ.</p>
   <div class="acts"><a class="bt" href="/bookingform">Book a free design visit</a><a class="lnk" href="tel:+441733686767">Call 01733 686767</a></div>
   <div class="stamp"><div><b>Free</b>3D design visit</div><div><b>4&ndash;6 wks</b>to make</div><div><b>12 mo</b>guarantee</div></div>
  </div>
@@ -240,8 +241,8 @@
 </div></section>
 
 <section class="tw-rt" aria-label="How it works"><div class="w">
- <div class="sh rv"><div><span class="kick">Peterborough to Raunds</span><h2>Down the Nene valley to your door</h2></div><p>Raunds is about 21 miles from Brassey Close as the crow flies, just off the A45. We plan design visits and fitting days so nothing is rushed.</p></div>
- <div class="tw-line rv"><div><i>Step 1</i><h3>Design visit</h3><p>We come to your Raunds home, measure up and talk through how you use the room. Free, with no obligation.</p></div><div><i>Step 2</i><h3>3D design &amp; quote</h3><p>See the room in 3D before anything is made, with a quote that lists every cabinet, door and fitting.</p></div><div><i>4&ndash;6 weeks</i><h3>Made in Peterborough</h3><p>Every piece is built to your measurements in our Brassey Close workshop.</p></div><div><i>1&ndash;2 weeks</i><h3>Fitted by our team</h3><p>Our own fitters install it, backed by our 12-month guarantee.</p></div></div>
+ <div class="sh rv"><div><span class="kick">Peterborough to Raunds</span><h2>Down the Nene valley to your door</h2></div><p>As the crow flies, our Brassey Close workshop is about 21 miles from Raunds, just off the A45. We plan whole days for the visit and the fitting, so there&rsquo;s time to do it right.</p></div>
+ <div class="tw-line rv"><div><i>Step 1</i><h3>Design visit</h3><p>Our surveyor drives over to Raunds, measures every alcove and recess, and talks you through door styles and finishes. Free of charge.</p></div><div><i>Step 2</i><h3>3D design &amp; quote</h3><p>Back at Brassey Close the designers build your room in 3D and work out the real cost, fitting and all.</p></div><div><i>4&ndash;6 weeks</i><h3>Made in Peterborough</h3><p>Every piece is cut and built to your measurements in our Peterborough workshop, about 21 miles from Raunds.</p></div><div><i>1&ndash;2 weeks</i><h3>Fitted by our team</h3><p>Your fitting is done by ABJ&rsquo;s own installers and covered by our 12-month guarantee.</p></div></div>
  <div class="tw-foot rv"><div class="tw-vill"><b>Places around Raunds we cover</b><ul><li>Stanwick</li><li>Ringstead</li><li>Hargrave</li><li>Chelveston</li><li>Keyston</li></ul></div><div class="tw-tip"><b>Festival weekend in May?</b><p>Tell us the dates that matter and we&rsquo;ll book fitting days around them.</p></div></div>
 </div></section>
 
