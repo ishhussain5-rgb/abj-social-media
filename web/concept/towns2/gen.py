@@ -299,7 +299,7 @@ CSS = r"""
 """
 
 JS_TABS = "<script>(function(){var T=document.querySelectorAll('#kc .tw-tabs [role=tab]');if(!T.length)return;function sel(b,f){T.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1;var p=document.getElementById(x.getAttribute('aria-controls'));if(p)p.hidden=!on;if(on&&p)p.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})});if(f)b.focus()}T.forEach(function(b,i){b.addEventListener('click',function(){sel(b)});b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){e.preventDefault();sel(T[(i+k+T.length)%T.length],1)}})})})();</script>"
-JS_IDX = "<script>(function(){var A=document.querySelectorAll('#kc .tw-idx a'),P=document.querySelectorAll('#kc .tw-pv img');if(!A.length||!P.length)return;function on(i){A.forEach(function(a,j){a.classList.toggle('on',j===i)});P.forEach(function(p,j){p.classList.toggle('on',j===i);if(j===i&&p.loading==='lazy')p.loading='eager'})}A.forEach(function(a,i){a.addEventListener('mouseenter',function(){on(i)});a.addEventListener('focus',function(){on(i)})});on(0)})();</script>"
+JS_IDX = "<script>(function(){var A=document.querySelectorAll('#kc .tw-idx a'),F=document.querySelector('#kc .tw-pv');if(F&&!F.querySelector('img'))A.forEach(function(a,i){var m=a.querySelector('img');if(m){var p=document.createElement('img');p.alt='';p.loading='lazy';p.src=m.getAttribute('src');if(!i)p.className='on';F.appendChild(p)}});var P=document.querySelectorAll('#kc .tw-pv img');if(!A.length||!P.length)return;function on(i){A.forEach(function(a,j){a.classList.toggle('on',j===i)});P.forEach(function(p,j){p.classList.toggle('on',j===i);if(j===i&&p.loading==='lazy')p.loading='eager'})}A.forEach(function(a,i){a.addEventListener('mouseenter',function(){on(i)});a.addEventListener('focus',function(){on(i)})});on(0)})();</script>"
 
 def e(s):
     return s  # copy in data files is already HTML-safe (entities)
@@ -468,7 +468,7 @@ def m_make(d, m, used):
         return ('<section class="tw-mk" aria-label="What we make"><div class="w">\n <div class="sh rv"><div><span class="kick">Made in Peterborough</span><h2 style="margin-top:16px">%s</h2></div><p>%s</p></div>\n <div class="tw-bento%s rv">%s</div>\n <p class="tw-also rv">We also make %s, <a href="/bespoke-hallways">hallways</a> and <a href="/bespoke-decors-peterborough">wall panelling</a>.</p>\n</div></section>'
                 % (m['title'], m['text'], ' r' if m.get('rev') else '', tiles, al))
     lis = ''.join('<li><a href="%s" data-i="%d"><img loading="lazy" src="%s" alt=""><i>%02d</i><b>%s</b><span>%s</span></a></li>' % (SERV[r][0], i, src(a[0]), i + 1, SERV[r][1], SERV[r][2][v]) for i, (r, a) in enumerate(picks))
-    pv = ''.join('<img%s loading="lazy" src="%s" alt="">' % (' class="on"' if i == 0 else '', src(a[0])) for i, (r, a) in enumerate(picks))
+    pv = ''  # 23 Dec 2026: preview imgs are built in the browser from the list thumbs (JS_IDX), so no photo is listed twice
     return ('<section class="tw-ix tw-mk" aria-label="What we make" style="background:var(--lin2)"><div class="w g">\n <div class="rv">\n  <span class="kick">Made in Peterborough</span>\n  <h2>%s</h2>\n  <ul class="tw-idx">%s</ul>\n </div>\n <figure class="tw-pv rv" aria-hidden="true">%s</figure>\n</div></section>'
             % (m['title'], lis, pv))
 
