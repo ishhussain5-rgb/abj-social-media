@@ -3186,3 +3186,6 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
   'area100__done' (resumable; list in 'area100__todo').
 - Search Console (URL-prefix property https://abjkitchensandbedrooms.co.uk/): sitemap.xml resubmitted 23 Dec,
   "Sitemap submitted successfully", 299 discovered pages.
+- 10:11: quote-form job finished, 220/220, 0 errors (spot check: ramsey, sheffield, media-walls load abj-qb @72e6ba0f).
+- 10:12: site health checker whole-site scan started (Gentle speed, 1 page/s, ~307 URLs queued, all checks on),
+  for Ish. Not polled; Ish says when it is complete.
