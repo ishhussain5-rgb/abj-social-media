@@ -3233,3 +3233,13 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
   repaired (unescape twice, save, publish; verified JSON-LD + twitter tags). pricefix now unescapes once.
   Not done, waiting for Ish: the "Guide price £.. to £.." calculators on ~15 service pages and /budget-planner, and the
   hidden fact-tile price strings inside the page layer script (only show when page text mentions a price).
+- 23 Dec ~15:00 scan 73/100 (308 pages). Fixes (fix_1223b.js @c0e5438): "door samples" -> "door swatches" (my pass-3
+  wording, 18 pages, HIGH); images over 100 kB: town Commons photos re-made from the Commons original via abjTW.imgs
+  (heroes only if > 250 kB, Ish keeps full-quality heroes), shared ABJ photos and non-town page photos slimmed in the
+  browser (abjShrink, q 0.6-0.8, same width where possible) and uploaded to the Tilda CDN (IndexedDB 'shrink-map');
+  heroes (fetchpriority=high) on non-town pages left alone. Town worker: sfWorker, keys 'sf__done'/'sfclaim-<slug>'
+  (3 tabs). Titles over 561px (5) and descriptions over 985px (3) shortened in page settings. Homepage premium-all
+  @518472f -> @d39ab2a (only adds window.abjIcons) and media/premium pins on /, wardrobes, kitchens, bedrooms ->
+  @e4eb7e55 (all 38 files exist there). /areas-we-cover added to both llms files. Yaxley: index list thumbnails now
+  360px Tilda copies (no repeated photo) + hub link; Long Sutton hub link. width/height added on HMO, Upholstery,
+  Bespoke Kitchens (checked: no distortion).
