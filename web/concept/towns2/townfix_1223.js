@@ -2,7 +2,8 @@
    abjTownFix(slug, id, o) does, for one live town page, with a single publish at the end:
    1. Page settings: shorter meta description (all town pages) and a shorter title when it is over 60 characters;
       head code (breadcrumb + X card) rebuilt to match.
-   2. Hero over 200 kB: re-encoded from the same Commons file (aim 200 kB, min width 1366, min quality 0.5; Ish OK'd 23 Dec).
+   2. Hero over 200 kB: re-encoded from the same Commons file at the same width (aim 200 kB, min quality 0.5; Ish OK'd 23 Dec);
+      kept as it was if the new file is not smaller.
    3. Record: the "What we make" index kept every photo twice in the HTML (phone thumbs + desktop preview). The preview
       is now built from the thumbs by the page script, so each photo is in the HTML once. width/height added to <img> tags.
    Old record backed up by abjRec; old settings/head in IndexedDB abj_towns 'fix1223-before-<slug>'.
@@ -62,9 +63,11 @@
     if (map && map.HERO && map.HERO.kb > 200 && map.HERO.page) {
       const old = map.HERO; const T = await tw2();
       delete map.HERO; await abjTW.put(slug + '-imgs', map);
-      try { await T.imgs(slug, [{ k: 'HERO', file: decodeURIComponent(old.page.split('/File:')[1]).replace(/_/g, ' '), cap: old.cap, w: 1680, q: 0.6 }]); }
+      try { await T.imgs(slug, [{ k: 'HERO', file: decodeURIComponent(old.page.split('/File:')[1]).replace(/_/g, ' '), cap: old.cap, w: old.w || 1680, q: 0.6 }]); }
       catch (e) { const m2 = (await abjTW.get(slug + '-imgs')) || map; m2.HERO = old; await abjTW.put(slug + '-imgs', m2); throw 'hero ' + e; }
-      map = await abjTW.get(slug + '-imgs'); swaps.push([old.url, map.HERO.url]); log.push('hero ' + old.kb + '>' + map.HERO.kb + 'k');
+      map = await abjTW.get(slug + '-imgs');
+      if (map.HERO.kb >= old.kb) { log.push('hero kept ' + old.kb + 'k (new ' + map.HERO.kb + 'k)'); map.HERO = old; await abjTW.put(slug + '-imgs', map); }
+      else { swaps.push([old.url, map.HERO.url]); log.push('hero ' + old.kb + '>' + map.HERO.kb + 'k'); }
     }
     // 3 record
     const byUrl = {}; if (map) for (const k of Object.keys(map)) { const v = map[k]; if (v && v.url && v.w) byUrl[v.url] = [v.w, v.h]; }
