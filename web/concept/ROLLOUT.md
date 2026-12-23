@@ -3204,3 +3204,6 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
   Peterborough, fitted by our own team. Free design visit." Title "Fitted Kitchens, Wardrobes & Bedrooms <Town> | ABJ"
   (drop "Fitted " when over 60 chars). Use these for any future town page.
 - Note: plain "/" is CDN-cached for a while after publishing; check with a ?v= query.
+- 23 Dec ~12:15: townfix finished on all 229 live-map town pages (two workers, tfWorker with IndexedDB claims 'tfclaim-<slug>';
+  wallingford, chipping-norton, west-bridgford retried OK). Hub link added to the 13 pages fixed before hublink existed.
+  Live check: all 300 sitemap URLs carry /areas-we-cover. Health scan started (Gentle, whole site) for Ish to read.
