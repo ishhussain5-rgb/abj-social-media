@@ -79,6 +79,7 @@
       for (const [a, b] of swaps) for (const d of ['static.tildacdn.com', 'static.tildacdn.one', 'static.tildacdn.net']) { const v = a.replace(/static\.tildacdn\.(com|one|net)/, d); if (c.includes(v)) { c = c.split(v).join(b); ch++; heroSwapped = true; } }
       if (FIG.test(c) && c.includes(OLDJS)) { c = c.replace(FIG, '<figure class="tw-pv rv" aria-hidden="true"></figure>').replace(OLDJS, NEWJS); ch++; }
       c = c.replace(/<img(?![^>]*\swidth=)([^>]*?)\ssrc="([^"]+)"/g, (all, pre, u) => { const dm = byUrl[u] || dims[u]; if (!dm) return all; ch++; return '<img width="' + dm[0] + '" height="' + dm[1] + '"' + pre + ' src="' + u + '"'; });
+      if (window.abjHubLink) { const h = window.abjHubLink(c); if (h) { c = h; ch++; } }
       return ch ? c : null;
     };
     window.__devOnly = false; window.__r = [];
