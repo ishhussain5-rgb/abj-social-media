@@ -1,0 +1,387 @@
+
+#kc .mmore,#kc .mcount{display:none}
+@media (max-width:760px){
+ /* rhythm: one consistent, tighter section spacing */
+ #kc .intro,#kc .fp,#kc .rvw,#kc .det,#kc .proc,#kc .sec,#kc .lmk2,#kc .pbw,#kc .gd{padding-top:44px;padding-bottom:44px}
+ #kc .sty,#kc .proj,#kc .rooms,#kc .ws .ps{padding-bottom:44px}#kc .ih{padding-bottom:44px}
+ #kc h2{text-wrap:balance}
+ /* grids never grow wider than the screen (swipe rows inside them stay inside) */
+ #kc .calc .ch,#kc .det .w,#kc .csv .w{grid-template-columns:minmax(0,1fr)}
+ #kc .calc .ch>*,#kc .calc .ai,#kc .calc .ai-in,#kc .det .w>*,#kc .csv .w>*{min-width:0}
+
+ /* booking block: short photo, one primary button, two equal secondary buttons on one line */
+ #kc .bk{min-height:0}
+ #kc .bk figure{height:190px}
+ #kc .bk .t{padding:34px var(--pad) 38px}
+ #kc .bk h2{font-size:30px;margin:12px 0 12px}
+ #kc .bk p{font-size:15px}
+ #kc .bk .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+ #kc .bk .acts .bt{width:100%;min-width:0;height:52px;padding:0 8px;white-space:nowrap}
+ #kc .bk .acts .bt:first-child,#kc .bk .acts .bt:nth-child(2):last-child{grid-column:1/-1}
+ #kc .bk .acts .bt.o{font-size:11.5px;letter-spacing:.08em}
+ #kc .bk .fin{margin-top:24px;padding-top:18px;font-size:12.5px}
+ #kc .bk .fin small{font-size:11.5px}
+
+ /* cost guide: full-width button, examples on one swipeable line */
+ #kc .calc .ai-in{padding:16px 16px 16px}
+ #kc .calc .ai-in textarea{font-size:17px}
+ #kc .calc .ai-go{margin-top:14px}
+ #kc .calc .ai-go .bt{width:100%;height:52px;padding:0 16px}
+ #kc .calc .ai-ex{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:16px calc(-1*var(--pad)) 0;padding:0 var(--pad) 2px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+ #kc .calc .ai-ex::-webkit-scrollbar{display:none}
+ #kc .calc .ai-ex span{flex:0 0 auto;margin-right:2px}
+ #kc .calc .ai-ex button{flex:0 0 auto;white-space:nowrap;height:42px;padding:0 15px}
+ #kc .calc .ai-ex button:last-child{margin-right:32px}
+ #kc .calc .ai-skip{display:block;margin:18px auto 0}
+ #kc .calc .res .acts{display:grid;grid-template-columns:1fr;gap:10px}#kc .calc .res .acts .bt{width:100%}
+
+ /* in detail: first paragraph with Read more, related links on one swipeable line */
+ #kc .copy.mclip>p{display:none}
+ #kc .copy.mclip>p:first-of-type~:not(.mmore):not(.rel){display:none}
+ #kc .copy.mclip>p:first-of-type{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+ #kc .mmore{display:inline-flex}
+ #kc .det .rel{flex-wrap:nowrap;overflow-x:auto;gap:22px;margin:22px calc(-1*var(--pad)) 0;padding:0 var(--pad) 6px;scrollbar-width:none;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+ #kc .det .rel::-webkit-scrollbar{display:none}
+ #kc .det .rel a{flex:0 0 auto}#kc .det .rel a:last-child{margin-right:32px}
+ #kc .det .w{gap:28px}
+
+ /* long card lists (areas, team, home types) become one swipeable row with a counter */
+ #kc .mrail{display:flex!important;gap:14px!important;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(-1*var(--pad))!important;margin-right:calc(-1*var(--pad))!important;padding:0 var(--pad) 4px!important;scroll-padding-left:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ #kc .mrail::-webkit-scrollbar{display:none}
+ #kc .mrail>*{flex:0 0 84%;min-width:0;scroll-snap-align:start;margin:0!important}
+ #kc .mrail:after{content:"";flex:0 0 1px}
+ #kc.js .mrail>.rv{opacity:1;transform:none}
+ #kc .mcount{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font:500 11.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+ #kc .mcount i{font-style:normal;letter-spacing:.12em}
+
+ /* footer: the booking block above already invites a visit, so the big footer call to action goes */
+ #kc.mhasbk .ft-top{display:none}
+ #kc .ft{padding-top:40px;padding-bottom:92px}
+ #kc .ft-top{padding-bottom:28px;gap:18px}#kc .ft-top h2{font-size:30px}
+ #kc .ft-g{display:block;padding:24px 0 0}
+ #kc .ft-b{padding-bottom:20px}#kc .ft-b .lg{margin-bottom:12px}#kc .ft-b p{font-size:13.5px;max-width:none}#kc .ft-b .rt{margin-top:12px}
+ #kc .ft .mf{border-top:1px solid rgba(243,238,230,.12)}
+ #kc .ft .mf:last-child,#kc .ft .ft-ar.mf{border-bottom:1px solid rgba(243,238,230,.12)}
+ #kc .ft .ft-ar.mf{margin-top:-1px}
+ #kc .ft .mf>.mh{position:relative;display:block;margin:0!important;padding:17px 36px 17px 0!important;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;font:500 11.5px/1.4 var(--sans)!important;letter-spacing:.26em!important;text-transform:uppercase;color:var(--go)!important}
+ #kc .ft .mf>.mh:after{content:"";position:absolute;right:4px;top:50%;width:12px;height:12px;margin-top:-6px;background:linear-gradient(var(--go),var(--go)) center/12px 1.5px no-repeat,linear-gradient(var(--go),var(--go)) center/1.5px 12px no-repeat;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+ #kc .ft .mf.mo>.mh:after{transform:rotate(45deg)}
+ #kc .ft .mf:not(.mo)>:not(.mh){display:none!important}
+ #kc .ft .mf.mo{padding-bottom:18px}
+ #kc .ft .mf.mo>:not(.mh){animation:kcmf .4s cubic-bezier(.2,.7,.2,1) both}
+ #kc .ft .mf.mo ul{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+ #kc .ft .ft-ar{padding-bottom:0}
+ #kc .ft-s{gap:0 22px;padding-top:14px;font-size:11.5px;border-top:0}
+ #kc .ft-s a{padding:12px 0}
+ #kc .ft-l{margin-top:16px;gap:10px;font-size:11.5px}#kc .ft-l nav{gap:2px 18px;font-size:11.5px}#kc .ft-l nav a,#kc .ft-l span a{display:inline-block;padding:9px 0}
+
+ /* preview badge (test pages only): out of the way of headings */
+ #abj-preview-badge{top:auto!important;bottom:76px!important;left:8px!important;transform:scale(.82);transform-origin:left bottom;opacity:.8}
+}
+/* ===== "How it works" steps as a journey: a line runs through numbered stops and fills as you scroll ===== */
+#kc .ps.jr{position:relative}
+#kc .ps.jr>div{border-top:0!important;padding-top:66px!important;position:relative}
+#kc .ps.jr>div>i{position:absolute;top:0;left:0;z-index:1;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;border-radius:50%;background:var(--jbg,var(--lin));box-shadow:inset 0 0 0 1px var(--jline,rgba(27,35,33,.22));font:italic 400 19px/1 var(--serif);color:var(--gd);transition:background .9s ease,box-shadow .9s ease,color .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+#kc .ps.jr>div>h3,#kc .ps.jr>div>p{transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+#kc .ps.jr.jgo>div:not(.on)>h3,#kc .ps.jr.jgo>div:not(.on)>p{opacity:.5;transform:translateY(6px)}
+#kc .ps.jr>div.on>i{background:var(--go);box-shadow:inset 0 0 0 1px var(--go),0 0 0 7px rgba(201,169,110,.16);color:var(--jon,#fff);transform:scale(1.04)}
+#kc .ps.jr>.jr-t{position:absolute;z-index:0;top:21px;height:2px;background:var(--jline,rgba(27,35,33,.22));pointer-events:none}
+#kc .ps.jr>.jr-t>b{position:absolute;inset:0;background:var(--go);transform-origin:left center;transform:scaleX(var(--p,0));transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){#kc .ps.jr *{transition:none!important}}
+@media (max-width:760px){
+ #kc .ps.jr{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+ #kc .ps.jr>div{padding:0 0 30px 64px!important;min-height:0}
+ #kc .ps.jr>div:last-of-type{padding-bottom:4px!important}
+ #kc .ps.jr>div>h3{font-size:23px;margin:9px 0 6px}
+ #kc .ps.jr>.jr-t{left:21px!important;width:2px!important}
+ #kc .ps.jr>.jr-t>b{transform-origin:center top;transform:scaleY(var(--p,0))}
+}
+
+/* ===== desktop polish ===== */
+@media (min-width:761px){
+ /* film sections fit one window under the header, at full quality (same file, only the frame size changes) */
+ #kc .csv.vf{padding:clamp(36px,4.5vh,64px) 0;scroll-margin-top:86px}
+ #kc .csv.vf .pl{height:min(820px,calc(100svh - 86px - 2*clamp(36px,4.5vh,64px)));width:auto;max-width:none;aspect-ratio:9/16}
+ #kc .csv.vf:has(.tabs) .pl{height:min(820px,calc(100svh - 86px - 2*clamp(36px,4.5vh,64px) - 176px))}
+ #kc .csv.vf:has(.tabs) .w{row-gap:22px}
+ #kc .csv.vf .vh{margin-bottom:0!important}#kc .csv.vf .vh .vhd{margin-top:6px}
+
+ /* footer: compact and in proportion, fits one window */
+ #kc .ft{padding:clamp(48px,6vh,80px) 0 26px}
+ #kc .ft-top{align-items:center;gap:40px;padding-bottom:clamp(28px,4vh,44px)}
+ #kc .ft-top h2{font-size:clamp(34px,3.2vw,56px);max-width:none;line-height:1.05}
+ #kc .ft-top .acts{flex-direction:row;align-items:center;gap:28px}
+ #kc .ft-top .ph{font-size:clamp(22px,1.6vw,28px)}
+ #kc .ft-g{padding:clamp(28px,4vh,44px) 0;gap:clamp(20px,2.4vw,48px);align-items:start}
+ #kc .ft .ft-g>div:not(.ft-b)>:first-child,#kc .ft .ft-ar>:first-child{display:block;font:500 10.5px/1.4 var(--sans)!important;letter-spacing:.3em!important;text-transform:uppercase;color:var(--go)!important;margin:0 0 16px!important;padding:0!important}
+ #kc .ft-g ul{gap:7px;font-size:13.5px}
+ #kc .ft-b .lg{margin-bottom:16px}#kc .ft-b p{font-size:13.5px}#kc .ft-b .rt{margin-top:16px}
+ #kc .ft-v address{font-size:13.5px;line-height:1.65}#kc .ft-v .lnk{margin-top:12px}
+ #kc .ft-ar{padding-bottom:24px}#kc .ft-ar>:first-child{margin-bottom:12px!important}
+ #kc .ft-a{font-size:13px;gap:6px 16px}
+ #kc .ft-s{padding-top:20px}
+ #kc .ft-l{margin-top:16px}
+}
+
+/* ===== 14 Nov design pass (all widths unless marked) ===== */
+#kc .mfqb{display:inline-flex}
+#kc .mmore,#kc .mfqb{align-items:center;gap:10px;margin:2px 0 4px;padding:6px 0;border:0;background:none;color:inherit;font:500 11.5px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--go);cursor:pointer}
+
+/* 1. the facts line becomes a set of proof tiles: big serif value, small caption */
+#kc .facts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0!important;margin-top:clamp(32px,3.6vw,52px);padding:0!important;border:0!important;border-top:1px solid var(--hair)!important;border-left:1px solid var(--hair)!important;font:500 10.5px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+#kc .facts:not(:has(>span:nth-child(5))){grid-template-columns:repeat(4,minmax(0,1fr))}
+#kc .facts>span{display:flex;flex-direction:column;justify-content:flex-start;gap:10px;min-width:0;padding:clamp(18px,1.7vw,26px) clamp(16px,1.5vw,24px) clamp(18px,1.6vw,24px);border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);background:rgba(255,255,255,.34)}
+#kc .facts>span>:is(b,.fk){order:-1;display:block;font:400 clamp(26px,2.3vw,38px)/1.05 var(--serif)!important;letter-spacing:0;text-transform:none;color:var(--ink)!important;overflow-wrap:break-word}
+#kc .facts:not(:has(>span:nth-child(5)))>span>:is(b,.fk){font-size:clamp(22px,1.75vw,30px)!important}
+#kc .facts>span.pre>:is(b,.fk){order:0}
+
+/* 2. the review quote gets its own panel instead of sitting on top of a photo */
+#kc .qt{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch;min-height:0!important;background:var(--g);color:var(--lin);border-bottom:1px solid rgba(243,238,230,.1)}
+#kc .qt:after{display:none!important}
+#kc .qt img{position:relative!important;inset:auto!important;display:block;width:100%;height:100%;min-height:clamp(420px,62vh,640px);object-fit:cover}
+#kc .qt .w{display:flex;flex-direction:column;justify-content:center;width:auto!important;max-width:none!important;margin:0!important;padding:clamp(48px,6vw,112px)!important}
+#kc .qt .w:before{content:"Client review";display:block;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid rgba(201,169,110,.45);width:max-content;font:500 11px/1.4 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--go)}
+#kc .qt blockquote{font-size:clamp(26px,2.3vw,40px)!important;line-height:1.24;max-width:18em}
+#kc .qt cite{color:rgba(243,238,230,.72)!important}
+
+/* 4. featured project: the two smaller photos are the same size; caption sits under each */
+#kc .proj .pg figure{aspect-ratio:auto!important;overflow:visible!important;margin-top:0!important}
+#kc .proj .pg figure img{display:block;width:100%;height:auto!important;aspect-ratio:4/5;object-fit:cover}
+
+/* 7. bigger tap areas without changing the look */
+#kc .lnk,#kc .det .rel a,#kc .mb,#kc .mmore,#kc .mfqb,#kc .ft-l nav a{position:relative}
+#kc .lnk:before,#kc .det .rel a:before,#kc .mb:before,#kc .mmore:before,#kc .mfqb:before{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}
+
+/* 10. swipe rows: the next card fades out at the edge instead of being cut mid-word */
+@media (max-width:760px){
+ #kc .rail{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+ #kc .rail+.mcount{padding:0 var(--pad)}
+ /* 2. phone: photo on top, quote underneath */
+ #kc .qt{display:block}
+ #kc .qt img{height:auto;min-height:0;aspect-ratio:4/3}
+ #kc .qt .w{padding:38px var(--pad) 44px!important}
+ #kc .qt .w:before{margin-bottom:20px;padding-bottom:14px}
+ #kc .qt blockquote{font-size:24px!important;line-height:1.3}
+ #kc .qt cite{margin-top:20px!important;font-size:11px!important;letter-spacing:.18em!important;line-height:1.7!important}
+ /* 1. phone: two tiles across */
+ #kc .facts,#kc .facts:not(:has(>span:nth-child(5))){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #kc .facts{margin-top:30px;font-size:11px;letter-spacing:.13em}
+ #kc .facts>span{padding:16px 14px 16px;gap:8px}
+ #kc .facts>span>:is(b,.fk),#kc .facts:not(:has(>span:nth-child(5)))>span>:is(b,.fk){font-size:23px!important}
+ /* 8. small text */
+ #kc .lg .lgt span{font-size:11px;letter-spacing:.2em}
+ #kc .ft .fh{font-size:11.5px!important}
+ #kc .calc .ai-ex span{font-size:11.5px}
+ #kc .pg figcaption{font-size:11px}
+ /* 11. finance small print */
+ #kc .bk .fin{font-size:13px;line-height:1.6}
+ /* 12. cost guide photo: landscape crop on phones so the kitchen fills it */
+ #kc .fp .big:has(>img[src*="74e75bd-abj-kitchens-t-kingsroad"]){height:auto!important;min-height:0!important;aspect-ratio:4/3}
+ #kc .fp .big>img[src*="74e75bd-abj-kitchens-t-kingsroad"]{height:100%!important;object-position:50% 78%}
+}
+
+/* 11. finance small print: same words, laid out so it reads as a tidy note */
+#kc .bk .fin{max-width:46em}
+#kc .bk .fin small{margin-top:14px!important;padding-top:14px;border-top:1px solid rgba(243,238,230,.12);font-size:11.5px;line-height:1.65!important;max-width:64ch;opacity:.78}
+
+/* 9. long FAQ lists show five, then "More questions" */
+#kc details.mfq{display:none}
+#kc details:not(.mfq):has(+details.mfq){border-bottom:1px solid var(--hair)}
+#kc .mfqb{margin-top:22px}
+
+/* 12. cost guide photo: crop onto the kitchen, not the ceiling */
+#kc img[src*="74e75bd-abj-kitchens-t-kingsroad"]{object-position:50% 74%}
+
+/* 13. on a page, buttons never point to the page you are already on */
+#kc .mbar.mself{grid-template-columns:1fr 1fr!important}
+#kc .mbar.mself>.mselfa{display:none!important}
+
+@media (min-width:761px){
+ /* 3 + 5. long text: two paragraphs, then Read more */
+ #kc .mmore{display:none}
+ #kc .copy.mclip.mx2>.mmore{display:inline-flex;margin-top:6px}
+ #kc .copy.mclip.mx2>p:first-of-type~:not(.mmore):not(.rel){display:none}
+ #kc .copy.mx2 .rel{margin-top:30px}
+ /* 5. sections fit one window */
+ #kc .calc{padding-top:clamp(56px,7vh,96px)!important;padding-bottom:clamp(56px,7vh,96px)!important}
+ #kc .sty{padding-bottom:clamp(56px,7vh,96px)!important}
+ #kc .sty .rail .card:not(.sm) figure,#kc .sty .rail .card.cta{aspect-ratio:1/1}
+ #kc .det{padding-top:clamp(64px,8vh,110px)!important;padding-bottom:clamp(64px,8vh,110px)!important}
+ #kc .proj .pimg{height:clamp(380px,56vh,620px)}
+ #kc .proj .pg{margin-top:clamp(40px,4vw,64px)}
+}
+@media (min-width:1101px){
+ /* homepage film: heading and room tabs stay centred on top but take less height, so the film is bigger */
+ #kc .csv.vf:has(.tabs){padding-top:clamp(28px,3.5vh,48px)!important;padding-bottom:clamp(28px,3.5vh,48px)!important}
+ #kc .csv.vf:has(.tabs) .w{row-gap:16px}
+ #kc .csv.vf:has(.tabs) .vh .kick{display:none!important}
+ #kc .csv.vf:has(.tabs) .vh .vhd{margin-top:0!important;font-size:clamp(26px,2vw,34px);line-height:1.1}
+ #kc .csv.vf:has(.tabs) .tabs{margin:0 0 6px!important;gap:8px}
+ #kc .csv.vf:has(.tabs) .tabs button{margin:0!important}
+ #kc .csv.vf:has(.tabs) .pl{height:min(820px,calc(100svh - 86px - 2*clamp(28px,3.5vh,48px) - var(--fh,112px)))}
+ /* 4 + 5. featured project: large photo left, story and two photos right, in one window */
+ #kc .proj{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:stretch;padding:0!important}
+ #kc .proj .pimg{height:auto;min-height:min(700px,calc(100svh - 86px))}
+ #kc .proj .pimg img{position:absolute;inset:0}
+ #kc .proj .pg{margin:0!important;width:auto!important;max-width:none!important;padding:clamp(48px,4.4vw,84px) clamp(36px,3.4vw,68px)!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:20px!important;align-content:center}
+ #kc .proj .pg .tx{grid-column:1/-1;margin-bottom:10px}
+ #kc .proj .pg h2{font-size:clamp(30px,2.5vw,44px)!important;margin:16px 0 18px!important}
+ #kc .proj .pg p{margin-bottom:22px!important}
+ #kc .proj .pg figure img{aspect-ratio:1/1}
+ /* 5. feature section with the tall photo (room pages): fits one window; the homepage keeps its own fit */
+ #kc:not(:has(.intro .ix)) .fp{padding-top:clamp(40px,6vh,80px)!important;padding-bottom:clamp(40px,6vh,80px)!important}
+ #kc:not(:has(.intro .ix)) .fp .big{min-height:min(740px,calc(100svh - 86px - 2*clamp(40px,6vh,80px)))}
+ #kc:not(:has(.intro .ix)) .fp .tx{gap:24px;justify-content:center}
+ #kc:not(:has(.intro .ix)) .fp h2{font-size:clamp(32px,2.8vw,48px);margin:14px 0 16px}
+ #kc:not(:has(.intro .ix)) .fp p{margin-bottom:16px}
+ #kc:not(:has(.intro .ix)) .fp ul{margin-bottom:8px}
+ #kc:not(:has(.intro .ix)) .fp .sm2{grid-template-columns:repeat(2,minmax(0,clamp(150px,calc(100svh - 600px),280px)));justify-content:start}
+}
+
+/* ===== 14 Nov (2): desktop, every section fits one window under the 86px header ===== */
+#kc .mix{display:none}
+@media (min-width:1101px){
+ #kc .intro{padding-top:clamp(48px,6.5vh,100px)!important;padding-bottom:clamp(48px,6.5vh,100px)!important}
+ #kc .intro p.big{font-size:clamp(26px,2.1vw,38px)}
+ #kc .intro .facts{margin-top:clamp(24px,3.2vh,40px)}
+ #kc .intro .facts>span{padding:clamp(14px,1.8vh,22px) clamp(14px,1.2vw,22px)}
+ /* empty left column of the intro gets a photo (chosen from the gallery, never one already on the page) */
+ #kc .intro .w:has(>.mix){grid-template-rows:auto 1fr;row-gap:0}
+ #kc .intro .w:has(>.mix)>.kick{grid-column:1;grid-row:1}
+ #kc .intro .w:has(>.mix)>div.rv{grid-column:2;grid-row:1/span 2}
+ #kc .intro .mix{display:block;grid-column:1;grid-row:2;position:relative;overflow:hidden;margin:28px 0 0;min-height:240px;max-width:480px;background:var(--lin2)}
+ #kc .intro .mix img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ #kc .intro.lm .w{align-items:center}
+ #kc .intro.lm .lmk{max-height:calc(100svh - 86px - 2*clamp(48px,6.5vh,100px))}
+ /* styles / cost-guide rail */
+ #kc .sty{padding-bottom:clamp(40px,5vh,72px)!important}
+ #kc .sty .card:not(.sm){flex-basis:clamp(240px,20vw,400px)}
+ #kc .sty .card .n{margin-top:16px}
+ /* cost calculator */
+ #kc .calc{padding-top:clamp(40px,5vh,72px)!important;padding-bottom:clamp(40px,5vh,72px)!important}
+ /* free design visit block: buttons on one line, block fits the window */
+ #kc .bk{min-height:0;max-height:none}
+ #kc .bk .t{padding-top:clamp(40px,5.5vh,80px);padding-bottom:clamp(40px,5.5vh,80px)}
+ #kc .bk h2{font-size:clamp(34px,3vw,54px);margin:14px 0 16px}
+ #kc .bk .acts{flex-wrap:nowrap;gap:12px;margin-top:28px}
+ #kc .bk .acts .bt{flex:0 0 auto;white-space:nowrap;height:52px;padding:0 clamp(16px,1.3vw,26px);letter-spacing:clamp(.1em,.012vw + .1em,.18em);font-size:clamp(10.5px,.68vw,12px)}
+ #kc .bk .fin{margin-top:26px;padding-top:18px}
+ #kc .bk .fin small{margin-top:10px!important;padding-top:10px}
+ #kc .bk figure{min-height:0}
+ /* featured project (kitchens): photo pair 4:3, no forced height */
+ #kc .proj .pimg{min-height:0!important}
+ #kc .proj .pg figure img{aspect-ratio:4/3!important}
+ #kc .proj .pg{padding-top:clamp(36px,5vh,72px)!important;padding-bottom:clamp(36px,5vh,72px)!important}
+ /* feature section with the tall photo */
+ #kc:not(:has(.intro .ix)) .fp .big{min-height:min(680px,calc(100svh - 86px - 2*clamp(40px,6vh,80px)))}
+ #kc:not(:has(.intro .ix)) .fp .tx{gap:16px}
+ #kc:not(:has(.intro .ix)) .fp h2{font-size:clamp(30px,2.5vw,44px);margin:12px 0 12px}
+ #kc:not(:has(.intro .ix)) .fp p{margin-bottom:12px}
+ #kc:not(:has(.intro .ix)) .fp li{padding-top:7px}
+ #kc:not(:has(.intro .ix)) .fp ul{gap:6px;margin-bottom:6px}
+ #kc:not(:has(.intro .ix)) .fp .sm2{grid-template-columns:repeat(2,minmax(0,clamp(130px,calc(100svh - 640px),240px)))}
+ /* local landmarks: wide, shorter photo pair */
+ #kc .lmk2{padding-top:clamp(44px,6vh,90px)!important;padding-bottom:clamp(44px,6vh,90px)!important}
+ #kc .lmg figure{aspect-ratio:auto;height:clamp(240px,calc(100svh - 86px - 2*clamp(44px,6vh,90px) - 210px),460px)}
+ /* workshop block (about page) */
+ #kc:not(:has(.intro .ix)) .ws-a{min-height:clamp(420px,calc(100svh - 86px - 250px),640px)}
+ #kc:not(:has(.intro .ix)) .ws .ps{padding-top:clamp(36px,4.5vh,64px);padding-bottom:clamp(40px,5vh,72px)}
+ /* generic content sections */
+ #kc .sec{padding-top:clamp(44px,6vh,90px)!important;padding-bottom:clamp(44px,6vh,90px)!important}
+ #kc .sh{margin-bottom:clamp(24px,3.2vh,44px)}
+ #kc .sec .sh h2,#kc .lmk2 .sh h2{font-size:clamp(32px,2.7vw,50px)}
+ #kc .why.w2{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #kc .cst figure img{aspect-ratio:auto;height:min(760px,calc(100svh - 86px - 2*clamp(44px,6vh,90px)))}
+ #kc .cst h2{font-size:clamp(32px,2.8vw,50px)}
+ #kc:not(:has(.intro .ix)) .ws-a .t{padding-top:clamp(40px,5.5vh,80px);padding-bottom:clamp(40px,5.5vh,80px)}
+ #kc summary{padding:20px 0}
+ #kc details.dfq{display:none}
+ #kc .dhide{display:none!important}
+ #kc .dmore{margin-top:28px}
+ #kc [data-dm]{grid-template-rows:none!important;grid-auto-rows:auto!important}
+ #kc [data-dm]>*{grid-row:auto!important}
+ #kc .det h2{font-size:clamp(30px,2.5vw,46px)}
+ #kc .cst figure img{height:min(720px,calc(100svh - 86px - 2*clamp(44px,6vh,90px) - 40px))!important}
+ #kc .csg>a{height:clamp(260px,calc(100svh - 86px - 2*clamp(44px,6vh,90px) - 200px),480px);overflow:hidden}
+ #kc .csg>a img{width:100%;height:100%!important;aspect-ratio:auto!important;object-fit:cover}
+ #kc .tmg figure img{aspect-ratio:auto;height:clamp(220px,calc(100svh - 86px - 2*clamp(44px,6vh,90px) - 400px),360px)}
+ #kc .tmg h3{margin-top:16px}
+ #kc .csv:not(.vf){padding-top:clamp(40px,5.5vh,80px)!important;padding-bottom:clamp(40px,5.5vh,80px)!important}
+ #kc:not(:has(.intro .ix)) .fp{padding-top:clamp(32px,4.5vh,64px)!important;padding-bottom:clamp(32px,4.5vh,64px)!important}
+ #kc:not(:has(.intro .ix)) .fp .big{min-height:min(700px,calc(100svh - 86px - 2*clamp(32px,4.5vh,64px)))}
+ #kc:not(:has(.intro .ix)) .fp .sm2{grid-template-columns:repeat(2,minmax(0,clamp(100px,calc(100svh - 720px),180px)))}
+ /* in detail: related links on one line across the full width, under both columns */
+ #kc .det{padding-top:clamp(48px,6.5vh,96px)!important;padding-bottom:clamp(48px,6.5vh,96px)!important}
+ #kc .det .w{row-gap:30px}
+ #kc .det .w>.rel{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px 28px;margin:0;padding:24px 0 0;border-top:1px solid var(--hair)}
+ #kc .det .w>.rel a{justify-self:start;white-space:nowrap;letter-spacing:.14em;padding-bottom:5px;border-bottom:1px solid var(--go)}
+}
+
+/* ===== 14 Nov (3): desktop details: premium section labels, fact tiles that explain themselves, related links on one line ===== */
+@media (min-width:1101px){
+ #kc .kick:not(.card .kick):not(.res .kick):not(.pimg .kick):not(.fqn .kick):not(.fqg .kick):not(.pc .kick):not(.ok .kick):not(form .kick):not(b>.kick):not(.vl .kick){display:inline-flex;align-items:center;gap:14px;font:600 11.5px/1.3 var(--sans)!important;letter-spacing:.32em!important;text-transform:uppercase;color:var(--gd,#9a7b45)!important}
+ #kc .kick:not(.card .kick):not(.res .kick):not(.pimg .kick):not(.fqn .kick):not(.fqg .kick):not(.pc .kick):not(.ok .kick):not(form .kick):not(b>.kick):not(.vl .kick):before{content:"";flex:0 0 34px;height:1px;background:currentColor}
+ #kc :is(.bk,.ws,.ih,.cs,.csv,.bkp,.qt,.calc,.ft) .kick:not(.card .kick):not(.res .kick){color:var(--go)!important}
+ #kc .hero .kick{color:#E3C994!important;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+ /* fact tiles open a short explainer */
+ #kc .facts{position:relative}
+ #kc .facts>span.fxi{position:relative;cursor:pointer;transition:background .3s ease,box-shadow .3s ease}
+ #kc .facts>span.fxi:hover,#kc .facts>span.fxi[aria-expanded=true]{background:#fff;box-shadow:inset 0 -2px 0 var(--go)}
+ #kc .facts>span.fxi:focus-visible{outline:2px solid var(--go);outline-offset:-2px}
+ #kc .facts>span.fxi>.fxp{position:absolute;top:14px;right:14px;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(201,169,110,.7);background:linear-gradient(var(--go),var(--go)) center/9px 1px no-repeat,linear-gradient(var(--go),var(--go)) center/1px 9px no-repeat;transition:transform .3s ease}
+ #kc .facts>span.fxi[aria-expanded=true]>.fxp{transform:rotate(45deg)}
+ #kc .fxpop{position:absolute;z-index:30;width:min(380px,90vw);padding:22px 24px 22px;background:var(--g);color:var(--lin);box-shadow:0 24px 50px -18px rgba(8,14,13,.55);animation:kcmf .35s cubic-bezier(.2,.7,.2,1) both;text-transform:none;letter-spacing:0}
+ #kc .fxpop:before{content:"";position:absolute;top:-7px;left:var(--ax,40px);width:14px;height:14px;background:var(--g);transform:rotate(45deg)}
+ #kc .fxpop h4{margin:0 30px 10px 0;font:400 24px/1.15 var(--serif);color:var(--lin)}
+ #kc .fxpop p{margin:0;font:400 14.5px/1.65 var(--sans);color:rgba(243,238,230,.82)}
+ #kc .fxpop a{display:inline-block;margin-top:12px;font:500 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--go);border-bottom:1px solid rgba(201,169,110,.6);padding-bottom:3px}
+ #kc .fxpop button:focus-visible{outline:1px solid var(--go)}
+ #kc .fxpop button{position:absolute;top:12px;right:12px;width:30px;height:30px;border:0;background:none;cursor:pointer;color:var(--go);font:300 24px/1 var(--sans)}
+ /* related links: one line across when they fit */
+ #kc .det .w>.rel.rel1{display:flex;justify-content:space-between;gap:24px}
+ #kc .det .w>.rel.rel1 a{justify-self:auto}
+ #kc .det .w>.rel.rel1.relx{justify-content:center;gap:64px}
+}
+/* brochures (14 Nov): a PDF for every page. Band before the "Free design visit" block, plus a small link under the intro */
+#kc .brc{background:var(--lin2);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:clamp(26px,4vh,46px) 0;color:var(--ink)}
+#kc .brb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(24px,3.4vw,68px)}
+#kc .brcv{display:block;width:clamp(100px,8.2vw,146px);aspect-ratio:480/679;background:var(--g);box-shadow:0 20px 40px -20px rgba(14,27,26,.6),0 2px 6px rgba(14,27,26,.2);transform:rotate(-2.2deg);transition:transform .35s}
+#kc .brcv:hover{transform:rotate(0) translateY(-3px)}
+#kc .brcv img{display:block;width:100%;height:100%;object-fit:cover}
+#kc .brk{display:inline-flex;align-items:center;gap:14px;font:600 11.5px/1.3 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gd)}
+#kc .brk:before{content:"";flex:0 0 34px;height:1px;background:currentColor}
+#kc .brk b{font-weight:inherit}
+#kc .brc h2{font-size:clamp(28px,2.4vw,42px);margin:12px 0 10px;max-width:none;color:var(--ink)}
+#kc .brc p{margin:0;max-width:40em;font-size:15.5px;line-height:1.6;color:var(--mut)}
+#kc .bra{display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
+#kc .bra .bt{height:52px;padding:0 clamp(18px,1.5vw,28px);white-space:nowrap;cursor:pointer}
+#kc .bra .bro{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(27,35,33,.42)}
+#kc .bra .bro:hover{background:none;box-shadow:inset 0 0 0 1px var(--ink)}
+#kc .brl{margin:clamp(16px,2.4vh,26px) 0 0}
+#kc .brl a{display:inline-flex;align-items:center;gap:12px;min-height:44px;font:500 14px/1.3 var(--sans);letter-spacing:.02em;color:var(--ink);text-decoration:none}
+#kc .brl i{font:600 11px/1 var(--sans);font-style:normal;letter-spacing:.14em;padding:6px 8px;border:1px solid var(--go);color:var(--gd)}
+#kc .brl span{border-bottom:1px solid var(--go);padding-bottom:2px}
+#kc .brl a:hover span{border-color:var(--ink)}
+@media (min-width:1101px){
+ #kc .brl{margin-top:clamp(8px,1.4vh,18px)}
+ #kc .brl a{min-height:36px}
+ #kc .brc{padding:clamp(22px,3.4vh,40px) 0}
+}
+@media (max-width:1100px){
+ #kc .brb{grid-template-columns:auto minmax(0,1fr)}
+ #kc .bra{grid-column:2}
+}
+@media (max-width:760px){
+ #kc .brc{padding:26px 0}
+ #kc .brb{gap:16px 18px}
+ #kc .brcv{width:84px}
+ #kc .brc h2{font-size:25px;margin:8px 0 0}
+ #kc .brc p{display:none}
+ #kc .brk{font-size:11px;letter-spacing:.2em;gap:10px}
+ #kc .brk:before{flex-basis:18px}
+ #kc .brk b{display:none}
+ #kc .bra{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ #kc .bra .bt{width:100%;min-width:0;height:48px;padding:0 6px;font-size:11px;letter-spacing:.1em}
+ #kc .brl a{font-size:14px}
+}
+@keyframes kcmf{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
