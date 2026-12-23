@@ -446,11 +446,12 @@ def m_homes(d, m, used):
         for i, k in enumerate(keys):
             kk, t, p, idea, room, link, lt = HOMES[k]
             p = m.get('desc', {}).get(k, p); idea = m.get('ideas', {}).get(k, idea)
+            t = m.get('h3', {}).get(k, t)
             panes += ('<div class="tw-pane" role="tabpanel" id="tw-p%d" aria-labelledby="tw-t%d"%s>\n  <figure><img loading="lazy" src="%s" alt="%s"></figure>\n  <div><span class="kick">%s</span><h3>%s</h3><p>%s</p><p class="we"><b>What we&rsquo;d make</b>%s</p><a class="lnk" href="%s">%s &rarr;</a></div>\n </div>\n'
                       % (i + 1, i + 1, '' if i == 0 else ' hidden', src(imgs[k][0]), imgs[k][1], note.get(k, kk), t, p, idea, link, lt))
         body = '<div class="tw-tabs" role="tablist" aria-label="Type of home">%s</div>\n%s' % (tabs, panes)
     else:
-        arts = ''.join('<article><i>%s.</i><h3>%s</h3><p>%s</p><p class="tip"><b>Our idea</b>%s</p></article>' % (['i', 'ii', 'iii', 'iv'][i], note.get(k, HOMES[k][0]), m.get('desc', {}).get(k, HOMES[k][2]), m.get('ideas', {}).get(k, HOMES[k][3])) for i, k in enumerate(keys))
+        arts = ''.join('<article><i>%s.</i><h3>%s</h3><p>%s</p><p class="tip"><b>Our idea</b>%s</p></article>' % (['i', 'ii', 'iii', 'iv'][i], note.get(k, HOMES[k][0] + (' in ' + (d.get('short') or d['name']) if m.get('h3') else '')), m.get('desc', {}).get(k, HOMES[k][2]), m.get('ideas', {}).get(k, HOMES[k][3])) for i, k in enumerate(keys))
         body = '<div class="tw-cards rv">%s</div>' % arts
     return ('<section class="tw-hm" aria-label="Ideas for %s homes"><div class="w">\n <div class="sh rv"><div><span class="kick">Your home, your way</span><h2 style="margin-top:16px">%s</h2></div><p>%s</p></div>\n %s\n</div></section>'
             % (d['name'], m['title'], m['text'], body))
@@ -466,8 +467,8 @@ def m_make(d, m, used):
         tiles = ''.join('<a href="%s"><img loading="lazy" src="%s" alt="%s"><span>%s<small>%s</small></span></a>' % (SERV[r][0], src(a[0]), a[1], SERV[r][1], SERV[r][2][v]) for r, a in picks)
         also = [x for x in ['office', 'worktop', 'storage', 'media'] if x not in rooms][:2]
         al = ', '.join('<a href="%s">%s</a>' % (SERV[x][0], SERV[x][1].lower()) for x in also)
-        return ('<section class="tw-mk" aria-label="What we make"><div class="w">\n <div class="sh rv"><div><span class="kick">Made in Peterborough</span><h2 style="margin-top:16px">%s</h2></div><p>%s</p></div>\n <div class="tw-bento%s rv">%s</div>\n <p class="tw-also rv">We also make %s, <a href="/bespoke-hallways">hallways</a> and <a href="/bespoke-decors-peterborough">wall panelling</a>.</p>\n</div></section>'
-                % (m['title'], m['text'], ' r' if m.get('rev') else '', tiles, al))
+        return ('<section class="tw-mk" aria-label="What we make"><div class="w">\n <div class="sh rv"><div><span class="kick">Made in Peterborough</span><h2 style="margin-top:16px">%s</h2></div><p>%s</p></div>\n <div class="tw-bento%s rv">%s</div>\n <p class="tw-also rv">%s%s, <a href="/bespoke-hallways">hallways</a> and <a href="/bespoke-decors-peterborough">wall panelling</a>.</p>\n</div></section>'
+                % (m['title'], m['text'], ' r' if m.get('rev') else '', tiles, m.get('also', 'We also make '), al))
     lis = ''.join('<li><a href="%s" data-i="%d"><img loading="lazy" src="%s" alt=""><i>%02d</i><b>%s</b><span>%s</span></a></li>' % (SERV[r][0], i, src(a[0]), i + 1, SERV[r][1], SERV[r][2][v]) for i, (r, a) in enumerate(picks))
     pv = ''  # 23 Dec 2026: preview imgs are built in the browser from the list thumbs (JS_IDX), so no photo is listed twice
     return ('<section class="tw-ix tw-mk" aria-label="What we make" style="background:var(--lin2)"><div class="w g">\n <div class="rv">\n  <span class="kick">Made in Peterborough</span>\n  <h2>%s</h2>\n  <ul class="tw-idx">%s</ul>\n </div>\n <figure class="tw-pv rv" aria-hidden="true">%s</figure>\n</div></section>'
