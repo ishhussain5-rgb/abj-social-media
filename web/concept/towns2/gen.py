@@ -445,11 +445,12 @@ def m_homes(d, m, used):
         panes = ''
         for i, k in enumerate(keys):
             kk, t, p, idea, room, link, lt = HOMES[k]
+            p = m.get('desc', {}).get(k, p); idea = m.get('ideas', {}).get(k, idea)
             panes += ('<div class="tw-pane" role="tabpanel" id="tw-p%d" aria-labelledby="tw-t%d"%s>\n  <figure><img loading="lazy" src="%s" alt="%s"></figure>\n  <div><span class="kick">%s</span><h3>%s</h3><p>%s</p><p class="we"><b>What we&rsquo;d make</b>%s</p><a class="lnk" href="%s">%s &rarr;</a></div>\n </div>\n'
                       % (i + 1, i + 1, '' if i == 0 else ' hidden', src(imgs[k][0]), imgs[k][1], note.get(k, kk), t, p, idea, link, lt))
         body = '<div class="tw-tabs" role="tablist" aria-label="Type of home">%s</div>\n%s' % (tabs, panes)
     else:
-        arts = ''.join('<article><i>%s.</i><h3>%s</h3><p>%s</p><p class="tip"><b>Our idea</b>%s</p></article>' % (['i', 'ii', 'iii', 'iv'][i], note.get(k, HOMES[k][0]), HOMES[k][2], HOMES[k][3]) for i, k in enumerate(keys))
+        arts = ''.join('<article><i>%s.</i><h3>%s</h3><p>%s</p><p class="tip"><b>Our idea</b>%s</p></article>' % (['i', 'ii', 'iii', 'iv'][i], note.get(k, HOMES[k][0]), m.get('desc', {}).get(k, HOMES[k][2]), m.get('ideas', {}).get(k, HOMES[k][3])) for i, k in enumerate(keys))
         body = '<div class="tw-cards rv">%s</div>' % arts
     return ('<section class="tw-hm" aria-label="Ideas for %s homes"><div class="w">\n <div class="sh rv"><div><span class="kick">Your home, your way</span><h2 style="margin-top:16px">%s</h2></div><p>%s</p></div>\n %s\n</div></section>'
             % (d['name'], m['title'], m['text'], body))
@@ -488,11 +489,10 @@ def m_process(d, m):
             d['name'], ''.join('<li>%s</li>' % v for v in vil), m['tip'][0], m['tip'][1]) if vil else ''
         return ('<section class="tw-rt" aria-label="How it works"><div class="w">\n <div class="sh rv"><div><span class="kick">%s</span><h2>%s</h2></div><p>%s</p></div>\n <div class="tw-line rv">%s</div>\n %s\n</div></section>'
                 % (m['kicker'], m['title'], m['text'], line, foot))
+    it = m.get('items') or ['Free, at your %s home, with no obligation.' % d['name'], 'See it in 3D, with every item listed on the quote.',
+                            'Built to your measurements at Brassey Close.', 'By our own fitters, with a 12-month guarantee.']
     lis = ''.join('<li><b>%s</b><span>%s</span></li>' % s for s in [
-        ('Design visit', 'Free, at your %s home, with no obligation.' % d['name']),
-        ('3D design &amp; quote', 'See it in 3D, with every item listed on the quote.'),
-        ('Made in 4&ndash;6 weeks', 'Built to your measurements at Brassey Close.'),
-        ('Fitted in 1&ndash;2 weeks', 'By our own fitters, with a 12-month guarantee.')])
+        ('Design visit', it[0]), ('3D design &amp; quote', it[1]), ('Made in 4&ndash;6 weeks', it[2]), ('Fitted in 1&ndash;2 weeks', it[3])])
     v = '<p class="vil"><b>We also cover</b>%s</p>' % ', '.join(vil) if vil else ''
     return '<section class="tw-band" aria-label="How it works"><div class="w rv">\n <ol>%s</ol>\n %s\n</div></section>' % (lis, v)
 
