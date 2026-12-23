@@ -3171,3 +3171,18 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
 - Site health checker 347729303: health_towns_1221.js inserted (tag towns-20261222), page loads with no console errors.
   Ish ran the SEO scan himself at 11:54.
 - Not done (Ish's call): 50 live heroes over 240 kB (full-quality heroes kept since Nov); January Pinterest/TikTok prep.
+
+## 23 Dec 2026 (Ish: "carry on with the tilda page publishing and run all necessary checks")
+- Tilda had signed out; Ish signed in. Queue restarted (go gated until the base was fixed): all 32 remaining pages
+  live 08:32-08:42 (Dudley, Felixstowe, Hull, Clacton, Wolverhampton, Didcot, Stafford, Harwich, Hoddesdon + the 23
+  new 81-100 mile towns). towncheck all 32 OK (batches of 4). Sitemap 299 URLs / 247 town pages.
+- 80->100: yesterday's job stopped at 34/43; finished the rest (incl. base 491021303 first, so the 31 new pages carry
+  abj-qb @72e6ba0f) + Dudley. HEAD code (replace_head_area100.js, backup key '<id>-head-before-area100-20261223'):
+  /bespoke-kitchens 73297273, /fitted-kitchens-bedrooms-oakham 204575403. /bookingform fb_descr "up to 80 miles away"
+  -> "up to 100 miles away" (page settings). Recrawl: no visible 80-mile wording left (only town pages that really are
+  about 80 miles away).
+- Background job in the Tilda projects tab: abjRec tf80 (tag area100-20261223) on the 220 pages still loading abj-qb
+  @8587228 (postcode check said 80 miles) + the hidden tooltip strings. Progress in IndexedDB abj_towns
+  'area100__done' (resumable; list in 'area100__todo').
+- Search Console (URL-prefix property https://abjkitchensandbedrooms.co.uk/): sitemap.xml resubmitted 23 Dec,
+  "Sitemap submitted successfully", 299 discovered pages.
