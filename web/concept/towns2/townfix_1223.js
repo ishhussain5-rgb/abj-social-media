@@ -61,7 +61,7 @@
     // 2 hero
     const swaps = []; let map = await abjTW.get(slug + '-imgs');
     if (map && map.HERO && map.HERO.kb > 200 && map.HERO.page) {
-      const old = map.HERO; const T = await tw2();
+      const old = map.HERO; const T = await tw2(); await abjTW.put('fix1223-hero-' + slug, old);
       delete map.HERO; await abjTW.put(slug + '-imgs', map);
       try { await T.imgs(slug, [{ k: 'HERO', file: decodeURIComponent(old.page.split('/File:')[1]).replace(/_/g, ' '), cap: old.cap, w: old.w || 1680, q: 0.6 }]); }
       catch (e) { const m2 = (await abjTW.get(slug + '-imgs')) || map; m2.HERO = old; await abjTW.put(slug + '-imgs', m2); throw 'hero ' + e; }
@@ -73,9 +73,10 @@
     const byUrl = {}; if (map) for (const k of Object.keys(map)) { const v = map[k]; if (v && v.url && v.w) byUrl[v.url] = [v.w, v.h]; }
     const cobj = await abjCode(+id) || {}; const code0 = Object.keys(cobj).filter(k => k !== '_title').map(k => String(cobj[k])).join('\n'); const srcs = [...new Set([...code0.matchAll(/<img[^>]*?\ssrc="([^"]+)"/g)].map(x => x[1]))];
     for (const s of srcs) { let u = s; for (const [a, b] of swaps) if (u === a) u = b; if (!byUrl[u] && /^https?:/.test(u)) await getDims(u); }
+    let heroSwapped = false; const oldHero = swaps.length ? (await abjTW.get('fix1223-hero-' + slug)) : null;
     const tf = code => {
       let c = code, ch = 0;
-      for (const [a, b] of swaps) if (c.includes(a)) { c = c.split(a).join(b); ch++; }
+      for (const [a, b] of swaps) for (const d of ['static.tildacdn.com', 'static.tildacdn.one', 'static.tildacdn.net']) { const v = a.replace(/static\.tildacdn\.(com|one|net)/, d); if (c.includes(v)) { c = c.split(v).join(b); ch++; heroSwapped = true; } }
       if (FIG.test(c) && c.includes(OLDJS)) { c = c.replace(FIG, '<figure class="tw-pv rv" aria-hidden="true"></figure>').replace(OLDJS, NEWJS); ch++; }
       c = c.replace(/<img(?![^>]*\swidth=)([^>]*?)\ssrc="([^"]+)"/g, (all, pre, u) => { const dm = byUrl[u] || dims[u]; if (!dm) return all; ch++; return '<img width="' + dm[0] + '" height="' + dm[1] + '"' + pre + ' src="' + u + '"'; });
       return ch ? c : null;
@@ -83,6 +84,7 @@
     window.__devOnly = false; window.__r = [];
     await abjRec(+id, tf, slug + '-fix-20261223');
     let r = window.__r.join(';');
+    if (swaps.length && !heroSwapped) { const m3 = await abjTW.get(slug + '-imgs'); m3.HERO = oldHero; await abjTW.put(slug + '-imgs', m3); r += ' | hero not found in record, map restored'; }
     if (!/saved pub/.test(r)) { const q = await post('/page/publish/', { comm: 'pagepublish', pageid: String(id), csrf: getCSRF(), returnjson: 'yes' }); r += ' | settings-only pub ' + q.includes('publishonepage'); }
     return log.join(', ') + ' | ' + r;
   };
