@@ -58,7 +58,9 @@
     }
     // 2 head code
     const hc = await post('/projects/get/getheadcode/', { comm: 'getheadcode', projectid: 6121364, pageid: pid, csrf: getCSRF() });
-    let head = null; try { const j = JSON.parse(hc); head = (j.page && j.page.headcode) != null ? j.page.headcode : (j.headcode != null ? j.headcode : (j.data && j.data.headcode)); } catch (e) { head = null; }
+    let head = null; try { const j = JSON.parse(hc); head = (j.page && j.page.headcode) != null ? j.page.headcode : (j.headcode != null ? j.headcode : (j.data && j.data.headcode));
+      // getheadcode returns the code HTML-escaped: unescape once before editing, or the saved head turns into visible text
+      if (typeof head === 'string') head = head.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, '&'); } catch (e) { head = null; }
     if (typeof head === 'string' && /(£|&pound;)\d/.test(head)) {
       const { c, n } = abjPriceApply(head);
       let c2 = c.replace(/(<meta name="twitter:description" content=")[^"]*(£|&pound;)[^"]*(")/, (m, a, _, z) => a + (settings && settings.descr ? settings.descr.replace(/"/g, '&quot;') : 'Free design visit, then an itemised quote.') + z);

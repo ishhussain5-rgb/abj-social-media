@@ -3222,3 +3222,14 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
   from all 18 older location pages. Kolforn credit blob (licence text + email) trimmed on Fakenham/Norwich/Great Yarmouth.
   Live re-check of all 247 town pages: 0 repeated sentences (only the "(CC BY-SA 4.0)." licence label in credits).
   Prices still elsewhere (not asked): homepage FAQ, /bespoke-kitchens meta description, cost guide pages, site chat answers.
+- 23 Dec ~15:30 (Ish: "take the prices out" / "yes please"): guide prices removed from page text, FAQ schema, head
+  code and Google descriptions on: homepage, Bespoke Kitchens, Kitchen Design, Shaker, Handleless, Kitchen Fitters,
+  Bespoke vs Off-the-shelf, both case studies, Hallways, Utility, Bathroom cabinetry, Upholstery, Media Walls and
+  Wardrobes (descriptions), Oakham head FAQ; both cost pages rewritten to "what affects the price" (titles now
+  "... Cost Peterborough: What Affects the Price | ABJ"); llms.txt / llms-full.txt updated in Tilda. Kept: finance
+  examples and £6,000 minimum, Payment Terms delivery/storage charges, Offers amounts. Script: pricefix_1223.js.
+  WARNING learned: /projects/get/getheadcode/ returns page.headcode HTML-escaped. Saving it back unchanged stores the
+  escaped text (head turns into visible text). It happened to 383065903, 73297273, 204575403 for a few minutes and was
+  repaired (unescape twice, save, publish; verified JSON-LD + twitter tags). pricefix now unescapes once.
+  Not done, waiting for Ish: the "Guide price £.. to £.." calculators on ~15 service pages and /budget-planner, and the
+  hidden fact-tile price strings inside the page layer script (only show when page text mentions a price).
