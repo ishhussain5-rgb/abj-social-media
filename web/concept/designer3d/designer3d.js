@@ -117,7 +117,7 @@ let fromLink = false;
 let DEEP = null;
 (function deep() {
   try {
-    if (fromLink) return; const q = new URLSearchParams(location.search);
+    if (fromLink) return; const q = new URLSearchParams(/[?&]room=/.test(location.search) ? location.search : location.hash.replace(/^#/, '')); /* 24 Dec: links now use #room=... so the designer has one address */
     const r = { kitchen: 'k', kitchens: 'k', k: 'k', bedroom: 'b', bedrooms: 'b', b: 'b', wardrobe: 'w', wardrobes: 'w', w: 'w', mediawall: 'm', 'media-wall': 'm', mediawalls: 'm', media: 'm', m: 'm' }[(q.get('room') || '').toLowerCase()];
     if (!r) return; S.t = r; DEEP = { t: r, photo: q.get('photo') === '1' };
     const lk = q.get('look'); if (lk != null && /^\d$/.test(lk) && PRESETS[r][+lk]) { const p = PRESETS[r][+lk]; Object.assign(S[r], copy(p[2])); Object.assign(S.room, p[3]); DEEP.look = p[0]; }
