@@ -3305,3 +3305,12 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
   form_submit_attempt 11 vs generate_lead 7.
 - Fix 1: sub-pages now link to the main pages with descriptive anchors ("kitchens page" -> "fitted kitchens in Peterborough"
   etc. on 5 kitchen pages; "All wardrobes" -> "All fitted wardrobes" on 3 wardrobe pages).
+- 24 Dec (later): booking form tested end to end (marked TEST enquiry sent, success screen + generate_lead fired). The 11 attempts
+  vs 7 leads are validation stops: form_submit_attempt fires before the form's own checks. Added gtag 'form_error' with
+  error_fields (name/phone/addr/proj/timing/email) on /bookingform (page 74327267); GA4 custom dimension "Form error fields"
+  (event param error_fields) created. Phone tracking tested: tel: taps fire phone_call (the extra dataLayer.push phone_call is
+  not sent; no GTM container). GA4 loads after the first scroll/tap.
+- Google Ads (ABJ Kitchens and Bedrooms LTD, Search - Kitchens Peterborough, Maximise clicks, 15 mi presence, final URLs on
+  matching service pages): since 9 Oct 89 clicks, £82.85, 6 leads (5 calls from ads + 1 WhatsApp) = £13.81 each.
+  Added campaign negatives "abj", "ab joinery", uk (brand searches already rank #1 free; national research terms). 55 negatives.
+- Reminder set for 26 Jan 2027 to review GSC/indexing/form errors/search terms.
