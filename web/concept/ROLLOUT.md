@@ -3279,3 +3279,17 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
     Whole-site re-measure: 0 pages over 300 kB (largest Budget Planner 288 kB). Homepage, Budget Planner, Gallery, Bespoke Kitchens:
     every element's computed style identical at 1280 and 390 px (only fade-in timing noise).
   - web-shared branch now @bd96df6 (12 files). Pages slimmed first point at @9b3a758; both commits stay on the branch, never delete it.
+
+## 24 Dec 2026: Screaming Frog follow-ups (fix_1224.js)
+- Canonicalised / URL parameters: the "Design it in 3D" links on 9 service pages now use /design-your-room#room=...&look=...
+  (27 links). designer3d.js reads #room= as well as ?room= (old links still work); served from web-shared @1e4f0d0
+  (main is over jsDelivr's 50 MB limit). Tested: #room=wardrobe&look=2 opens Wardrobe / Mirror sliding.
+  abjtools.js (style quiz) still builds ?room= links in the browser after a click; crawlers don't see them.
+- Hreflang vs HTML lang (/pl /lt /ru): Tilda has one site-wide language, so a first-line script sets <html lang> on each page.
+  Google and screen readers see it; Screaming Frog in text-only mode still reads lang="en" (platform limit).
+- Titles over 561 px: Letchworth -> "Kitchens & Wardrobes Letchworth Garden City | ABJ", Leighton Buzzard ->
+  "Fitted Kitchens & Wardrobes Leighton Buzzard | ABJ" (title, SEO title and social title).
+- Missing alt text: 97 town pages, every <img alt=""> with an ABJ photo now described (list thumbs + hover preview);
+  Yaxley's six thumbs named by their list item. gen.py now writes the alt for list thumbs.
+- Not changed: "Go back" arrow on blog posts (Tilda's own button, has aria-label), H2 multiple, external outlinks (photo
+  credits and socials), image title attributes (not used by Google).
