@@ -469,7 +469,7 @@ def m_make(d, m, used):
         al = ', '.join('<a href="%s">%s</a>' % (SERV[x][0], SERV[x][1].lower()) for x in also)
         return ('<section class="tw-mk" aria-label="What we make"><div class="w">\n <div class="sh rv"><div><span class="kick">Made in Peterborough</span><h2 style="margin-top:16px">%s</h2></div><p>%s</p></div>\n <div class="tw-bento%s rv">%s</div>\n <p class="tw-also rv">%s%s, <a href="/bespoke-hallways">hallways</a> and <a href="/bespoke-decors-peterborough">wall panelling</a>.</p>\n</div></section>'
                 % (m['title'], m['text'], ' r' if m.get('rev') else '', tiles, m.get('also', 'We also make '), al))
-    lis = ''.join('<li><a href="%s" data-i="%d"><img loading="lazy" src="%s" alt=""><i>%02d</i><b>%s</b><span>%s</span></a></li>' % (SERV[r][0], i, src(a[0]), i + 1, SERV[r][1], SERV[r][2][v]) for i, (r, a) in enumerate(picks))
+    lis = ''.join('<li><a href="%s" data-i="%d"><img loading="lazy" src="%s" alt="%s"><i>%02d</i><b>%s</b><span>%s</span></a></li>' % (SERV[r][0], i, src(a[0]), a[1], i + 1, SERV[r][1], SERV[r][2][v]) for i, (r, a) in enumerate(picks))
     pv = ''  # 23 Dec 2026: preview imgs are built in the browser from the list thumbs (JS_IDX), so no photo is listed twice
     return ('<section class="tw-ix tw-mk" aria-label="What we make" style="background:var(--lin2)"><div class="w g">\n <div class="rv">\n  <span class="kick">Made in Peterborough</span>\n  <h2>%s</h2>\n  <ul class="tw-idx">%s</ul>\n </div>\n <figure class="tw-pv rv" aria-hidden="true">%s</figure>\n</div></section>'
             % (m['title'], lis, pv))
