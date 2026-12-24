@@ -3293,3 +3293,15 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
   Yaxley's six thumbs named by their list item. gen.py now writes the alt for list thumbs.
 - Not changed: "Go back" arrow on blog posts (Tilda's own button, has aria-label), H2 multiple, external outlinks (photo
   credits and socials), image title attributes (not used by Google).
+
+## 24 Dec 2026 (evening): GA4 + Search Console review
+- GSC 28 days: 180 clicks (215 before), 37.1K impressions (22.6K), CTR 0.5%, avg position 29.2 (20.9). Brand terms steady.
+  Money terms slid ~15-20 places from ~10 Nov (Nov core update 10-24 Nov, Dec core + spam update from 2 Dec):
+  kitchens peterborough 20>42, fitted kitchens peterborough 17.5>40.7, kitchen design peterborough 18.7>37.2,
+  kitchen fitters peterborough 14.3>33.1, fitted wardrobes peterborough 18.2>30.1. No manual actions.
+  Google splits each of these across 6-9 ABJ pages (homepage + Peterborough sub-pages), none ranking well.
+- Indexing: 179 indexed, 107 crawled-not-indexed (89 are new town pages, days old), 60 x 404 are old junk URLs.
+- GA4 28 days: 256 sessions, 20 key events (generate_lead 7, whatsapp_click 12, phone_call 1); Paid Search 29 sessions, 0 leads;
+  form_submit_attempt 11 vs generate_lead 7.
+- Fix 1: sub-pages now link to the main pages with descriptive anchors ("kitchens page" -> "fitted kitchens in Peterborough"
+  etc. on 5 kitchen pages; "All wardrobes" -> "All fitted wardrobes" on 3 wardrobe pages).
