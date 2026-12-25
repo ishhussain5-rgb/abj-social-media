@@ -3314,3 +3314,12 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
   matching service pages): since 9 Oct 89 clicks, £82.85, 6 leads (5 calls from ads + 1 WhatsApp) = £13.81 each.
   Added campaign negatives "abj", "ab joinery", uk (brand searches already rank #1 free; national research terms). 55 negatives.
 - Reminder set for 26 Jan 2027 to review GSC/indexing/form errors/search terms.
+
+## 25 Dec 2026: whole-site mistake audit, fixes
+- Ish: fix all except legal pages, the town page rewrite, the Offers wording and the Ombudsman line. Street names stay.
+- READY, waiting for a Tilda sign-in: `fix_1225.js` (@cfa71ea), tested on a full copy of the site (297 pages, 164 sentences changed,
+  0 broken JSON). Run in a Tilda tab after abjrec.js: `abj1225([[pageid, path], ...], 3)`; resumes through localStorage 'fx1225'.
+- Brochures rebuilt without prices, 100 miles: web-media-s @fb26e45. Shared layer script 9e32e0671c.js on web-shared @1af08b0.
+- Blog skin with the one-line laptop header: web-shared @d986dd8a72a6db25e1f0b91e964991dcfb565fcb (swap the e8baeb2... pin in the site HEAD, same length).
+- Still to do in Feeds: 80 -> 100 miles in 3 posts, prices + "over 20 years" in the design survey post, "typical price ranges" in the media wall post.
+- Footer page 346585603: "from our Peterborough workshop for over 20 years" (hidden, still in the code).
