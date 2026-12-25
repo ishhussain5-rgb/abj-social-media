@@ -53,22 +53,21 @@ def face(fam, file, weight, style='normal'):
     return "@font-face{font-family:'%s';font-weight:%d;font-style:%s;src:url(%s) format('woff2')}" % (
         fam, weight, style, b64(os.path.join(FONTS, file), 'font/woff2'))
 
-# Guide "from" prices. Kitchens and media walls: ABJ's own published figures. The rest: UK market averages
-# (Which? Aug 2026, Checkatrade, Hammonds price guide), to be confirmed by ABJ.
+# What shapes the price, in words only: Ish asked for every guide price to come out (Dec 2026).
 PRICES = [
-    ('Kitchens', 'From around £2,500', 'Compact kitchen. Typical medium kitchen with quartz: £7,000 to £9,500.'),
-    ('Fitted wardrobes', 'From around £1,500', 'Typical three-door fitted wardrobe: around £2,900.'),
-    ('Fitted bedrooms', 'From around £3,000', 'Wardrobes and bedside units for a small room.'),
-    ('Media walls', 'From around £1,000', 'TV unit with shelves. Wall-to-wall designs: £3,200 to £4,500.'),
-    ('Storage', 'From around £1,000', 'Under-stairs storage. Alcove units: around £1,900 to £2,800.'),
-    ('Home offices', 'Priced at your visit', 'Fitted desks and shelving, quoted after a free design visit.'),
+    ('Kitchens', 'Size and style', 'How many cabinets you need, plus the doors and worktop you choose.'),
+    ('Fitted wardrobes', 'Width and interior', 'Drawers and mirrors add more than plain hanging.'),
+    ('Fitted bedrooms', 'Room by room', 'From wardrobes alone to a full headboard wall.'),
+    ('Media walls', 'Size and finish', 'A TV unit is simplest; a full wall with a fire is the biggest job.'),
+    ('Storage', 'Space and layout', 'Pull-out drawers take more making than open shelves.'),
+    ('Home offices', 'Desk to study wall', 'From a desk in an alcove to a full study.'),
 ]
 FINE = ('AB Joinery Kitchens and Bedrooms Ltd t/a ABJ Kitchens and Bedrooms is an introducer appointed representative of Ideal Sales Solutions Ltd '
         'T/A Ideal4Finance. Ideal Sales Solutions is a credit broker and not a lender (FRN 703401). Finance is available subject to status. '
         'The rate offered is provisional and will depend upon personal circumstances, the loan amount and term.')
 # word for word from the website (Google reviews); no names
 REVIEWS = {
-    'kitchen': ('ABJ Kitchens and Bedrooms designed and fitted me a lovely kitchen with quality units and quartz worktop. Great attention to detail. The finished result is better than we could have imagined.', 'Google review · Kitchen'),
+    'kitchen': ('ABJ Kitchens and Bedrooms Ltd designed and fitted me a lovely kitchen with quality units and quartz worktop. Great attention to detail. … The finished result is better than we could have imagined.', 'Google review · Kitchen'),
     'wardrobes': ('I had my kitchen fitted in 2021 and now have had wardrobes for 3 rooms. Great prices and quality materials. From the drawings to completion all in 3 weeks.', 'Google review · Wardrobes'),
     'media': ('We cannot recommend ABJ Joinery highly enough. From our very first enquiry through to the completed installation of our media wall, every member of the team provided a truly first-class service.', 'Google review · Media wall'),
 }
@@ -222,10 +221,10 @@ def head(kick, title, intro=None):
 
 def p_process(steps, prices, n, loc, intro=None, note=None, cols=3, band=118):
     intro = intro or 'Every room is priced individually. After your free design visit you receive an itemised quote, so you can see exactly where the money goes.'
-    note = note or 'Guide prices are for made-to-measure furniture, fitted; larger rooms, premium finishes, worktops and appliances add to them.'
+    note = note or 'Your quote covers made-to-measure furniture, delivered and fitted; larger rooms, premium finishes, worktops and appliances add to it.'
     return page('''<div class="pad dk" style="height:%dmm"><div class="k">How it works</div><h2>From first visit to final fitting</h2>
 <div class="steps">%s</div></div>
-<div class="pad" style="padding-top:12mm"><div class="k">Guide prices</div><div class="hd2" style="margin-bottom:0"><h2>What to budget</h2><p>%s</p></div>
+<div class="pad" style="padding-top:12mm"><div class="k">Your quote</div><div class="hd2" style="margin-bottom:0"><h2>What shapes the cost</h2><p>%s</p></div>
 <div class="pr" style="grid-template-columns:repeat(%d,1fr)">%s</div>
 <p style="margin-top:4mm;font-size:9.6pt;color:#1b2321"><b style="font-weight:600">Interest-free finance</b> is available on projects over £6,000 with a 50%% deposit, subject to status.</p>
 <p class="fine">%s %s</p></div>''' % (band,
@@ -286,7 +285,7 @@ LOCAL_C = [('abj-st-us-white', '50% 50%', 'Under the stairs', 'Drawers and cupbo
            ('abj-dc-lit-display', '50% 45%', 'Display cabinets', 'Glass doors and lit shelves for the things you want on show.'),
            ('abj-mediawalls-t-display', '50% 50%', 'Living rooms', 'Floating cabinets and shelving around the television.')]
 DIST = {'oakham': ('25 miles', 'From our workshop'), 'cambridge': ('45 minutes', 'From our workshop'),
-        'march-whittlesey-chatteris': ('From 6 miles', 'From our workshop'), 'peterborough': ('80-mile', 'Service radius')}
+        'march-whittlesey-chatteris': ('From 6 miles', 'From our workshop'), 'peterborough': ('100-mile', 'Service radius')}
 FILE = {'march-whittlesey-chatteris': 'abj-fenland-brochure', 'peterborough': 'abj-brochure'}
 
 def towns():
@@ -310,7 +309,7 @@ def town_spec(slug, t, idx):
     pl = t['pl']; short = t.get('short', pl); gen = t.get('general')
     cv = COVERS[idx % 4]
     m = re.search(r'(?:around|about) (\d+) miles from', t['dp'])
-    dist = DIST.get(slug) or ((m.group(1) + ' miles', 'From our workshop') if m else ('80-mile', 'Service radius'))
+    dist = DIST.get(slug) or ((m.group(1) + ' miles', 'From our workshop') if m else ('100-mile', 'Service radius'))
     first = ['March', 'Whittlesey', 'Chatteris'] if slug.startswith('march') else ([] if gen else [pl])
     s = {
         'place': 'Peterborough' if gen else short, 'file': FILE.get(slug, 'abj-%s-brochure' % slug),
@@ -363,16 +362,16 @@ def build(s):
         ('kc-kr-light-l', '50% 70%', 'Handleless', 'Clean lines and integrated rails, made for open-plan living.'),
         ('abj-kitchens-tile-shaker', '50% 55%', 'Shaker', 'Timeless framed doors, painted in any colour from navy to sage.'),
         ('kc-inframe-l', '50% 40%', 'In-frame', 'Furniture-quality detailing for period and country homes.')], 44)
-        + '<span class="tag">Kitchens from around £2,500</span>', 4, L))
+        + '<span class="tag">Free design visit and 3D design</span>', 4, L))
     P.append(p_split('kc-kr-island-l', '50% 50%', '''<div class="k">Featured project</div><h2>An open-plan kitchen, bar &amp; dining space</h2>
-<p style="margin-top:6mm">A handleless light grey kitchen with a hob island, a dark bar wall with lit shelving and a dining table for ten, all designed around one long, bright room at King’s Road, Peterborough.</p>%s
+<p style="margin-top:6mm">A handleless light grey kitchen with a hob island, a dark bar wall with lit shelving and a dining table for ten, all designed around one long, bright room at Kings Road, Peterborough.</p>%s
 <div class="g2" style="margin-top:8mm">%s%s</div>''' % (ul([
         ('Induction hob island', 'With a pop-up downdraft extractor and an illuminated breakfast bar'),
         ('Bar wall with lit shelving', 'Dark woodgrain units, made and fitted by our own team'),
         ('Storage that disappears', 'Organised cutlery drawers and tall larder housings')]),
         fig('kc-kr-bar-l', 44, 46, 'The bar wall'), fig('kc-kr-detail-l', 44, 46, 'Lit breakfast bar')), 5, L, right=True, dark=True))
     P.append(p_split('abj-w-sliding-white', '50% 50%', '''<div class="k">Fitted wardrobes</div><h2>Wardrobes that use <em>every</em> centimetre</h2>
-<p style="margin-top:6mm">%s</p><span class="tag" style="align-self:flex-start">Wardrobes from around £1,500</span>%s
+<p style="margin-top:6mm">%s</p><span class="tag" style="align-self:flex-start">Made to measure, wall to wall</span>%s
 <div class="g2" style="margin-top:8mm">%s%s</div>''' % (E(s['wardrobe_text']), ul([
         ('Sliding wardrobes', 'Mirrored, glass or woodgrain doors on smooth, quiet runners'),
         ('Hinged wardrobes', 'Full-height doors scribed to walls, ceilings and slopes'),
@@ -381,8 +380,8 @@ def build(s):
         fig('abj-w-walkin-oak', 44, 40, 'Walk-in wardrobe'), fig('abj-wardrobes-t-interiors', 44, 40, 'Internal drawers')), 6, L))
     P.append(page('<div class="pad">%s%s%s</div>' % (
         head('Bedrooms & media walls', 'One room, designed<br>as a <em>whole</em>', s['bedroom_text']),
-        cards([('abj-b-white-oak', '50% 50%', 'Fitted bedrooms', 'Wardrobes, headboard walls, bedside units and dressing tables in one matching design.', 'From around £3,000'),
-               ('abj-mediawalls-t-fire', '50% 50%', 'Media walls', 'Recessed screens, electric fires, hidden cables and lit shelving, built around your room.', 'From around £1,000')], 92, 2),
+        cards([('abj-b-white-oak', '50% 50%', 'Fitted bedrooms', 'Wardrobes, headboard walls, bedside units and dressing tables in one matching design.'),
+               ('abj-mediawalls-t-fire', '50% 50%', 'Media walls', 'Recessed screens, electric fires, hidden cables and lit shelving, built around your room.')], 92, 2),
         cards([('abj-b-study-nook', '50% 50%', 'Home offices', 'Fitted desks and shelving for box rooms and alcoves.'),
                ('abj-storage-t-pantry', '50% 50%', 'Storage', 'Under-stairs, alcove, pantry and utility storage.'),
                ('abj-mediawalls-t-minimal', '50% 50%', 'Wall panelling', 'Slatted and fluted panels with built-in lighting.')], 54, 3, 'margin-top:8mm')), '', 7, L))

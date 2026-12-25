@@ -32,7 +32,7 @@ def kitchens():
                ('abj-wt-island-dining', '50% 70%', 'Waterfall islands', 'The worktop carried down the side of the island to the floor.'),
                ('abj-worktops-t-quartz', '50% 50%', 'Sinks & splashbacks', 'Undermount sinks, drainer grooves, upstands and full-height splashbacks.')], 52, 3, 'margin-top:8mm')), 'dk', 4, L))
     P.append(p_split('kc-kr-island-l', '50% 50%', '''<div class="k">Featured project</div><h2>An open-plan kitchen, bar &amp; dining space</h2>
-<p style="margin-top:6mm">A handleless light grey kitchen with a hob island, a dark bar wall with lit shelving and a dining table for ten, all designed around one long, bright room at King’s Road, Peterborough.</p>%s
+<p style="margin-top:6mm">A handleless light grey kitchen with a hob island, a dark bar wall with lit shelving and a dining table for ten, all designed around one long, bright room at Kings Road, Peterborough.</p>%s
 <div class="g2" style="margin-top:8mm">%s%s</div>''' % (ul([
         ('Induction hob island', 'With a pop-up downdraft extractor and an illuminated breakfast bar'),
         ('Bar wall with lit shelving', 'Dark woodgrain units, made and fitted by our own team'),
@@ -46,8 +46,8 @@ def kitchens():
         ('3D design & quote', 'You see your kitchen in photorealistic 3D, with a clear, itemised quotation.'),
         ('Made in Peterborough', 'Every cabinet is built to order in our own workshop, to the millimetre.'),
         ('Fitted by our team', 'The team that made it fits it, backed by a minimum 12-month guarantee.')],
-        [('Compact kitchens', 'From around £2,500', 'Made in our Peterborough workshop and fitted by our own team.'),
-         ('Medium kitchens', '£7,000 to £9,500', 'A typical medium kitchen with quartz worktops.'),
+        [('Compact kitchens', 'The simplest start', 'Made in our Peterborough workshop and fitted by our own team.'),
+         ('Medium kitchens', 'Room for more', 'Quartz or granite adds more than laminate or solid wood.'),
          ('Larger kitchens', 'Priced at your visit', 'Bigger rooms, premium worktops and appliances add to the price.'),
          ('Kitchen islands', 'Priced with your design', 'Depends on its size, the cabinets inside it, the worktop and any seating or sink.'),
          ('Worktops', 'Priced at your visit', 'Quartz, granite, solid wood and laminate, for a new kitchen or your existing cabinets.'),
@@ -55,7 +55,7 @@ def kitchens():
         intro='Our surveyor gives you a rough idea of cost at the free visit, and the designer’s itemised quote that follows shows the actual price, including fitting.',
         note='Prices include cabinets made to measure in our workshop, doors, handles, plinths and end panels, the worktops listed on your quote, and delivery and fitting by our own team. Appliances, plumbing and electrics, building work, plastering and flooring are extra unless they are on your quote.', band=112))
     P.append(p_reviews([REVIEWS['kitchen']], 'Kitchen questions', [
-        ('How much does a bespoke kitchen cost?', 'A compact bespoke kitchen, made and fitted, starts from around £2,500, and a typical medium kitchen with quartz worktops comes to around £7,000 to £9,500. Larger kitchens, islands, premium worktops and appliances cost more, and your itemised quote gives the exact price.'),
+        ('How much does a bespoke kitchen cost?', 'It depends on the size of the room, the doors and the worktop you choose. Our surveyor gives you a rough idea at the free visit, and our designers then send an itemised quote with the real cost, fitting included. Larger kitchens, islands, premium worktops and appliances cost more.'),
         ('Do you manufacture your own kitchens?', 'Yes. Every cabinet is made to order in our Peterborough workshop. This allows us to create non-standard sizes, work around awkward spaces and maintain direct control over quality.'),
         ('Which worktops can you supply?', 'We can supply and install quartz, granite, solid wood, compact laminate and high-pressure laminate worktops, together with matching upstands, splashbacks and full-height stone options where suitable.'),
         ('How much does a kitchen island add?', 'It depends on the size of the island, the cabinets inside it, the worktop and whether it has seating or a sink. We price it as part of your design, so you can see the difference it makes before you decide.')], 8, L))
@@ -87,7 +87,7 @@ def bedrooms():
         ('Made to fit sloping ceilings, alcoves and uneven walls', None)]),
         fig('abj-b-white-oak', 44, 46, 'Headboard wall', '35% 50%'), fig('abj-bedrooms-t-fitted', 44, 46, 'Television wall')), 4, L, right=True, dark=True))
     P.append(p_split('abj-w-sliding-white', '50% 50%', '''<div class="k">Fitted wardrobes</div><h2>Wardrobes built to make <em>every</em> inch count</h2>
-<p style="margin-top:6mm">Hinged or sliding, painted or woodgrain, built wall to wall and floor to ceiling, even under a sloping roof.</p><span class="tag" style="align-self:flex-start">Wardrobes from around £1,500</span>%s
+<p style="margin-top:6mm">Hinged or sliding, painted or woodgrain, built wall to wall and floor to ceiling, even under a sloping roof.</p><span class="tag" style="align-self:flex-start">Made to measure, wall to wall</span>%s
 <div class="g2" style="margin-top:8mm">%s%s</div>''' % (ul([
         ('Fitted & hinged', 'Wall-to-wall doors that follow alcoves, chimney breasts and eaves'),
         ('Sliding', 'Space-saving doors in mirror, glass, woodgrain or painted panels'),
@@ -109,13 +109,13 @@ def bedrooms():
         ('3D design & quote', 'You see wardrobes, bedside units and any dressing table together in 3D, with a quote that lists each piece.'),
         ('Made in Peterborough', 'Every piece is made to your room’s measurements in our workshop, so the finishes match across the room.'),
         ('Fitted by our team', 'Our fitters install the whole room and finish it to the walls and ceiling, backed by our minimum 12-month guarantee.')],
-        [('Fitted wardrobes', 'From around £1,500', 'Typical three-door fitted wardrobe: around £2,900.'),
-         ('Fitted bedrooms', 'From around £3,000', 'Wardrobes and bedside units for a small room.'),
+        [('Fitted wardrobes', 'Width and interior', 'Drawers and mirrors add more than plain hanging.'),
+         ('Fitted bedrooms', 'Room by room', 'From wardrobes and bedside units to a full headboard wall.'),
          ('Walk-in wardrobes', 'Priced at your visit', 'Depends on the room and the interior you choose.'),
-         ('Alcove units', '£1,900 to £2,800', 'Cupboards and shelves either side of a chimney breast.'),
-         ('Under-stairs storage', 'From around £1,000', 'Drawers and cupboards made to the staircase.'),
+         ('Alcove units', 'One side or both', 'Cupboards and shelves either side of a chimney breast.'),
+         ('Under-stairs storage', 'Drawers or doors', 'Pull-outs and doors made to the angle of the staircase.'),
          ('Desks & study nooks', 'Priced at your visit', 'Fitted desks and shelving, quoted after a free design visit.')], 8, L,
-        note='Guide prices are for made-to-measure furniture, fitted; larger rooms, premium finishes, mirrors and lighting add to them. A fitted bedroom usually takes four to six weeks to make after you sign off the design.', band=128))
+        note='Your quote covers made-to-measure furniture, delivered and fitted; larger rooms, premium finishes, mirrors and lighting add to it. A fitted bedroom usually takes four to six weeks to make after you sign off the design.', band=128))
     P.append(p_reviews([REVIEWS['wardrobes']], 'Bedroom & wardrobe questions', [
         ('What is included in a bespoke fitted bedroom?', 'A fitted bedroom can include made-to-measure wardrobes, bedside units, dressing tables, drawer packs, desks, shelves, headboards, beds, mirrors and integrated lighting. The exact combination is designed around your room and priorities.'),
         ('Can I customise the internal layout?', 'Absolutely. You can choose hanging rails, adjustable shelves, soft-close drawers, shoe storage, accessory trays, mirrors, lighting and other internal features to match how you use the bedroom.'),
@@ -148,31 +148,31 @@ def mediawalls():
         ('Made to fit alcoves, chimney breasts and full walls', None)]),
         fig('abj-decors-t-mediadetail', 44, 46, 'The detail'), fig('abj-decors-t-slatted', 44, 46, 'Slatted panelling')), 4, L, right=True, dark=True))
     P.append(page('<div class="pad">%s%s%s</div>' % (
-        head('Sizes & guide prices', 'Four ways to <em>build</em> it', 'Guide prices include making, delivery and fitting. Painted-look or gloss finishes add roughly 10 to 20%.'),
-        cards([('abj-st-unit', '50% 45%', 'TV unit & shelves', 'A compact unit with shelving.', 'From around £1,000 to £1,550'),
-               ('abj-dc-slat-alcove', '50% 50%', 'Alcove units', 'Cupboards and shelves either side of a chimney breast.', 'Around £1,900 to £2,800')], 80, 2),
-        cards([('abj-mediawalls-film-v-poster', '50% 50%', 'Full wall', 'Floor to ceiling on one wall.', 'Around £2,500 to £3,500'),
-               ('abj-mediawalls-A-v-poster', '50% 55%', 'Wall to wall', 'A design that fills the whole wall.', 'Around £3,200 to £4,500')], 80, 2, 'margin-top:8mm')), '', 5, L))
+        head('Sizes', 'Four ways to <em>build</em> it', 'From a single unit to a whole wall. Every quote includes making, delivery and fitting.'),
+        cards([('abj-st-unit', '50% 45%', 'TV unit & shelves', 'A compact unit with shelving, and the simplest place to start.'),
+               ('abj-dc-slat-alcove', '50% 50%', 'Alcove units', 'Cupboards and shelves either side of a chimney breast.')], 80, 2),
+        cards([('abj-mediawalls-film-v-poster', '50% 50%', 'Full wall', 'Floor to ceiling on one wall.'),
+               ('abj-mediawalls-A-v-poster', '50% 55%', 'Wall to wall', 'A design that fills the whole wall, and the biggest job.')], 80, 2, 'margin-top:8mm')), '', 5, L))
     P.append(page('<div class="pad">%s%s<div class="two" style="margin-top:9mm;padding-top:7mm;border-top:.25mm solid rgba(243,238,230,.18)">'
         '<div><h3>What sets the price</h3><p style="margin-top:3mm;font-size:10.6pt">The size of the wall and the finish set most of the price. These extras are the ones people ask about most. Your 3D design shows each one separately, so you can see what it adds before you decide.</p></div>'
         '<div><h3>Electric fires</h3><p style="margin-top:3mm;font-size:10.6pt">The fire itself depends on the make and size you choose. We build it into the joinery and price it with your design, so you can see the full cost before you decide.</p></div></div></div>' % (
-        head('Finishing touches', 'Extras, and what they <em>cost</em>', 'Woodgrain and matt finishes cost least; painted-look doors add around 10% and high gloss around 20%.'),
-        cards([('abj-dc-dark-slat', '50% 50%', 'LED lighting', 'Lit niches and strips.', 'From around £200'),
-               ('abj-dc-lit-display', '50% 45%', 'Glass display doors', 'For the things you want on show.', 'From around £245'),
-               ('abj-dc-slat-shelves', '50% 50%', 'Slatted panels', 'Acoustic timber slats.', 'From around £125'),
-               ('abj-decors-t-accents', '50% 50%', 'Drawers', 'Fitted where you need them.', 'From around £150')], 118, 4)), 'dk', 6, L))
+        head('Finishing touches', 'Extras worth <em>having</em>', 'Woodgrain and matt finishes cost least; painted-look and high gloss doors cost a little more.'),
+        cards([('abj-dc-dark-slat', '50% 50%', 'LED lighting', 'Lit niches and strips.'),
+               ('abj-dc-lit-display', '50% 45%', 'Glass display doors', 'For the things you want on show.'),
+               ('abj-dc-slat-shelves', '50% 50%', 'Slatted panels', 'Acoustic timber slats.'),
+               ('abj-decors-t-accents', '50% 50%', 'Drawers', 'Fitted where you need them.')], 118, 4)), 'dk', 6, L))
     P.append(p_process([('Design visit', 'We measure the wall and check your TV size, sockets, aerial point and where the cables need to go.'),
         ('3D design & quote', 'You see the wall in 3D, with any fire, lighting and storage in place, and a quote that lists every part.'),
         ('Made in Peterborough', 'The frame, panels and cabinets are made to your wall in our workshop, with cable routes planned in.'),
         ('Fitted by our team', 'We install the wall and leave it ready for your TV, covered by our minimum 12-month guarantee.')],
-        [('TV unit & shelves', '£1,000 to £1,550', 'A compact unit with shelving.'),
-         ('Alcove units', '£1,900 to £2,800', 'Cupboards and shelves either side.'),
-         ('Full wall', '£2,500 to £3,500', 'Floor to ceiling on one wall.'),
-         ('Wall to wall', '£3,200 to £4,500', 'Filling the whole wall.'),
-         ('Lights & slats', 'From around £125', 'LED lighting from around £200, slatted panels from around £125.'),
+        [('TV unit & shelves', 'The simplest option', 'A compact unit with shelving.'),
+         ('Alcove units', 'One side or both', 'Cupboards and shelves either side.'),
+         ('Full wall', 'More storage', 'Floor to ceiling on one wall.'),
+         ('Wall to wall', 'The largest job', 'Filling the whole wall.'),
+         ('Lights & slats', 'Optional extras', 'LED lighting and slatted panels, each shown on your quote.'),
          ('Electric fire', 'Priced with your design', 'The fire depends on the make and size you choose.')], 7, L,
         intro='Send us a photo of the wall and your TV size, or book a visit. We measure up and send you a 3D design with an itemised quote.',
-        note='Guide prices include the cabinets and panels made to measure in our workshop, the finish you choose, and delivery and fitting by our own team. Lighting, glass doors, slatted panels, drawers and the electric fire are priced as extras, and each one is shown on your quote. Most media walls take four to six weeks to make once the design is approved.'))
+        note='Every quote includes the cabinets and panels made to measure in our workshop, the finish you choose, and delivery and fitting by our own team. Lighting, glass doors, slatted panels, drawers and the electric fire are priced as extras, and each one is shown on your quote. Most media walls take four to six weeks to make once the design is approved.'))
     P.append(p_reviews([REVIEWS['media']], 'Media wall questions', [
         ('Can you include an electric fireplace?', 'Yes, where suitable. We can design the joinery around an electric fireplace and consider clearances, access and ventilation. Appliance instructions must be followed.'),
         ('Can you hide all the TV cables?', 'Yes, cable management is planned into the design. We consider routes for power, HDMI, network cables, consoles, routers and other devices.'),

@@ -17,6 +17,6 @@ python3 make_all.py out/
 Source photos are the web photos from the `web-media-*` branches (`<name>.webp`). The finished PDFs are published on the
 `web-media-s` branch under `brochures/` and linked from the page layer (`web/concept/mobile/mobile.html`, `BRB`).
 
-Prices: kitchens and media walls are ABJ's own published guide prices. Wardrobes, bedrooms and storage are UK market
-averages (Which?, Checkatrade, Hammonds price guide) and should be confirmed by ABJ; home offices are "priced at your visit".
 Reviews are word for word from the website, without names.
+
+Since 25 Dec 2026 the brochures carry no guide prices (Ish asked for prices to come out); "What shapes the cost" explains it in words.
