@@ -45,27 +45,26 @@
     /* town pages: claims we cannot back up. Each line uses the town, the distance and its own villages. */
     if (/fitted-kitchens-bedrooms-/.test(path)) {
       const vm = c.match(/nearby villages including ([^.<"]{5,260})/); const V = vm ? vm[1].split(/, | and /).map(s => s.trim()).filter(Boolean) : [];
-      const k = h(path), v1 = V.length ? V[k % V.length] : '', v2 = V.length > 1 ? V[(k + 1 + (k >> 5) % (V.length - 1)) % V.length] : '';
-      const far = (T, N, i) => { const p = v1 || 'the villages'; const q = N ? 'about ' + N + ' miles' : 'within reach'; return [
-        `No, it is ${q} in a straight line, well inside the 100 miles we cover, and ${T} jobs get full days set aside so the fitting is never rushed.`,
-        `No. ${T} is ${N ? N + ' miles or so from Brassey Close' : 'well within our 100-mile area'}, and we agree the visit and the fitting days with you in advance, whether you live in the town or out at ${p}.`,
-        `No, ${N ? 'at roughly ' + N + ' miles' : 'it'} ${N ? T + ' is' : 'is'} comfortably within our 100-mile area, and so is ${p}. We book the fitting as full days on site.`,
-        `Not at all. We cover 100 miles around Peterborough and ${T} is ${N ? 'only around ' + N + ' of them' : 'well inside that'}; your fitting days are fixed once the design is approved.`,
-        `No, homes in ${T}${v1 ? ' and ' + v1 : ''} are inside our 100-mile area${N ? ', at around ' + N + ' miles' : ''}, and one team stays with the job until it is finished.`][i % 5]; };
-      rx(/No, our team covers the (\d+) or so miles to ([^.<"]{2,40}?) regularly, and we plan visits and fitting so the job is done right\./g, (m, N, T) => far(T, N, k >> 3), 'reg');
-      rx(/No, we regularly travel to ([^.<"]{2,40}?) for design visits and fitting days, and we plan the fitting so the job is done properly without rushing\./g, (m, T) => far(T, 0, k >> 3), 'reg');
+      const k = h(path), v1 = V.length ? V[k % V.length] : '', v2 = V.length > 1 ? V[(k + 1 + (k >>> 5) % (V.length - 1)) % V.length] : '';
+      const far = (T, N, i) => { const o = [
+        N ? `No, it is about ${N} miles in a straight line, well inside the 100 miles we cover, and ${T} jobs get full days set aside so the fitting is never rushed.` : `No, it is well inside the 100 miles we cover, and ${T} jobs get full days set aside so the fitting is never rushed.`,
+        N ? `Not at all. We cover 100 miles around Peterborough and ${T} is about ${N} miles away; your fitting days are fixed once the design is approved.` : `Not at all. We cover 100 miles around Peterborough and ${T} is well inside that; your fitting days are fixed once the design is approved.`];
+        if (v1) o.push(
+        `No. ${T} is ${N ? N + ' miles or so from Brassey Close' : 'well within our 100-mile area'}, and we agree the visit and the fitting days with you in advance, whether you live in the town or out at ${v1}.`,
+        `No, ${T} is comfortably within our 100-mile area${N ? ' at roughly ' + N + ' miles' : ''}, and so is ${v1}. We book the fitting as full days on site.`,
+        `No, homes in ${T} and ${v1} are inside our 100-mile area${N ? ', at around ' + N + ' miles' : ''}, and one team stays with the job until it is finished.`);
+        return o[i % o.length]; };
+      rx(/No, our team covers the (\d+) or so miles to ([^.<"]{2,40}?) regularly, and we plan visits and fitting so the job is done right\./g, (m, N, T) => far(T, N, k >>> 3), 'reg');
+      rx(/No, we regularly travel to ([^.<"]{2,40}?) for design visits and fitting days, and we plan the fitting so the job is done properly without rushing\./g, (m, T) => far(T, 0, k >>> 3), 'reg');
       rx(/No, we cover ([^.<"]{2,40}?) and villages like ([^.<"]{2,40}?) regularly, planning each fitting so it(?:’|&rsquo;|')s done properly\./g, (m, T, v) => `No, ${T} and villages like ${v} are inside our 100-mile area, and we plan each fitting so it is done properly.`, 'reg');
-      rx(/These are the ([^.<"]{2,40}?) homes we design for most often\./g, (m, T) => { const a = v1 || T, b = v2 || T; return [
-        `Whether you live in ${T} itself or out at ${a}, one of these will look familiar.`,
-        `Pick the ${T} home closest to yours and see where we would start.`,
-        `Older house or newer estate, ${a} or ${b}: here is where we would begin.`,
-        `Three kinds of home you will find around ${T}, and what we would change first.`,
-        `From ${a} to ${b}, each type of house needs something different.`][(k >> 4) % 5]; }, 'most');
+      rx(/These are the ([^.<"]{2,40}?) homes we design for most often\./g, (m, T) => { const o = [`Pick the ${T} home closest to yours and see where we would start.`, `Here are the kinds of home you will find around ${T}, and what we would change first.`];
+        if (v1 && v2 && v1 !== v2) o.push(`Whether you live in ${T} itself or out at ${v1}, one of these will look familiar.`, `Older house or newer estate, ${v1} or ${v2}: here is where we would begin.`, `From ${v1} to ${v2}, each type of house needs something different.`);
+        return o[(k >>> 4) % o.length]; }, 'most');
       rx(/From ([^.<"]{2,40}?) to the centre of ([^.<"]{2,40}?), these are the homes we see most\./g, (m, v, T) => [
         `From ${v} to the centre of ${T}, find the home that looks like yours.`,
         `Homes change a lot between ${v} and the centre of ${T}; here are ideas for each kind.`,
         `In ${v}, ${T} or in between, start with the house most like your own.`,
-        `Here is what we would suggest for homes around ${T}, ${v} included.`][(k >> 4) % 4], 'most');
+        `Here is what we would suggest for homes around ${T}, ${v} included.`][(k >>> 4) % 4], 'most');
       rep('and that’s where most of our work is', 'and those are the homes we design for here', 'most'); rep('and that&rsquo;s where most of our work is', 'and those are the homes we design for here', 'most');
       rx(/and most of our Kempston jobs start with the same question: how do we/g, 'and the question is usually the same: how do we', 'most');
       rep('Villages around Cambridge we regularly visit', 'Villages around Cambridge we cover', 'reg');
