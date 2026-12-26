@@ -3364,3 +3364,12 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
 - Fixed a wrong line that said "our Peterborough workshop in <town>": coventry, sudbury, wymondham, plus one line each on gainsborough, ilkeston and great-dunmow (those two pages, gainsborough and great-dunmow, still need a full rewrite; dunmow scores 61% shared, so re-check the "skipped as mostly unique" list at the end).
 - Distance lines are now worded differently on every page (the checker flagged the old pattern).
 - Next: leamington-spa, retford, ripley and on outwards. 111 town pages left.
+
+## Town rewrite, batches 6 to 10 (26 Dec 2026) LIVE: every town page done
+Ish: "Please continue and do the whole lot of remaining pages".
+- Batch 6 (52 towns, tag `rewrite6-20261226`), batch 7 (36, `rewrite7-20261226`), batches 8 + 9 (31 + 2 one-line patches, `rewrite8-20261226`), batch 10 (oakham, kings-lynn, cambridge captions, `rewrite10-20261226`).
+- batch6, 7 and 8.json hold one ARRAY per town in node order ("=" keeps the original line, a leading "$ " marks the price answer and is stripped). batch5, 9 and 10.json are keyed by node index.
+- The towns skipped earlier as "mostly unique" were not: the checker missed names with hyphens or apostrophes. All rewritten here (letchworth, bishops-stortford, great-dunmow, burton-upon-trent, hampstead-highgate, barton-upon-humber, henley-on-thames, great-yarmouth).
+- Shared six-word runs across all 247 town pages after the job: median 11%, before 60-85%. Only short labels, H1, census lines, finance wording and photo credits still repeat.
+- Oakham keeps two original FAQ questions, because its FAQ schema sits in the page head and must match.
+- Not changed: the booking section height (.bk) and one or two photo sections, slightly over one desktop screen. Needs Ish's yes.
