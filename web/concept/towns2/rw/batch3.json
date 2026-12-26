@@ -50,7 +50,7 @@
 "82": "Littleport, Soham, Witchford and Sutton are all part of the same round. Ely is about 30 miles from our showroom and we will go as far as 100. For villages not on that list,",
 "84": "and we will say yes or no on the spot.",
 "96": "Think of three kitchens: a simple one, a good one and the one you would have if money were no object. Tell the surveyor which you are aiming for. The designers then give you a full cost for it, fitting included.",
-"97": "Do you mind if we just come to browse?"
+"97": "Is the showroom open to look round?"
 },
 "newark-on-trent": {
 "3": "Bespoke kitchens, wardrobes, bedrooms and media walls for Newark homes, from the Georgian houses around the Market Place to the new builds in Balderton and Fernwood. The town held out through three sieges. We cannot promise that of a larder, but we can make it a big one.",
@@ -143,7 +143,7 @@
 "73": "With a view of the yard",
 "80": "For the outbuildings and the hall, ask about",
 "87": "Next stop: your house",
-"88": "Baldock is roughly 41 miles from our Peterborough workshop, straight down the A1, measured as the crow flies. It is one of the simplest routes we have, with hardly a corner in it.",
+"88": "One road, the A1, runs nearly all the 41 miles between our workshop and Baldock, measured as the crow flies. There is hardly a corner in it.",
 "91": "The surveyor comes with a laser and leaves with a plan of the room, warts and all. In between you get to say what you would keep, what you would burn and what you have always wanted. That hour is free.",
 "94": "A few days’ thinking produces the first design. You will find the price next to it, broken down so far that you can take out a single shelf and see the difference.",
 "96": "Then the saws start. Your kitchen or bedroom is cut and put together a few steps from our showroom.",
@@ -191,7 +191,7 @@
 "89": "Next, the drawing office. You see the room from the driver’s seat as well as the showroom floor, and each part has its own price.",
 "91": "Then the workshop, where carcasses are squared and doors are hung and adjusted until the gaps are even.",
 "94": "Finally delivery. We fit it, run through how everything works and hand over a 12-month guarantee along with the keys, so to speak. Allow one to two weeks for a kitchen.",
-"95": "Lathbury, Sherington, Moulsoe and nearby",
+"95": "Lathbury, Sherington and the river villages",
 "108": "Book it in for a service, or start again from the ground up? Send a photo on WhatsApp from wherever you are, Lathbury or the High Street, and we will give you an honest opinion. The visit, the design and the itemised price come free.",
 "114": "Newport Pagnell: under the bonnet",
 "115": "Lift the lid on our work at 3 Brassey Close, Peterborough PE1 2AZ, where the cabinets are open and the joints are on show. For a quick question,",
@@ -207,12 +207,13 @@
 "130": "Is there a warranty document?",
 "131": "You get our 12-month guarantee, covering what we make and how we fit it. Branded parts may carry their makers’ cover as well.",
 "132": "Is the workshop near the showroom?",
-"133": "Next door, at 3 Brassey Close, Peterborough PE1 2AZ. Weekdays run from 8am to 6pm and Saturday from 10am to 2pm. Let us know you are coming on 01733 686767."
+"133": "Next door, at 3 Brassey Close, Peterborough PE1 2AZ. Weekdays run from 8am to 6pm and Saturday from 10am to 2pm. Say when to expect you on 01733 686767.",
+"6": "Newport Pagnell in three dates"
 },
 "lutterworth": {
 "3": "Bespoke kitchens, wardrobes, bedrooms and media walls for Lutterworth homes, from the timber-framed houses on Church Street to the family homes and new builds around town. The jet engine was worked out round here by a man with a good idea and very little space.",
 "11": "Across the county to Lutterworth",
-"12": "Lutterworth is about 42 miles from Brassey Close as the crow flies. By Whittle’s standards that is a few minutes; by van it takes rather longer, so we bring sandwiches and stay all day.",
+"12": "A crow would fly about 42 miles to get from Brassey Close to Lutterworth. By Whittle’s standards that is a few minutes; by van it takes rather longer, so we bring sandwiches and stay all day.",
 "23": "A small market town with a long story. It gave England a Bible people could read and an engine people could fly on, which is not bad for one High Street.",
 "49": "Big ideas for small Lutterworth rooms",
 "50": "Three starting points, and in each of them one change that makes the rest easier.",
@@ -283,7 +284,7 @@
 "125": "Viewing is six days a week at 3 Brassey Close, Peterborough PE1 2AZ, about 43 miles from Horncastle, and nothing is behind a rope. Or",
 "127": "and bid us good morning.",
 "132": "Which of the Wolds villages do you cover?",
-"133": "Woodhall Spa, Thimbleby, West Ashby, Coningsby, Tetford, Wragby, Mareham le Fen and Winceby. Others too, if you ask.",
+"133": "Woodhall Spa, Thimbleby, West Ashby, Coningsby, Tetford, Wragby, Mareham le Fen and Winceby are the ones we name first. Others too, if you ask.",
 "134": "Do many firms refuse to come out here?",
 "135": "We cannot speak for them, but we do not. It is around 43 miles, and we would rather drive it than let you settle for something off a shelf.",
 "136": "We are not in a hurry. Does that help?",
@@ -328,7 +329,8 @@
 "116": "What if a hinge starts to squeak in month eleven?",
 "117": "Then it is still under guarantee. Tell us and we will put it right, as anything we make and fit is covered for 12 months.",
 "118": "Could we try the drawers before we order?",
-"119": "Please do. There are plenty at 3 Brassey Close, Peterborough PE1 2AZ, where we are open from 8am until 6pm, Monday to Friday, and from 10am until 2pm on Saturday. Ring 01733 686767 and we will put the kettle on."
+"119": "Please do. There are plenty at 3 Brassey Close, Peterborough PE1 2AZ, where we are open from 8am until 6pm, Monday to Friday, and from 10am until 2pm on Saturday. Ring 01733 686767 and we will put the kettle on.",
+"0": "Loughborough · LE11 · Leicestershire"
 },
 "saffron-walden": {
 "3": "Bespoke kitchens, wardrobes, bedrooms and media walls for Saffron Walden homes, from the timber-framed and pargetted houses in the old town to the family homes and new builds around it. The plasterers here could not leave a plain wall alone. We are tempted to agree with them.",
@@ -362,7 +364,8 @@
 "109": "Should we wait until the decorating is done?",
 "110": "The other way round is easier. Fit first, decorate after, and the painter can finish up to the edges. Plan on four to six weeks for making and one to two weeks for fitting a kitchen before the brushes come out.",
 "111": "How do we get to you from here?",
-"112": "Up the M11 and the A14, then the A1. It is roughly 44 miles in a straight line to 3 Brassey Close, Peterborough PE1 2AZ, and we are in on weekdays from 8am to 6pm and Saturdays from 10am to 2pm. Save 01733 686767 in case you get lost."
+"112": "Up the M11 and the A14, then the A1. It is roughly 44 miles in a straight line to 3 Brassey Close, Peterborough PE1 2AZ, and we are in on weekdays from 8am to 6pm and Saturdays from 10am to 2pm. Save 01733 686767 in case you get lost.",
+"7": "Saffron Walden, from castle to maze"
 },
 "hitchin": {
 "2": "Bespoke kitchens, wardrobes, bedrooms and media walls for Hitchin homes, from the Tudor and Georgian houses of Bancroft and Tilehouse Street to the family homes and new builds around town. A drawer that smells faintly of lavender is up to you. A drawer that shuts is up to us.",
@@ -382,7 +385,7 @@
 "65": "Whatever you choose below, it is made once and made for you.",
 "76": "For linen, books and lavender bags, add",
 "83": "Four chapters, one happy ending",
-"84": "Hitchin is roughly 44 miles from our Peterborough workshop, straight down the A1, measured as the crow flies. We go past Baldock and take the next turning; you could not make it much simpler.",
+"84": "Hitchin comes a turning after Baldock on the A1, roughly 44 miles from our Peterborough workshop as the crow flies. You could not make it much simpler.",
 "87": "Chapter one is a conversation. We sit in the room, in Hitchin or Ickleford, and ask how you used it last week, not how you think you ought to. The tape comes out later, and the bill does not come at all.",
 "90": "Chapter two has pictures. You can walk round the new room on screen, open the doors and read the price of each, then ask for changes until it feels like yours.",
 "92": "Chapter three happens without you. The parts are cut in Peterborough, the edges sealed and the carcasses built, in a workshop that smells pleasantly of sawdust.",
@@ -488,7 +491,8 @@
 "139": "Can you show us what we would get for a set amount?",
 "140": "Yes, that is a good way to work. Name the amount, and the surveyor will say roughly what it covers. The designers then draw to it and list the cost of every piece, with fitting.",
 "141": "Is there a showroom in Lincoln?",
-"142": "No, just the one, in Peterborough: 3 Brassey Close, PE1 2AZ. The drive is worth it for the choice, and we are open 8am to 6pm on weekdays and 10am to 2pm on Saturdays. Check with 01733 686767 that a designer is about."
+"142": "No, just the one, in Peterborough: 3 Brassey Close, PE1 2AZ. The drive is worth it for the choice, and we are open 8am to 6pm on weekdays and 10am to 2pm on Saturdays. Check with 01733 686767 that a designer is about.",
+"13": "North Hykeham by numbers"
 },
 "milton-keynes": {
 "2": "Bespoke kitchens, wardrobes, bedrooms and media walls for Milton Keynes homes, from the old towns of Stony Stratford, Wolverton and Bletchley to every kind of new estate across the grid squares. The city was planned to the metre. Your storage can be planned to the millimetre.",
@@ -525,12 +529,15 @@
 "120": "What makes one design cost more than another?",
 "121": "Curves, angles, stone and drawers, mostly. The surveyor can tell you which of those your room really needs, and the designers’ price will show what each one adds.",
 "122": "When can we come to Peterborough?",
-"123": "On weekdays between 8am and 6pm, or on Saturday between 10am and 2pm. From Milton Keynes to 3 Brassey Close, PE1 2AZ is roughly 44 miles in a straight line, so ring 01733 686767 and we will have some finishes out ready."
+"123": "On weekdays between 8am and 6pm, or on Saturday between 10am and 2pm. From Milton Keynes to 3 Brassey Close, PE1 2AZ is roughly 44 miles in a straight line, so ring 01733 686767 and we will have some finishes out ready.",
+"6": "A new city in four figures",
+"54": "Which square of the city is yours?",
+"62": "Homes from the first thirty years"
 },
 "west-bridgford": {
 "3": "Bespoke kitchens, wardrobes, bedrooms and media walls for West Bridgford homes, from the Victorian villas off Central Avenue to the 1930s semis and new builds towards Edwalton. These streets were built to strict rules. Ours are simple: measure properly, make it well, tidy up.",
 "18": "Over the Trent, or not quite",
-"19": "West Bridgford is about 44 miles from Brassey Close as the crow flies. You are south of the river, so we never have to cross it, and on Test match days that is worth knowing.",
+"19": "Between Brassey Close and West Bridgford there are about 44 miles, as the crow flies. You are south of the river, so we never have to cross it, and on Test match days that is worth knowing.",
 "54": "Bridgford homes, from the pavilion end",
 "55": "Villa, semi or something more recent: here is an opening move for each.",
 "57": "Villas with a proper front hall",
@@ -562,12 +569,13 @@
 "117": "What cover do we get on the fitting?",
 "118": "Twelve months, the same as on the furniture. If a door drops or a panel shifts because of how we made or fitted it, we come back.",
 "119": "Could we bring our architect?",
-"120": "Bring the architect, the drawings and a tape. Our designers are at 3 Brassey Close, Peterborough PE1 2AZ from 8am to 6pm in the week and 10am to 2pm on Saturday, and 01733 686767 will book you a table."
+"120": "Bring the architect, the drawings and a tape. Our designers are at 3 Brassey Close, Peterborough PE1 2AZ from 8am to 6pm in the week and 10am to 2pm on Saturday, and 01733 686767 will book you a table.",
+"67": "Built from 1960 onwards"
 },
 "daventry": {
 "3": "Bespoke kitchens, wardrobes, bedrooms and media walls for Daventry homes, from the ironstone houses near the Market Square to the family homes and new estates around town. The whole world once heard Daventry calling. If you call, one of us will pick up.",
 "18": "Daventry calling Peterborough",
-"19": "It’s about 45 miles on the map from Brassey Close to Daventry. Borough Hill comes into view a good while before the town does, and that is our cue to look for your street.",
+"19": "Allow about 45 miles on the map between Brassey Close and Daventry. Borough Hill comes into view a good while before the town does, and that is our cue to look for your street.",
 "55": "Tuning in to Daventry homes",
 "56": "Hum, hiss and echo: every kind of house has its own background noise, and good storage turns it down.",
 "58": "Ironstone in the middle of town",
@@ -590,7 +598,7 @@
 "102": "Daventry, over to you",
 "103": "For a better picture than any screen can give, visit 3 Brassey Close, Peterborough PE1 2AZ and see the furniture itself. For the sound only,",
 "109": "Which villages can you reach from Daventry?",
-"110": "Badby, Braunston, Long Buckby, Welton, Norton, Staverton, Newnham and Weedon. That is not the whole list, only the start of it.",
+"110": "Badby, Braunston, Long Buckby, Welton, Norton, Staverton, Newnham and Weedon, for a start.",
 "111": "Would we be a long-distance customer?",
 "112": "Middle distance, at most. Daventry is about 45 miles from our workshop as the crow flies, and we will go to 100.",
 "113": "Can the noisy work be done in school hours?",
@@ -627,7 +635,7 @@
 "96": "Lap two is the design. See it in 3D, change the line, change the tyres if you must, and watch what happens to the price.",
 "98": "Lap three takes place in Peterborough, where the boards are cut, edged and built up. You will not hear much from us, and that is a good sign.",
 "101": "The last lap is in your house. One to two weeks for a kitchen, our own crew, no short cuts, and a 12-month guarantee at the flag.",
-"102": "Paulerspury, Blisworth, Silverstone and nearby",
+"102": "Paulerspury, Blisworth, Silverstone and the A43",
 "112": "Tell us which race weekends to avoid and we will keep the van off the A43.",
 "115": "On your marks. One photo, one message, one minute: that is all it takes to start on WhatsApp. We will then set a date to come to Towcester, measure the room and draw up a plan, and there is no entry fee.",
 "121": "Towcester: questions from the grid",
@@ -659,7 +667,7 @@
 "66": "Warm when the wind is easterly",
 "75": "For beach kit, bikes and buckets we also build",
 "82": "What the tide brings in, step by step",
-"83": "Skegness is about 45 miles from Brassey Close as the crow flies, out through Spalding and Boston to the coast. Between October and March we have the road almost to ourselves.",
+"83": "Out through Spalding and Boston to the coast: Skegness is about 45 miles from Brassey Close in a crow’s-flight line. Between October and March we have the road almost to ourselves.",
 "86": "From Ingoldmells to the far end of the prom, we call when it suits you. The surveyor looks at the room and at which way it faces, because an east wall by the sea needs a bit more care. You owe us nothing for that.",
 "89": "You see the room dry, warm and finished on a screen. If the colour is wrong, say so. If the price is wrong, say that too, and we will show you what could come out.",
 "91": "Your boards are cut in Peterborough, well away from the salt, and every edge is sealed before it travels.",
@@ -796,7 +804,7 @@
 "watton": {
 "3": "Bespoke kitchens, wardrobes, bedrooms and media walls for Watton homes, from the old houses along the High Street to the bungalows, family homes and new builds around town. A clock tower went up here after a fire, to be of use. We like that way of thinking.",
 "12": "To the middle of Norfolk",
-"13": "From our workshop in Peterborough it’s roughly 45 miles to Watton in a straight line. No main railway, no motorway, just good Breckland roads, and we rather enjoy them.",
+"13": "Watton lies roughly 45 miles from our Peterborough workshop in a straight line. No main railway, no motorway, just good Breckland roads, and we rather enjoy them.",
 "46": "Sliding doors for Watton bungalows, so nothing swings into the bed.",
 "50": "Useful things for Watton homes",
 "51": "Tell the time by the clock, and tell the age of the house by its kitchen.",
@@ -817,7 +825,7 @@
 "83": "A picture and a plain price list.",
 "85": "Well made, and made for you.",
 "87": "Fitted right the first time, we trust.",
-"89": "Saham Toney, Griston, Ashill and Merton",
+"89": "Saham Toney to Scoulton, by the back roads",
 "92": "Nothing fancy is needed. A photo from your phone, sent by WhatsApp, and a few words about what is wrong will do. We will ring you, fix a day to come to Watton, and measure up. The design and the price are free.",
 "98": "Watton: useful answers",
 "99": "Should you be coming west, stop at 3 Brassey Close, Peterborough PE1 2AZ. You will find kitchens, wardrobes and somebody who can answer questions. If not,",
@@ -869,7 +877,7 @@
 "118": "Does the guarantee cover a cellar?",
 "119": "It covers our furniture and our fitting for 12 months. It cannot cover the damp, so we will not fit out a cellar until we are both sure it is dry.",
 "120": "Can we get to you by train?",
-"121": "You can get to Peterborough by train, then take a taxi to 3 Brassey Close, PE1 2AZ. We are there from 8am to 6pm on weekdays and 10am to 2pm on Saturday. Tell us your arrival time on 01733 686767 and we will be ready."
+"121": "You can get to Peterborough by train, then take a taxi to 3 Brassey Close, PE1 2AZ. Aim to arrive between 8am and 6pm on a weekday, or 10am and 2pm on a Saturday, and tell us your train on 01733 686767."
 },
 "stevenage": {
 "2": "Bespoke kitchens, wardrobes, bedrooms and media walls for Stevenage homes, from the old houses of the Old Town High Street to the new town neighbourhoods and new builds around them. It was the first of the new towns, planned for families. The families have grown; the kitchens have not.",
@@ -927,7 +935,7 @@
 "80": "The game plan, move by move.",
 "82": "Trained and built at our place.",
 "84": "Full time, tidy pitch, 12 months’ cover.",
-"86": "Dunchurch, Bilton, Brinklow and Kilsby",
+"86": "Dunchurch, Bilton, Brinklow, Kilsby and beyond",
 "89": "Pick up the ball. Send us a photo of the room on WhatsApp, or a scribble of what you have in mind, and we will run with it. A visit to Rugby, a survey and a 3D design come next, and you can stop the clock whenever you like without paying.",
 "95": "Rugby: straight into touch",
 "96": "There is a full team of kitchens, wardrobes and worktops lined up at 3 Brassey Close, Peterborough PE1 2AZ. For a quick word from the touchline,",
