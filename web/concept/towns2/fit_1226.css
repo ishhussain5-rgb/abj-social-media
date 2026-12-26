@@ -37,3 +37,8 @@
 #kc#kc :is(.tw-rt,.tw-past){padding:34px 0}
 #kc#kc :is(.tw-rt,.tw-past) h2{font-size:clamp(32px,2.9vw,46px);margin-top:10px}
 }
+@media (min-width:1025px) and (min-height:781px) and (max-height:900px){
+#kc#kc .tw-hs .t{padding-top:112px;padding-bottom:44px}
+#kc#kc .tw-hs h1{margin-top:16px;margin-bottom:18px}
+#kc#kc .tw-hs .acts{margin-top:26px}
+}
