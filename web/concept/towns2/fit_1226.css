@@ -1,0 +1,32 @@
+/* fit-1226: every town section fits one desktop screen */
+@media (min-width:1025px){
+#kc#kc .bk{min-height:0}
+#kc#kc .bk .t{padding-top:clamp(26px,4.6vh,64px);padding-bottom:clamp(26px,4.6vh,64px)}
+#kc#kc .bk h2{font-size:clamp(30px,2.6vw,48px);line-height:1.06;margin:10px 0 12px;max-width:13em}
+#kc#kc .bk .t>p{max-width:44em}
+#kc#kc .bk .t>p:not(.fin){font-size:15px;line-height:1.55}
+#kc#kc .bk .qb{margin-top:18px;max-width:700px}
+#kc#kc .bk .qb-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 18px}
+#kc#kc .bk .qb-f>span{letter-spacing:.1em;white-space:nowrap}
+#kc#kc .bk .qb input,#kc#kc .bk .qb select{font-size:15px}
+#kc#kc .bk .qb-pc{margin-top:4px}
+#kc#kc .bk .qb .acts{margin-top:8px}
+#kc#kc .bk .qb-more{margin-top:10px;max-width:none}
+#kc#kc .bk .fin{margin-top:18px;padding-top:14px;max-width:none}
+#kc#kc .bk .fin small{margin-top:8px!important;padding-top:8px;max-width:none;font-size:11px;line-height:1.5!important}
+#kc#kc :is(.tw-ph,.tw-hm,.tw-mk){padding:clamp(32px,5.4vh,96px) 0}
+#kc#kc :is(.tw-ph,.tw-hm,.tw-mk) .sh h2{font-size:clamp(32px,min(3.4vw,5.6vh),58px);margin-top:10px!important}
+#kc#kc :is(.tw-ph,.tw-hm,.tw-mk) .sh{margin-bottom:clamp(18px,3vh,44px)}
+#kc#kc .tw-mos{grid-template-rows:repeat(2,clamp(150px,calc(50vh - 205px),300px))}
+#kc#kc .tw-bento{grid-template-rows:repeat(2,clamp(150px,calc(50vh - 180px),290px))}
+#kc#kc .tw-strip{margin-top:0}
+#kc#kc .tw-cr{margin-top:10px;font-size:11px;line-height:1.5;max-width:none}
+#kc#kc .tw-also{margin-top:14px}
+#kc#kc .tw-cards{margin-top:0}
+#kc#kc .tw-cards article{padding:clamp(18px,2.6vh,38px) clamp(20px,1.8vw,38px)}
+#kc#kc .tw-cards i{font-size:clamp(28px,4vh,40px)}
+#kc#kc .tw-cards h3{font-size:clamp(22px,1.8vw,32px);margin:8px 0 8px}
+#kc#kc .tw-cards .we,#kc#kc .tw-cards .tip{padding-top:12px}
+#kc#kc .tw-tabs{margin-bottom:clamp(16px,2.6vh,36px)}
+#kc#kc .tw-pane figure{height:clamp(300px,50vh,540px)}
+}
