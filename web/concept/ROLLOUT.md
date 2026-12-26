@@ -3339,3 +3339,11 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
 - Rothwell fact fixed: the Market House was begun 1578 and roofed 1895 (Historic England), not completed 1578.
 - NEXT: about 210 pages left, 25 or so at a time, nearest first.
 - NOT DONE, needs Ish's yes: tall portrait photo makes the .tw-sp section 944-1450px tall on desktop on burton-latimer, brandon, syston, hemel-hempstead, ripley, tamworth, chesham, brigg, ashbourne, hampstead-highgate, doncaster, didcot, barnsley (basildon 780). Fix: `@media (min-width:761px){#kc .tw-sp figure img{position:absolute;inset:0}}`.
+
+## Town rewrite, batch 2 (26 Dec 2026) LIVE
+- 25 more: yaxley, whittlesey, market-deeping, oundle, stamford, bourne, spalding, huntingdon, wisbech, st-ives, oadby-wigston, olney, newmarket, mildenhall, syston, northampton, brandon, royston, leicester, hunstanton, swaffham, bingham, higham-ferrers, desborough, soham (rw/batch2.json, backup tag `rewrite2-20261226`, runner rw/run.js).
+- Live check 25/25 ok, no sideways scroll at 390 or 1440. Six-word runs shared with other town pages now 8-18%.
+- higham-ferrers said the workshop is 40 miles away (it is about 24 in a straight line): removed.
+- ROWS miles in the audit tab are wrong for some towns (pontefract 3, dronfield 2, aylsham 9, witney 12, selby 12): do not use for distances. About 185 pages left.
+- READY, needs Ish's yes (republishes 296 pages): fix_1226.js, brochure captions still say "guide prices" (strip on every page, plus 15 pages pinning the shared script; new shared script on web-shared @6851ccec9eeb7081226cc0a4d2200894982503f4). Legal pages and /offers skipped.
+- READY, needs Ish's yes: tall photo fix, 14 pages (see batch 1).
