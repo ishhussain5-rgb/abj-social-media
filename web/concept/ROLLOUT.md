@@ -3330,3 +3330,12 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
 - 26 Dec ~11:40: DONE. 297 pages + footer + 4 posts live. Re-crawled 300 pages + 8 posts: every audit check at 0 (legal pages not touched).
   21 brochure PDFs @fb26e45 all 200. Menu one line at 1100/1180/1280 and no sideways scroll at 390 on 16 sampled pages.
   Left on purpose: 3 legal pages (old menu CSS + old brochure pin in code), Offers wording (November), Ombudsman line, town page rewrite.
+
+## Town rewrite, batch 1 (26 Dec 2026) LIVE
+- 25 nearest towns rewritten (web/concept/towns2/rw/batch1.json, {slug:{node index:new text}}), applied with rw/apply.js through abjRec, backup tag `rewrite1-20261226`.
+- Node indexes come from ND in the audit tab; hashes (rwHash) carry them to the Tilda tab in a link #fragment. FAQPage schema is rebuilt from the visible FAQs.
+- Live check: 25/25 pages 200, all new wording present, schema matches FAQs, 1 H1, no "undefined". Shared 6-word runs with other town pages now about 7-23% per page (before: 60-85% shared by the sentence check).
+- Left the same on purpose: H1, finance sentence (regulated), census lines, photo credits.
+- Rothwell fact fixed: the Market House was begun 1578 and roofed 1895 (Historic England), not completed 1578.
+- NEXT: about 210 pages left, 25 or so at a time, nearest first.
+- NOT DONE, needs Ish's yes: tall portrait photo makes the .tw-sp section 944-1450px tall on desktop on burton-latimer, brandon, syston, hemel-hempstead, ripley, tamworth, chesham, brigg, ashbourne, hampstead-highgate, doncaster, didcot, barnsley (basildon 780). Fix: `@media (min-width:761px){#kc .tw-sp figure img{position:absolute;inset:0}}`.
