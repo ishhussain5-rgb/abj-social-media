@@ -3353,3 +3353,8 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
 - fix_1226.js run on 296 pages (backup tag `captions-20261226`): brochure captions no longer say "guide prices" (re-crawl: 0 left), shared script pin now web-shared @6851cce. Legal pages and /offers not touched.
 - Tall photo fix on 14 town pages (same run): section now 588-642px on a 1536x700 screen (was up to 1450). Phones unchanged.
 - About 160 town pages left. Next: hinckley, luton, beeston, bury-st-edmunds, dunstable and on outwards.
+
+## Town rewrite, batch 4 (26 Dec 2026) LIVE
+- 25 more: bury-st-edmunds, shepshed, arnold, beeston, fakenham, coalville, dereham, hinckley, houghton-regis, long-eaton, dunstable, leighton-buzzard, luton, wells-next-the-sea, attleborough, buckingham, hucknall, bedworth, ilkeston, nuneaton, ashby-de-la-zouch, harpenden, ware, welwyn-garden-city, brackley (rw/batch4.json, backup tag `rewrite4-20261226`). Live check 25/25, no sideways scroll at 390 or 1440.
+- Next 25 by true distance (data/*.json lat/lon): hertford, louth and on outwards. 136 town pages left.
+- Noted, not changed: the booking section (.bk) is 828-900px tall on every town page on a 1440x800 screen, a little over one screen.
