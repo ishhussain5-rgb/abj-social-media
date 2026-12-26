@@ -13,7 +13,7 @@
 #kc#kc .bk .qb .acts{margin-top:8px}
 #kc#kc .bk .qb-more{margin-top:10px;max-width:none}
 #kc#kc .bk .fin{margin-top:18px;padding-top:14px;max-width:none}
-#kc#kc .bk .fin small{margin-top:8px!important;padding-top:8px;max-width:none;font-size:11px;line-height:1.5!important}
+#kc#kc .bk .fin small{margin-top:8px!important;padding-top:8px;max-width:none;line-height:1.5!important}
 #kc#kc :is(.tw-ph,.tw-hm,.tw-mk){padding:clamp(32px,5.4vh,96px) 0}
 #kc#kc :is(.tw-ph,.tw-hm,.tw-mk) .sh h2{font-size:clamp(32px,min(3.4vw,5.6vh),58px);margin-top:10px!important}
 #kc#kc :is(.tw-ph,.tw-hm,.tw-mk) .sh{margin-bottom:clamp(18px,3vh,44px)}
