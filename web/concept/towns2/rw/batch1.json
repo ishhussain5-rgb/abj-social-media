@@ -34,7 +34,8 @@
 "116": "Why won’t you quote over the phone?",
 "117": "Because two Ramsey kitchens of the same size can cost very different amounts. The surveyor will give you a rough idea on the day, and the designers follow it with a full quote that includes fitting.",
 "118": "When can we come and see the doors?",
-"119": "The showroom at 3 Brassey Close, Peterborough PE1 2AZ is open 8am to 6pm on weekdays and 10am to 2pm on Saturdays. Ring 01733 686767 first and a designer will be free to walk you round."
+"119": "The showroom at 3 Brassey Close, Peterborough PE1 2AZ is open 8am to 6pm on weekdays and 10am to 2pm on Saturdays. Ring 01733 686767 first and a designer will be free to walk you round.",
+"28": "The west tower of St Thomas à Becket goes up. The church is now Grade I listed."
 },
 "holbeach": {
 "3": "Bespoke kitchens, wardrobes, bedrooms and media walls for Holbeach homes and the villages across Holbeach Marsh. You get one surveyor, one workshop and one fitting crew, so nothing is lost between a salesman and a subcontractor.",
@@ -50,7 +51,7 @@
 "69": "Made to order for Holbeach",
 "70": "Whatever the room, it is drawn, priced and built by the same company.",
 "81": "Beyond the main rooms, Holbeach customers can also ask for",
-"89": "Holbeach is roughly 18 miles from our Peterborough workshop, measured as the crow flies. It is flat, open country all the way, and we would rather give you two unhurried days than one rushed one.",
+"89": "Eighteen miles as the crow flies separates Holbeach from our Peterborough workshop. It is flat, open country all the way, and we would rather give you two unhurried days than one rushed one.",
 "92": "We measure the room, check for level and ask what annoys you about it now. There is no charge, and no sales pitch at the end.",
 "95": "The drawings come back in 3D with a list of parts and a figure against each, so you can see what a different door or worktop would do to the total.",
 "97": "Boards are cut by computer-controlled machines, edged and assembled in our workshop, then loaded for the trip to South Holland.",
@@ -65,7 +66,11 @@
 "135": "What will it cost?",
 "136": "It depends on the size of the room and what goes in it. You will have a ballpark figure on the day of the survey, and a firm, itemised one from the designers with the 3D drawings.",
 "137": "Will you bring colours to look at?",
-"138": "Yes. Swatches look different under your own lights, so they come with us. For full-size doors and worktops, call in at Brassey Close."
+"138": "Yes. Swatches look different under your own lights, so they come with us. For full-size doors and worktops, call in at Brassey Close.",
+"74": "Rail height set to suit you",
+"76": "Low enough for bungalow windows",
+"78": "Fire, screen and shelves together",
+"131": "Isn’t 18 miles a long way to come for a kitchen?"
 },
 "thrapston": {
 "2": "Bespoke kitchens, wardrobes, bedrooms and media walls for Thrapston homes, from the stone cottages off the High Street to the newer houses on the edge of town. We follow the Nene upstream to measure, then bring the finished furniture back the same way.",
@@ -103,7 +108,8 @@
 "122": "What if something goes wrong after you leave?",
 "123": "Ring us. Everything we make and fit is guaranteed for 12 months, and the crew that comes back is the crew that fitted it.",
 "124": "Is the showroom open at weekends?",
-"125": "On Saturdays, yes, from 10am to 2pm, and 8am to 6pm Monday to Friday. You will find it at 3 Brassey Close, Peterborough PE1 2AZ; phone 01733 686767 so we know to expect you."
+"125": "On Saturdays, yes, from 10am to 2pm, and 8am to 6pm Monday to Friday. You will find it at 3 Brassey Close, Peterborough PE1 2AZ; phone 01733 686767 so we know to expect you.",
+"60": "Fitted tight to old stone"
 },
 "long-sutton": {
 "3": "Bespoke kitchens, wardrobes, bedrooms and media walls for Long Sutton homes, from the Georgian fronts around the Market Place to the newer roads on the edge of town. Furniture that fits the house you actually have, built in a workshop you can visit.",
@@ -135,7 +141,10 @@
 "117": "Roughly how much should we budget?",
 "118": "Tell the surveyor the figure you have in mind and you will hear what it buys. The exact cost arrives with the 3D design, broken down line by line and with fitting included.",
 "119": "Can we see and touch the materials first?",
-"120": "Yes. We carry swatches of the doors and finishes to the visit, and there are bigger samples of worktops and full doors on show in Peterborough."
+"120": "Yes. We carry swatches of the doors and finishes to the visit, and there are bigger samples of worktops and full doors on show in Peterborough.",
+"18": "St Mary’s gets its lead-covered timber spire, 149 feet high. Today the church is Grade I listed.",
+"109": "Which places around Long Sutton do you reach?",
+"111": "Do you mind the drive out towards the Wash?"
 },
 "uppingham": {
 "2": "Bespoke kitchens, wardrobes, bedrooms and media walls for Uppingham’s stone cottages, town houses and family homes. This is a town that notices good workmanship, and we build with that in mind.",
@@ -168,7 +177,11 @@
 "138": "Is bespoke going to be out of our reach?",
 "139": "Not always. Plain doors and a simple layout keep the cost down, while stone tops and in-frame doors push it up. The surveyor gives you a feel for it on the visit, then the designers price the exact room.",
 "140": "Do you have a showroom?",
-"141": "Yes, next to the workshop at 3 Brassey Close, Peterborough PE1 2AZ. The doors open at 8am and close at 6pm in the week, with Saturday hours of 10am to 2pm. A quick call to 01733 686767 makes sure a designer is in."
+"141": "Yes, next to the workshop at 3 Brassey Close, Peterborough PE1 2AZ. The doors open at 8am and close at 6pm in the week, with Saturday hours of 10am to 2pm. A quick call to 01733 686767 makes sure a designer is in.",
+"78": "Shaped to a cottage ceiling",
+"80": "Beds tucked under the eaves",
+"82": "Hung clear of old stone",
+"134": "Is Rutland a stretch for you?"
 },
 "raunds": {
 "3": "Bespoke kitchens, wardrobes, bedrooms and media walls for Raunds homes, from the old shoe-town terraces to the newer roads on the edge of town. Raunds made boots by hand for generations; we like to think it knows the value of a good fit.",
@@ -201,7 +214,9 @@
 "130": "Who do we call if a door drops?",
 "131": "Us, on the same number you rang to book. Faults in the furniture or the fitting are covered for 12 months, and we will send one of our own fitters.",
 "132": "Can we drop in without an appointment?",
-"133": "You can. We are at 3 Brassey Close, Peterborough PE1 2AZ from 8am to 6pm on weekdays, and until 2pm on Saturdays from 10am. Phoning 01733 686767 beforehand saves waiting for a designer."
+"133": "You can. We are at 3 Brassey Close, Peterborough PE1 2AZ from 8am to 6pm on weekdays, and until 2pm on Saturdays from 10am. Phoning 01733 686767 beforehand saves waiting for a designer.",
+"69": "Slim units for slim rooms",
+"122": "Will you come out to Stanwick or Hargrave?"
 },
 "rushden": {
 "3": "Bespoke kitchens, wardrobes, bedrooms and media walls for Rushden homes, from the shoe-town terraces to the family homes and new builds on the edge of town. Cut the pattern, check the fit, finish by hand: the old Rushden method still works for furniture.",
@@ -235,7 +250,11 @@
 "126": "Can you work to a budget?",
 "127": "Yes, and it helps to know it early. The surveyor will say on the day what is realistic, and the designers then price the full job with fitting so there is nothing to add later.",
 "128": "Where can we see your finishes in person?",
-"129": "In Peterborough, roughly 24 miles from Rushden, at 3 Brassey Close, PE1 2AZ. Weekday hours are 8am to 6pm, Saturday is 10am to 2pm, and the number to call before you leave is 01733 686767."
+"129": "In Peterborough, roughly 24 miles from Rushden, at 3 Brassey Close, PE1 2AZ. Weekday hours are 8am to 6pm, Saturday is 10am to 2pm, and the number to call before you leave is 01733 686767.",
+"69": "Floor to ceiling, wall to wall",
+"71": "Bed in the bay, drawers below",
+"73": "Both alcoves put to use",
+"122": "Do you mind coming down the A6?"
 },
 "corby": {
 "2": "Bespoke kitchens, wardrobes, bedrooms and media walls for Corby homes. We measure in your house, build in ours and bring the two together with our own fitters.",
@@ -298,7 +317,8 @@
 "102": "Is a visit going to end in a hard sell?",
 "103": "No. We measure, talk and give you a rough idea of cost, then leave you alone until the design is ready. The quote lists every part, so you can compare it with anyone else’s.",
 "104": "Do the colours look the same in real life?",
-"105": "Not always, which is why the surveyor brings swatches to Downham Market for you to try against your floor and walls. Larger doors are on display at the showroom."
+"105": "Not always, which is why the surveyor brings swatches to Downham Market for you to try against your floor and walls. Larger doors are on display at the showroom.",
+"96": "Is Norfolk outside your patch?"
 },
 "cambourne": {
 "2": "Bespoke kitchens, wardrobes, bedrooms and media walls for Cambourne homes, from the first houses in Great and Lower Cambourne to the newest streets in Upper and West Cambourne. Same estate, same floor plan, completely different room.",
@@ -329,7 +349,9 @@
 "118": "Is it cheaper because the rooms are a standard shape?",
 "119": "Sometimes, as square rooms take less time to fit. The surveyor will give you an early idea, and the designers’ quote sets out the full cost, fitting included.",
 "120": "How do we choose a colour?",
-"121": "By looking at it at home, morning and evening. We bring swatches with us, and there are full doors to see in Peterborough when you have narrowed it down."
+"121": "By looking at it at home, morning and evening. We bring swatches with us, and there are full doors to see in Peterborough when you have narrowed it down.",
+"60": "Built round the existing pipes",
+"114": "Will you travel past Cambridge for one kitchen?"
 },
 "rothwell": {
 "2": "Bespoke kitchens, wardrobes, bedrooms and media walls for Rothwell homes, from the stone houses around the Market House to the newer streets on the edge of town. The Market House waited three centuries for its roof; your kitchen will be a good deal quicker.",
@@ -365,12 +387,17 @@
 "116": "What does the guarantee cover?",
 "117": "The furniture and the way it is fitted, for 12 months. Hinges, runners and worktops may have a longer maker’s warranty too, and your quote will say which.",
 "12": "Work starts on Thomas Tresham’s Market House",
-"23": "Begun by Thomas Tresham in 1578, and finally roofed in 1895."
+"23": "Begun by Thomas Tresham in 1578, and finally roofed in 1895.",
+"61": "Doors that suit tall rooms",
+"63": "Headboards, drawers and reading lights",
+"65": "Screen above, logs below",
+"106": "Do you know the villages around Rowell?",
+"110": "Is it a problem that we are along the A14?"
 },
 "boston": {
 "2": "Bespoke kitchens, wardrobes, bedrooms and media walls for Boston homes, from the Georgian houses near the Market Place to the family homes and new builds around town. You can see the Stump from miles away; a good fitted room you notice only when you live with it.",
 "47": "Straight up the road from Spalding",
-"48": "As the crow flies, our Brassey Close workshop is about 28 miles from Boston, up through Spalding. We bring the whole job in one trip and stay until each day’s work is safe and tidy.",
+"48": "Follow the A16 up through Spalding and it is about 28 miles from our workshop to Boston, as the crow flies. We bring the whole job in one trip and stay until each day’s work is safe and tidy.",
 "57": "Boston rooms worth fitting properly",
 "58": "Merchant’s house, brick terrace or a place that still smells of fresh paint, the questions we ask are the same but the answers never are.",
 "59": "Near the Market Place",
@@ -402,7 +429,11 @@
 "124": "How do we know the quote is complete?",
 "125": "Because it lists every cabinet, door and handle along with the fitting. If something is not included, such as flooring or appliances, ask and we will price it or point you to someone who can help.",
 "126": "Can we borrow a sample door?",
-"127": "We do not hand out sample doors, but the surveyor carries swatches in the finishes we use and will leave you time to look at them against your walls. Whole doors are at the showroom."
+"127": "We do not hand out sample doors, but the surveyor carries swatches in the finishes we use and will leave you time to look at them against your walls. Whole doors are at the showroom.",
+"77": "Paired either side of the fire",
+"79": "Room for two sets of clothes",
+"81": "Cables hidden, shelves lit",
+"118": "Would you really come up from Peterborough?"
 },
 "wellingborough": {
 "3": "Bespoke kitchens, wardrobes, bedrooms and media walls for Wellingborough homes, from the stone cottages on Broad Green to the family homes and new builds around town. Five wells on the coat of arms, and just about every kind of house on the map.",
@@ -420,7 +451,7 @@
 "68": "From Brassey Close to Wellingborough",
 "69": "Every item is a one-off, sized for the spot it will stand in.",
 "80": "If it is made of board and needs to fit, ask. In Wellingborough we also make",
-"88": "As the crow flies, our Brassey Close workshop is about 28 miles from Wellingborough. By road it is mostly dual carriageway, so an early survey or a late finish is no trouble.",
+"88": "Twenty-eight miles, as the crow flies, is all there is between your room and our workbench. By road it is mostly dual carriageway, so an early survey or a late finish is no trouble.",
 "91": "We arrive with a laser, a notebook and a case of swatches. By the time we go, you will know what is possible and roughly what it costs.",
 "94": "The design comes back within the shape of your real room, sockets and all. Go through it with whoever else lives there, then send us the changes.",
 "96": "Production begins once you are happy and the deposit is in. We make the doors and carcasses for the whole room together, so the colour matches throughout.",
@@ -439,7 +470,8 @@
 "133": "Is there a minimum spend?",
 "134": "No. A single alcove cupboard is as welcome as a full kitchen, and both get a written quote after a free visit.",
 "135": "Which days is the showroom open?",
-"136": "Six days a week: Monday to Friday from 8am until 6pm, and Saturday from 10am until 2pm. It is about 28 miles from Wellingborough, at 3 Brassey Close, Peterborough PE1 2AZ. Give us a ring on 01733 686767 before you leave home."
+"136": "Six days a week: Monday to Friday from 8am until 6pm, and Saturday from 10am until 2pm. It is about 28 miles from Wellingborough, at 3 Brassey Close, Peterborough PE1 2AZ. Give us a ring on 01733 686767 before you leave home.",
+"129": "Can one firm in Peterborough really look after us here?"
 },
 "sleaford": {
 "3": "Bespoke kitchens, wardrobes, bedrooms and media walls for Sleaford homes, from the Georgian fronts near the Market Place to the family homes and new builds around Quarrington and Holdingham. The Maltings shows what this town could build when it tried.",
@@ -456,7 +488,7 @@
 "57": "For kitchens, bedrooms and the bits in between",
 "58": "If you are doing more than one room, tell us; planning them together saves you two surveys.",
 "69": "Sleaford homes often need a boot room or a study too, so we build",
-"77": "Sleaford is roughly 29 miles from our Peterborough workshop, measured as the crow flies. It is A-roads through open farmland nearly all the way, and a drive we do not mind at all.",
+"77": "From the workshop door to Sleaford is around 29 miles in a straight line. It is A-roads through open farmland nearly all the way, and a drive we do not mind at all.",
 "80": "The visit is free and there is nothing to prepare. Leave the cupboards as they are, because a full one teaches us more than an empty one.",
 "83": "Within the design you can compare finishes, move an island or lose a wall unit. The figure at the bottom changes with it, so there are no surprises later.",
 "85": "Your boards arrive flat and leave as furniture. In between they are cut, edged, drilled and assembled by our own workshop team.",
@@ -472,7 +504,10 @@
 "122": "Do you charge more for travelling to Sleaford?",
 "123": "The quote covers everything, including delivery and fitting at your address, so the price you agree is for the job in Sleaford and not a starting point.",
 "124": "How do we pick between so many finishes?",
-"125": "Narrow it to three. We bring those as swatches, prop them up in the room and look again when the light changes. If you are still torn, larger pieces are on display in Peterborough."
+"125": "Narrow it to three. We bring those as swatches, prop them up in the room and look again when the light changes. If you are still torn, larger pieces are on display in Peterborough.",
+"60": "Cut to follow the roof",
+"114": "Can you get to the villages round Sleaford?",
+"116": "Does the distance hold things up?"
 },
 "sandy": {
 "2": "Bespoke kitchens, wardrobes, bedrooms and media walls for Sandy homes, from the older streets by the river to the family homes and new builds around town. The RSPB looks after the birds here. We will look after the cupboards.",
@@ -508,7 +543,9 @@
 "115": "Do you give prices by the metre?",
 "116": "No, because a metre of drawers and a metre of shelves are very different things to make. You get an exact quote for your own room, with every part listed.",
 "117": "When is the showroom open?",
-"118": "You will find us at 3 Brassey Close, Peterborough PE1 2AZ. We are there 8am to 6pm on weekdays and 10am to 2pm on Saturdays, and a call to 01733 686767 means a designer will be free when you arrive."
+"118": "You will find us at 3 Brassey Close, Peterborough PE1 2AZ. We are there 8am to 6pm on weekdays and 10am to 2pm on Saturdays, and a call to 01733 686767 means a designer will be free when you arrive.",
+"107": "Do Potton and Everton count as local?",
+"109": "Will Sandy be at the bottom of your list?"
 },
 "bedford": {
 "3": "Bespoke kitchens, wardrobes, bedrooms and media walls for Bedford homes, from Victorian terraces near the Embankment to Edwardian villas, family semis and new builds on the edge of town. Built slowly, fitted carefully and made to last longer than the paint.",
@@ -540,7 +577,9 @@
 "139": "Can we do the work in stages?",
 "140": "Yes. Some people do the kitchen this year and the bedrooms next. We will quote for each stage on its own and keep the drawings, so the second part matches the first.",
 "141": "Can we bring the children to the showroom?",
-"142": "Please do; they are good at testing drawers. Find us at 3 Brassey Close, Peterborough PE1 2AZ, on weekdays from 8am to 6pm or Saturdays from 10am to 2pm, and call 01733 686767 if you want to be sure of a designer."
+"142": "Please do; they are good at testing drawers. Find us at 3 Brassey Close, Peterborough PE1 2AZ, on weekdays from 8am to 6pm or Saturdays from 10am to 2pm, and call 01733 686767 if you want to be sure of a designer.",
+"131": "Do you go beyond the town itself?",
+"133": "Is Bedford at the edge of your area?"
 },
 "biggleswade": {
 "2": "Bespoke kitchens, wardrobes, bedrooms and media walls for Biggleswade homes, from the old houses around the Market Square to the new estates on the edge of town. Dan Albone would have wanted to know how the drawers work, and we would happily show him.",
@@ -575,7 +614,13 @@
 "126": "Who are the fitters?",
 "127": "They are ABJ’s own team. They fit what our workshop makes, day in and day out, and their work is covered by a 12-month guarantee along with the furniture.",
 "128": "Can we see furniture being made?",
-"129": "The workshop is right beside the showroom, so ask when you visit 3 Brassey Close, Peterborough PE1 2AZ. We open at 8am on weekdays and shut at 6pm; Saturdays are 10am to 2pm. The number is 01733 686767."
+"129": "The workshop is right beside the showroom, so ask when you visit 3 Brassey Close, Peterborough PE1 2AZ. We open at 8am on weekdays and shut at 6pm; Saturdays are 10am to 2pm. The number is 01733 686767.",
+"32": "One of the old inns on Biggleswade High Street.",
+"79": "In sections that climb steep stairs",
+"81": "Slim storage for small rooms",
+"83": "A home for every cable",
+"118": "Whereabouts near Biggleswade do you work?",
+"120": "Do you find it a long way down the A1?"
 },
 "kempston": {
 "3": "Bespoke kitchens, wardrobes, bedrooms and media walls for Kempston homes, from the old houses at Church End to the 1930s semis and the new streets towards Wixams. More storage, less clutter and no gaps for the dust to collect in.",
@@ -611,7 +656,8 @@
 "114": "What if we change our mind about the colour?",
 "115": "Change it as often as you like until the boards are ordered. Swatches come to Kempston with the surveyor, and you can see bigger doors in Peterborough before you settle.",
 "116": "Are you open after work?",
-"117": "Until 6pm, Monday to Friday, from an 8am start. On Saturday it is 10am to 2pm. The address is 3 Brassey Close, Peterborough PE1 2AZ, and 01733 686767 is the number to ring if you are running late."
+"117": "Until 6pm, Monday to Friday, from an 8am start. On Saturday it is 10am to 2pm. The address is 3 Brassey Close, Peterborough PE1 2AZ, and 01733 686767 is the number to ring if you are running late.",
+"108": "Honestly, are we too far away?"
 },
 "sawston": {
 "3": "Bespoke kitchens, wardrobes, bedrooms and media walls for Sawston homes, from the old cottages along the High Street to the family homes and new builds around the village. Paper and leather were made here by hand for centuries; we work in oak, paint and steel runners.",
@@ -648,7 +694,11 @@
 "134": "What do we pay, and when?",
 "135": "Nothing for the visit or the design. If you go ahead, it is a 50% deposit with the order and the balance by the day of fitting, as set out in the quote.",
 "136": "Is it worth the drive to Peterborough?",
-"137": "If you are choosing stone or a paint colour, yes. We are at 3 Brassey Close, PE1 2AZ, between 8am and 6pm in the week and 10am and 2pm on a Saturday. Let us know you are coming on 01733 686767."
+"137": "If you are choosing stone or a paint colour, yes. We are at 3 Brassey Close, PE1 2AZ, between 8am and 6pm in the week and 10am and 2pm on a Saturday. Let us know you are coming on 01733 686767.",
+"72": "Desk, bed and books together",
+"74": "Sliding doors where space is short",
+"78": "Warm wood, no loose wires",
+"128": "Is the far side of Cambridge too much of a trek?"
 },
 "st-neots": {
 "2": "Bespoke kitchens, wardrobes, bedrooms and media walls for St Neots homes. Made about 40 minutes up the A1 and fitted by our own team.",
@@ -744,7 +794,11 @@
 "118": "Do you subcontract the fitting?",
 "119": "No, our own fitters do it. They know how the pieces go together because they work with the people who made them, and the 12-month guarantee covers both.",
 "120": "When is a quiet time to visit the showroom?",
-"121": "We do not keep a queue, but weekday mornings suit most people. The hours are 8am to 6pm Monday to Friday and 10am to 2pm on Saturday, at 3 Brassey Close, Peterborough PE1 2AZ. Phone 01733 686767 and we will expect you."
+"121": "We do not keep a queue, but weekday mornings suit most people. The hours are 8am to 6pm Monday to Friday and 10am to 2pm on Saturday, at 3 Brassey Close, Peterborough PE1 2AZ. Phone 01733 686767 and we will expect you.",
+"72": "Sliding where hinged would clash",
+"74": "Drawn around your actual bed",
+"76": "One tidy frame for everything",
+"110": "Can you help if we live just outside town?"
 },
 "march-whittlesey-chatteris": {
 "30": "A galley kitchen in a March terrace, wardrobes for a new home in Whittlesey, a media wall in Chatteris. Every one starts as a blank sheet and a list of measurements.",
@@ -803,7 +857,11 @@
 "126": "Are appliances included in the quote?",
 "127": "Only if you ask us to supply them, and then each one is listed separately. The quote always covers the furniture, the worktops you choose and the fitting.",
 "128": "Which worktop is best for a keen baker?",
-"129": "Quartz and granite stay cool and wipe clean, while solid wood is kinder on dropped dishes. We bring small samples to Melton Mowbray, and there are larger ones to compare in Peterborough."
+"129": "Quartz and granite stay cool and wipe clean, while solid wood is kinder on dropped dishes. We bring small samples to Melton Mowbray, and there are larger ones to compare in Peterborough.",
+"66": "Original skirting carried across",
+"68": "Drawers inside, calm outside",
+"70": "Below the picture rail",
+"120": "Do you cover Leicestershire from Peterborough?"
 },
 "market-harborough": {
 "3": "Bespoke kitchens, wardrobes, bedrooms and media walls for Market Harborough homes, from the town houses near the Square to the family homes and new builds around town. The Old Grammar School has stood on its stilts for four centuries, which is a fair advert for good carpentry.",
@@ -836,6 +894,8 @@
 "122": "Will you match another quote?",
 "123": "We would rather explain ours. Every part is listed, so you can lay the two side by side and see whether the boards, the hinges and the fitting are really the same.",
 "124": "What does your guarantee leave out?",
-"125": "Normal wear and damage, as you would expect. Faults in the making or the fitting are covered for 12 months, and we send our own fitters to put them right."
+"125": "Normal wear and damage, as you would expect. Faults in the making or the fitting are covered for 12 months, and we send our own fitters to put them right.",
+"65": "Room for everyday cooking",
+"116": "Is Harborough further than you like to go?"
 }
 }
