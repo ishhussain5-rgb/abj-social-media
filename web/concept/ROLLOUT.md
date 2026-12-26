@@ -3358,3 +3358,9 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
 - 25 more: bury-st-edmunds, shepshed, arnold, beeston, fakenham, coalville, dereham, hinckley, houghton-regis, long-eaton, dunstable, leighton-buzzard, luton, wells-next-the-sea, attleborough, buckingham, hucknall, bedworth, ilkeston, nuneaton, ashby-de-la-zouch, harpenden, ware, welwyn-garden-city, brackley (rw/batch4.json, backup tag `rewrite4-20261226`). Live check 25/25, no sideways scroll at 390 or 1440.
 - Next 25 by true distance (data/*.json lat/lon): hertford, louth and on outwards. 136 town pages left.
 - Noted, not changed: the booking section (.bk) is 828-900px tall on every town page on a 1440x800 screen, a little over one screen.
+
+## Town rewrite, batch 5 (26 Dec 2026) LIVE
+- 25 more: hertford, louth, sudbury, atherstone, coventry, mablethorpe, mansfield, market-rasen, wymondham, halstead, hatfield, sutton-in-ashfield, derby, diss, harlow, hemel-hempstead, hoddesdon, st-albans, stowmarket, swadlincote, tring, aylesbury, berkhamsted, braintree, holt (rw/batch5.json, backup tag `rewrite5-20261226`). Live check ok, no sideways scroll at 390 or 1440. Shared 6-word runs 8-17%.
+- Fixed a wrong line that said "our Peterborough workshop in <town>": coventry, sudbury, wymondham, plus one line each on gainsborough, ilkeston and great-dunmow (those two pages, gainsborough and great-dunmow, still need a full rewrite; dunmow scores 61% shared, so re-check the "skipped as mostly unique" list at the end).
+- Distance lines are now worded differently on every page (the checker flagged the old pattern).
+- Next: leamington-spa, retford, ripley and on outwards. 111 town pages left.
