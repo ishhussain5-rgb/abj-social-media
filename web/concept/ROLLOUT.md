@@ -3323,3 +3323,7 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
 - Blog skin with the one-line laptop header: web-shared @d986dd8a72a6db25e1f0b91e964991dcfb565fcb (swap the e8baeb2... pin in the site HEAD, same length).
 - Still to do in Feeds: 80 -> 100 miles in 3 posts, prices + "over 20 years" in the design survey post, "typical price ranges" in the media wall post.
 - Footer page 346585603: "from our Peterborough workshop for over 20 years" (hidden, still in the code).
+- 26 Dec 10:20: PAUSED at Ish's request, no page half-saved. Done: footer 346585603, site HEAD blog pin (backup 'sitehead-before-blogpin-20261226'),
+  4 Feeds posts, 116 of 297 pages (in LST order: core pages first, then towns). 181 town pages left. Progress in tilda.cc IndexedDB
+  abj_home_bak/b 'fx1225-progress' {left:[[id,path]], done}. localStorage is full, so 'fx1225' does not save. Re-running a finished page is
+  harmless ("nothing matched"). Resume: load abjrec.js + fix_1225.js @cfa71ea, read the progress key, abj1225(left, 5), keep the tab in front.
