@@ -3380,3 +3380,5 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
 - Booking form is now one row of four fields; finance wording and its text size are unchanged. Phones and tablets are untouched.
 - To change it later: edit the CSS file, run `fitRun` again (it replaces the old block).
 - A page reported "nothing matched" after an interrupted run is saved but not published: publish it by id.
+- Checked live 26 Dec: all 247 carry the block; every section is within 800px at 1440x800; no sideways scroll at 390px. letchworth, west-bridgford, great-dunmow and stafford have the later CSS (hero rules for 781-900px screens, tag `fit2-20261226`); the other pages did not need it.
+- On very short screens (1366x650) a few sections are still over: route x9, top x4, plus older one-off layouts (whittlesey, yaxley, cambridge, grantham, spalding, oakham).
