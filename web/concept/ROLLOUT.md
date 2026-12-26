@@ -3347,3 +3347,9 @@ JSON-LD 2/0 errors, no sideways scroll; 1366 - film 403x504, thumbs 214x206, no 
 - ROWS miles in the audit tab are wrong for some towns (pontefract 3, dronfield 2, aylsham 9, witney 12, selby 12): do not use for distances. About 185 pages left.
 - READY, needs Ish's yes (republishes 296 pages): fix_1226.js, brochure captions still say "guide prices" (strip on every page, plus 15 pages pinning the shared script; new shared script on web-shared @6851ccec9eeb7081226cc0a4d2200894982503f4). Legal pages and /offers skipped.
 - READY, needs Ish's yes: tall photo fix, 14 pages (see batch 1).
+
+## Town rewrite, batch 3 (26 Dec 2026) LIVE, plus two small fixes
+- 25 more: grantham, ely, newark-on-trent, flitwick-ampthill, baldock, newport-pagnell, lutterworth, horncastle, loughborough, saffron-walden, hitchin, thetford, north-hykeham, milton-keynes, west-bridgford, daventry, towcester, skegness, southwell, haverhill, lincoln, watton, nottingham, stevenage, rugby (rw/batch3.json, backup tag `rewrite3-20261226`). Live check 25/25, no sideways scroll at 390 or 1440.
+- fix_1226.js run on 296 pages (backup tag `captions-20261226`): brochure captions no longer say "guide prices" (re-crawl: 0 left), shared script pin now web-shared @6851cce. Legal pages and /offers not touched.
+- Tall photo fix on 14 town pages (same run): section now 588-642px on a 1536x700 screen (was up to 1450). Phones unchanged.
+- About 160 town pages left. Next: hinckley, luton, beeston, bury-st-edmunds, dunstable and on outwards.
