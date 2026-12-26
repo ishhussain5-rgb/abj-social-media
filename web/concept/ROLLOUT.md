@@ -3373,3 +3373,10 @@ Ish: "Please continue and do the whole lot of remaining pages".
 - Shared six-word runs across all 247 town pages after the job: median 11%, before 60-85%. Only short labels, H1, census lines, finance wording and photo credits still repeat.
 - Oakham keeps two original FAQ questions, because its FAQ schema sits in the page head and must match.
 - Not changed: the booking section height (.bk) and one or two photo sections, slightly over one desktop screen. Needs Ish's yes.
+
+## Town sections fit one desktop screen (26 Dec 2026) LIVE on all 247
+Ish: "yes please" to tightening the booking section and the tall photo / "your home" sections.
+- CSS: `towns2/fit_1226.css` (desktop only, min-width 1025px, plus an extra block for screens under 780px high). Script: `fix_fit_1226.js` (`fitRun(ids, dry)`), idempotent through the `/*fit-1226*/` marker. Backup tag `fit-20261226`.
+- Booking form is now one row of four fields; finance wording and its text size are unchanged. Phones and tablets are untouched.
+- To change it later: edit the CSS file, run `fitRun` again (it replaces the old block).
+- A page reported "nothing matched" after an interrupted run is saved but not published: publish it by id.
