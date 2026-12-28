@@ -11,7 +11,9 @@ Object.assign(DEF,{
 });
 WRONG.push([/\b(within|up to|covers?|covering)\s+(an?\s+)?80[\s-]?miles?\b(?!\s+away)|\b80[\s-]mile\s+radius\b/i,'80-mile service area (it is 100 miles)']);
 /* pages that load a newer script on purpose: not "an older version" */
-var PINOK={'js/abj-qb.min.js':['427a782260bc5e091a0d2bd7444e483814d4b1bc']};
+var PINOK={'js/abj-qb.min.js':['427a782260bc5e091a0d2bd7444e483814d4b1bc'],'web/concept/post-skin.js':['02ed735582fd765aa52e1bdc992b250e93f862a5']};
+/* files named by their content (web/shared/90c9e0cb61.js) are the same file in every version */
+function pinSame(f,v){return /^web\/shared\/[0-9a-f]{10}\.(js|css)$/.test(f)||!!(PINOK[f]&&PINOK[f].indexOf(v)>=0)}
 var ENQP={'/bespoke-kitchens':{h:'tel',c:5,p:1},'/bespoke-wardrobes':{h:'wa',c:6,p:1},'/bespoke-bedrooms-abj':{h:'wa',c:6,p:1},'/media-walls':{h:'wa',c:5,p:1},'/kitchen-fitters-peterborough':{h:'tel',c:0,p:0}};
 var DEVP=['/bespoke-kitchens-dev-k7q2','/bespoke-wardrobes-dev-w4m8','/bespoke-bedrooms-dev-b3n6','/kitchen-fitters-peterborough-dev-f5t8','/gallery-dev-g7l3','/faq-abj-dev-q4z6','/case-study-kings-road-kitchen-peterborough-dev-c3k8','/case-study-handleless-island-kitchen-dev-h6w2','/bookingform-dev-k9b4','/case-study-cream-oak-living-room-dev-r5c1','/case-study-vaulted-lounge-dressing-room-dev-v8l4','/offers-dev-o8f2'];
 var MON=['january','february','march','april','may','june','july','august','september','october','november','december'];
@@ -24,10 +26,10 @@ function captureRoutes(P,d,html,url){
   /* sentences: paragraphs and list items in the page's own copy */
   var town=/<style id="abj-town-/.test(html),out={},els=[].slice.call(d.querySelectorAll(town?TOWNLOCAL:'main p,main li,main figcaption,#kc p,#kc figcaption,.t-feed__post-popup__text-wrapper,#feed-text .t-redactor__text'));
   els.forEach(function(e){
-   if(e.closest('form,header,footer,nav,.ft,.hd,.mm,.ck,blockquote,.rev,.revs,.rv,[class*="review"],[class*="fin"],script,template'))return;
+   if(e.closest('form,header,footer,nav,.ft,.hd,.mm,.ck,#kc-ck,blockquote,[class*="review"],[class*="fin"],script,template'))return;
    var c=e.cloneNode(true);[].slice.call(c.querySelectorAll('br,p,li,h1,h2,h3,h4,figcaption,div')).forEach(function(b){b.insertAdjacentText('afterend',' . ')});[].slice.call(c.querySelectorAll('script,style,form,noscript')).forEach(function(b){b.remove()});
    c.textContent.replace(/\s+/g,' ').split(/(?<=[.!?])\s+/).forEach(function(s){s=s.trim();
-    if(s.length<55||s.split(' ').length<9)return;if(/finance|credit broker|deposit|\bFRN\b|\bAPR\b|statutory|wikimedia|3 Brassey|01733/i.test(s))return;
+    if(s.length<55||s.split(' ').length<9)return;if(/finance|credit broker|cookies|deposit|\bFRN\b|\bAPR\b|statutory|wikimedia|3 Brassey|01733/i.test(s))return;
     out[s.toLowerCase().replace(/[^a-z0-9£ ]+/g,'').replace(/\s+/g,' ').trim()]=s});
   });
   P.sents=out;
