@@ -3402,3 +3402,9 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
   How: Feeds editor > Save with XHR.send wrapped so `text` = JSON [{ty:'html',co:...}] (posts save goes to /submit/).
 - post-skin.js + post-chrome.html on web-shared @02ed735: guide cards, folds, and any guide can carry the short form through a hidden `<div class="abj-book" data-k ...>` in its body. Tilda fades figcaption to 50%, overridden. Site HEAD pin d986dd8 -> 02ed735 (backup IndexedDB 'sitehead-before-guideskin-20261228'), /abjfeeds 72969701 republished. All 8 guides checked at 390.
 - Cloudflare keeps the plain URL for 10 minutes after a publish; ?c= shows the new copy at once.
+
+## 28 Dec 2026 11:25: Google Ads tidy-up + kitchen fitters enquiry route (Ish: "Yes")
+- Google Ads (ABJ Kitchens and Bedrooms LTD): paused keyword "tv media wall unit" (Media walls group); campaign negatives 55 -> 76: "tv stand", "tv stands", "floating tv", "floating unit", "floating units", "floating television", "tv shelf", etsy, besta, "farmhouse furniture", "media wall packs", "ex display", clearance, unsold, cheapest, wrapping, "kitchen doors", benchmarx, sharps, hammonds, howden. Budget unchanged.
+- Ads leads are mostly phone calls from the ad (Ish confirmed they were real), so never judge ads by website forms alone. Segment > Click type shows calls, directions and location taps.
+- Kitchen fitters DEV 389757303 /kitchen-fitters-peterborough-dev-f5t8: `guides/enquire_route.js` enquireRoute(liveCode, 427a782, {hash:'kitchen', call:true}), hero = book + Call. GO-LIVE: run on live 389763803 rec 5850137403.
+- Live media walls: hero button text wrapped in one span (tag mw-btn-live-20261228).
