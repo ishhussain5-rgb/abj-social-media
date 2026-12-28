@@ -48,6 +48,10 @@
       b.querySelectorAll('[data-original]').forEach(function (i) { if (i.tagName === 'IMG') { i.src = i.getAttribute('data-original'); i.removeAttribute('data-original'); } });
       b.querySelectorAll('img').forEach(function (i) { i.loading = 'lazy'; i.removeAttribute('style'); i.classList.remove('t-img'); });
       b.querySelectorAll('script,style').forEach(function (s) { s.remove(); });
+      /* 28 Dec 2026: a guide can carry its own booking band with the short form. The post body holds one hidden
+         <div class="abj-book" data-k (form key) data-room data-h data-p data-img data-alt data-wa data-full>. */
+      var bk = b.querySelector('.abj-book'), BD = bk ? bk.dataset : null;
+      if (bk) bk.remove();
       var d = new DOMParser().parseFromString(html, 'text/html');
       var css = d.querySelector('style'), kc = d.getElementById('kc'), js = [].slice.call(d.querySelectorAll('script')).pop();
       if (!css || !kc || !js) throw new Error('chrome incomplete');
@@ -70,17 +74,25 @@
       var rel = REL[(location.pathname.split('/').pop() || '').toLowerCase()];
       var relHtml = (rel && window.ABJ_POST_SKIN === true) ? '<p class="prel" style="margin:28px 0 0;font-size:15px;line-height:1.7">Related: ' +
         rel.map(function (r) { return '<a href="' + r[0] + '" style="border-bottom:1px solid currentColor">' + esc(r[1]) + '</a>'; }).join(' &middot; ') + '</p>' : '';
+      if (BD && BD.k) {
+        var old = kc.querySelector('#kc-book');
+        if (old) old.innerHTML = '<figure><img loading="lazy" src="' + esc(BD.img) + '" alt="' + esc(BD.alt) + '" style="object-position:50% 60%"></figure><div class="t rv"><span class="kick">Free design visit</span><h2>' + esc(BD.h) + '</h2><p>' + esc(BD.p) + '</p>' +
+          '<form class="qb" novalidate data-room="' + esc(BD.room) + '" aria-label="Request a free design visit"><div class="qb-g"><label class="qb-f" for="qb-n"><span>Your name</span><input id="qb-n" name="name" type="text" autocomplete="name" placeholder="e.g. Sarah Johnson" required></label><label class="qb-f" for="qb-p"><span>Phone</span><input id="qb-p" name="phone" type="tel" autocomplete="tel" placeholder="07700 900123" inputmode="tel" required></label><label class="qb-f" for="qb-c"><span>Postcode</span><input id="qb-c" name="postcode" type="text" autocomplete="postal-code" placeholder="Optional" autocapitalize="characters"></label></div><p class="qb-pc" aria-live="polite"></p><input class="qb-hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="acts"><button class="bt" type="submit">Request my free visit</button><a class="bt o" href="tel:+441733686767">Call 01733 686767</a><a class="bt o" href="' + esc(BD.wa) + '">WhatsApp photos</a></div><p class="qb-msg" role="alert" hidden></p><p class="qb-more">Prefer to tell us more? <a href="' + esc(BD.full) + '">Use the full booking form</a></p></form></div>';
+        var mb = kc.querySelector('.mbar a[href="' + BOOK + '"]'); if (mb) { mb.setAttribute('href', '#kc-book'); mb.setAttribute('data-qs', 'phone bar'); }
+      }
       var slot = kc.querySelector('#kc-post');
       slot.outerHTML = '<section class="cs pg" aria-label="' + esc(title) + '"><div class="t"><span class="kick">Guide' + (date ? ' &middot; ' + esc(date) : '') + '</span><h1>' + esc(title) + '</h1>' +
         (lead ? '<p>' + esc(lead) + '</p>' : '') + '<div class="pmeta">By ' + author + '</div></div>' +
         (hero ? '<figure><img src="' + esc(hero) + '" alt="' + esc(heroAlt) + '" fetchpriority="high"></figure>' : '') + '</section>' +
-        '<section class="pbw"><div class="w"><article class="pbody" id="kc-pbody"></article><div class="pnav"><a class="lnk" href="' + BLOG + '">All guides</a><a class="bt d" href="' + BOOK + '">Book a free design visit</a></div></div></section>';
+        '<section class="pbw"><div class="w"><article class="pbody" id="kc-pbody"></article><div class="pnav"><a class="lnk" href="' + BLOG + '">All guides</a><a class="bt d" href="' + (BD && BD.k ? '#kc-book' : BOOK) + '">Book a free design visit</a></div></div></section>';
       kc.querySelector('#kc-pbody').appendChild(document.importNode(b, true));
       if (relHtml) kc.querySelector('#kc-pbody').insertAdjacentHTML('beforeend', relHtml);
       de.classList.add('abjnew'); de.setAttribute('data-abjm-native', 'abjnew');
       document.body.insertBefore(document.importNode(kc, true), document.body.firstChild);
       (new Function(js.textContent.replace(/^\s*<script>|<\/script>\s*$/g, '')))();
       [].forEach.call(document.getElementById('kc').querySelectorAll('script'), function (x) { try { (new Function(x.textContent))(); } catch (e) {} });
+      if (BD && BD.k) { window.ABJ_QB = { k: BD.k }; var qs = document.createElement('script'); qs.src = 'https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@427a782260bc5e091a0d2bd7444e483814d4b1bc/js/abj-qb.min.js'; document.body.appendChild(qs); }
+      if (location.hash === '#kc-book') { var hb = document.getElementById('kc-book'); if (hb) hb.scrollIntoView(); }
       clearTimeout(give); de.classList.remove('abjpost-wait');
     }).catch(function (e) { clearTimeout(give); de.classList.remove('abjpost-wait'); if (window.console) console.warn('ABJ post skin', e); });
   })();
