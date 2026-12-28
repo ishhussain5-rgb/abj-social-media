@@ -85,9 +85,9 @@
       t = setTimeout(function () { pcLookup(v, function (s, mi) { var x = pcText(s, mi, lg); out.textContent = x[0]; out.className = 'qb-pc ' + x[1]; }); }, 450);
     });
     /* 28 Dec 2026: notes from the page (style tapped, guide price). Shown above the button and sent with the enquiry. */
-    var N = {}, inc = null;
-    f.abjNote = function (k, v) {
-      if (v) N[k] = v; else delete N[k];
+    var N = {}, LB = {}, inc = null;
+    f.abjNote = function (k, v, label) {
+      if (v) { N[k] = v; LB[k] = label || v; } else delete N[k];
       var ks = Object.keys(N);
       if (!inc) { inc = document.createElement('p'); inc.className = 'qb-inc'; inc.setAttribute('aria-live', 'polite'); q('.acts').parentNode.insertBefore(inc, q('.acts')); }
       inc.textContent = ''; inc.hidden = !ks.length;
@@ -95,7 +95,7 @@
       inc.appendChild(document.createTextNode('We’ll include: '));
       ks.forEach(function (x) {
         var s = document.createElement('span'), b = document.createElement('button');
-        s.textContent = N[x]; b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', 'Remove ' + N[x]);
+        s.textContent = LB[x]; b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', 'Remove ' + LB[x]);
         b.addEventListener('click', function () { f.abjNote(x, ''); }); s.appendChild(b); inc.appendChild(s);
       });
     };
@@ -147,13 +147,13 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href="#kc-book"]'), f = document.querySelector('#kc-book form.qb');
     if (!a || !f || !f.abjNote) return;
-    var k = a.getAttribute('data-qk'), v = a.getAttribute('data-qv');
+    var k = a.getAttribute('data-qk'), v = a.getAttribute('data-qv'), l = '';
     if (v === '@price') {
       var g = function (i) { var x = document.getElementById(i); return x ? x.textContent.trim() : ''; };
-      v = g('kc-lo') && g('kc-hi') ? 'guide price ' + g('kc-lo') + ' to ' + g('kc-hi') : '';
-      if (v && g('kc-sum')) f.abjNote('Cost guide', g('kc-sum').replace(/\.$/, ''));
+      l = g('kc-lo') && g('kc-hi') ? 'guide price ' + g('kc-lo') + ' to ' + g('kc-hi') : '';
+      v = l ? g('kc-sum') + ' ' + l.charAt(0).toUpperCase() + l.slice(1) : '';
     }
-    if (k && v) f.abjNote(k, v);
+    if (k && v) f.abjNote(k, v, l || a.getAttribute('data-ql'));
     try { if (window.gtag) window.gtag('event', 'cta_tap', { cta_type: 'book', cta_location: a.getAttribute('data-qs') || 'page', page_path: location.pathname }); } catch (x) {}
     if (window.matchMedia('(min-width:1000px)').matches) setTimeout(function () { var n = f.querySelector('[name=name]'); if (n && !n.value) n.focus({ preventScroll: true }); }, 700);
   });
