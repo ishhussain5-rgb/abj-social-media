@@ -9,7 +9,7 @@ window.enquireRoute = function (c, X, o) {
   let he = 0;
   c = c.replace(/<div class="acts"><a class="bt" href="\/bookingform#[a-z-]+">Book a free design visit<\/a>(<a class="lnk" href="#[^"]+">[^<]+<\/a>)<\/div>/, (m, l) => { he++;
     const two = o.call ? '<a class="bt o" href="tel:+441733686767">Call 01733 686767</a>' : '<a class="bt o" href="https://wa.me/447479219421?text=' + encodeURIComponent(o.wa) + '">WhatsApp a photo</a>';
-    return '<div class="acts mwh"><a class="bt" href="#kc-book" data-qs="hero">Book a free <span class="mwd">design </span>visit</a>' + two + l + '</div>'; });
+    return '<div class="acts mwh"><a class="bt" href="#kc-book" data-qs="hero"><span>Book a free <span class="mwd">design </span>visit</span></a>' + two + l + '</div>'; });
   if (he !== 1) throw 'hero ' + he;
   c = c.replace(/(<nav class="mbar"[\s\S]*?)href="\/bookingform#[a-z-]+"/, '$1href="#kc-book" data-qs="phone bar"');
   log.push('buttons ' + (c.split(B).length - 1)); c = c.split(B).join('href="#kc-book"').replace(KEEP, B);

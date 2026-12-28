@@ -14,7 +14,7 @@ window.mwEnquire = function (c, X) {
   let cb = 0; c = c.replace(/<a [^>]*id="kc-cb"[^>]*>/, m => { cb++; return m.replace(B, 'href="#kc-book" data-qk="Cost guide" data-qv="@price" data-qs="price guide"'); }); if (!cb) throw 'kc-cb';
   // hero: short form first, WhatsApp photo second, prices as a link
   let he = 0; c = c.replace(/<div class="acts"><a class="bt" href="\/bookingform#media-wall">Book a free design visit<\/a><a class="lnk" href="#kc-cost">See media wall prices<\/a><\/div>/, () => { he++;
-    return '<div class="acts mwh"><a class="bt" href="#kc-book" data-qs="hero">Book a free <span class="mwd">design </span>visit</a><a class="bt o" href="https://wa.me/447479219421?text=Hi%20ABJ%2C%20I%E2%80%99d%20like%20a%20media%20wall.%20Here%20is%20a%20photo%20of%20the%20wall%20and%20my%20TV%20size%3A">WhatsApp a photo</a><a class="lnk" href="#kc-cost">See media wall prices</a></div>'; }); if (!he) throw 'hero';
+    return '<div class="acts mwh"><a class="bt" href="#kc-book" data-qs="hero"><span>Book a free <span class="mwd">design </span>visit</span></a><a class="bt o" href="https://wa.me/447479219421?text=Hi%20ABJ%2C%20I%E2%80%99d%20like%20a%20media%20wall.%20Here%20is%20a%20photo%20of%20the%20wall%20and%20my%20TV%20size%3A">WhatsApp a photo</a><a class="lnk" href="#kc-cost">See media wall prices</a></div>'; }); if (!he) throw 'hero';
   // phone bar
   c = c.replace(/(<nav class="mbar"[\s\S]*?)href="https:\/\/wa\.me\/447479219421"/, '$1href="https://wa.me/447479219421?text=Hi%20ABJ%2C%20I%20have%20a%20question%20about%20a%20media%20wall%3A"');
   c = c.replace(/(<nav class="mbar"[\s\S]*?)href="\/bookingform#media-wall"/, '$1href="#kc-book" data-qs="phone bar"');
