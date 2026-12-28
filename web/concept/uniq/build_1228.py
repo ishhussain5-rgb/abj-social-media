@@ -85,7 +85,7 @@ put("Book a free design visit or send a few photos on WhatsApp.",{
 put("Our surveyor measures the room and gives you a rough idea of cost, then our designers send a 3D design with an itemised quote, including fitting.",{
 "/kitchen-cost-peterborough":"You will get a rough idea of cost from the surveyor while they are there, and a 3D design with an itemised quote, fitting included, afterwards.",
 "/design-your-room":"We measure, talk through your ideas and give you a rough cost, and our designers follow up with a 3D design and a full itemised quote that includes fitting.",
-"/3d-designs":"The surveyor takes the measurements and gives you a rough cost, and a 3D design follows from our designers with an itemised quote that includes fitting."})
+"/3d-designs":"We measure and give you a rough cost, then our designers send the 3D design and an itemised quote, fitting included."})
 put("You see it in 3D with an itemised quote, so you know the exact price.",{
 "/media-wall-cost-peterborough":"We send a 3D picture of the wall and an itemised quote, so there is no guessing about the price.",
 "/budget-planner":"Your design arrives in 3D with each item priced, so the total is clear before you decide."})

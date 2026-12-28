@@ -3419,3 +3419,13 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
   up the real design..." on 9, one film line on / and /bespoke-kitchens). 0 town pages, 0 test pages exposed.
   RULE: whenever a live page changes, update ENQP / DEVP / PINOK / FACTS in the checker in the same job.
   Whole-site scan started, all 5 areas, Gentle. Not polled; Ish says when it is complete.
+- 28 Dec 12:33 scan 68/100 (phone layout switched on for the first time since 5 Dec; 23 Dec scan of 97 did not have it). Ish 13:20: "please fix". Done, LIVE:
+  - uniq/uniq_1228.json + uniq.js: 114 unique sentences on 32 service pages (49 repeated sentences were on 34 pages; the first version of the
+    check skipped .rv sections and under-reported). Tag uniq-20261228 (kitchens head: head-73297273-before-uniq-20261228).
+    /3d-designs still had the Budget Planner's text and FAQs: rewritten for 3D designs. Re-crawl of 300 URLs: 0 repeated.
+    BEFORE ANY DEV PAGE GOES LIVE (case studies c3k8/h6w2, others copied earlier): run uniqApply with that page's list first.
+  - tw-crfix on 5 town pages (credit link tap areas 3-7 px too wide), Oxford "door samples", 404 page 80 -> 100 miles.
+  - Checker (tag fixes-20261228): same-content web/shared files and the feed skin no longer "older"; Letchworth / Leighton Buzzard titles read
+    properly; footer check allows #kc-book on the 5 enquiry pages; repeated-sentence check reads every section.
+  - LEFT: /offers (January pick), 3 legal pages (old pins, not touched on purpose), town page room-idea thumbs 1080 px shown at 64-163 px (Low, 220 pages).
+  Fresh scan started ~14:00.
