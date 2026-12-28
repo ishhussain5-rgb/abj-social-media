@@ -1,7 +1,7 @@
 /* 28 Dec 2026: premium versions of Gallery, FAQ, case studies and Booking for the TEST pages, built from the LIVE code.
    Needs abjRec/abjCode. lp.build(kind, liveCode, financeDevCode, aboutLiveCode) -> code. Save only to DEV ids; same output goes live later. */
 window.lp = (function () {
-  const CDN = 'https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@d23e7211413a11fc292bc64993a49e4861e7c39c/';
+  const CDN = 'https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@6b072b1a36c774a571251835dfbc1d25b2f5492f/';
   const must = (ok, m) => { if (!ok) throw 'lp: ' + m; };
   function block(fin) { // premium scripts + compact footer, copied from the finished Finance page
     const a = fin.indexOf('<!-- ABJ PREMIUM'), e = '<!-- /ABJ FOOTER COMPACT -->', b = fin.indexOf(e);
