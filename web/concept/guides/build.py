@@ -22,4 +22,5 @@ book=('<section class="bk" id="kc-book" aria-label="Book a design visit">\n <fig
 html,n=re.subn(r'<section class="bk" id="kc-book".*?</section>',lambda m:book,html,flags=re.S); assert n==1
 i=html.index('</style>'); html=html[:i]+'\n/* ABJ GUIDE EXTRA */\n'+css+'\n'+qb+html[i:]
 html+='\n<script>window.ABJ_QB={k:\'/*QBKEY*/\'}</script><script src="'+CDN+X+'/js/abj-qb.min.js" defer></script>\n'
+html,n=re.subn(r'(<nav class="mbar"[\s\S]*?)href="/bookingform"',r'\1href="#kc-book" data-qs="phone bar"',html,count=1); assert n==1
 os.makedirs(H+'/out',exist_ok=True); open(H+'/out/sloping_dev.html','w').write(html); print(len(html))

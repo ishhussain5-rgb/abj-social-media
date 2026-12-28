@@ -3388,3 +3388,10 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
   Gallery DEV 354003003, FAQ DEV 354003103, Kings Road DEV 373659003, Handleless DEV 373659103, Booking DEV 354003303. Backup tags `premium-dev-20261228`, `premium-dev2-20261228`.
   Hero films on web-media-x @6b072b1 (`premium/glide_hero.py`). FAQ: 8 new questions (20 in total), two columns on desktop, tap-to-open topics on phones.
 - Case-study drafts (`premium/cases_1228.js`): 510504303 and 510504403, noindex. Yellow [brackets] are for Ish to fill in. HEAD still has the source page's breadcrumb: replace at go-live.
+
+## 28 Dec 2026 (later): sloping guide and media walls enquiry route, TEST site only (Ish: "Yes please")
+- Why: GSC + GA4 review the same morning. Sloping guide = most searched non-brand page, page 2-3, text only. Media walls = second most visited landing page, no enquiries recorded; its buttons skipped the short on-page form.
+- Sloping guide v2: `web/concept/guides/` (sloping_body.html, guide_extra.css, build.py) -> Tilda DEV 510822403 /sloping-ceilings-guide-dev-w3n7 (noindex). Six photos/3D designs from the Drive gallery (web-media-x guides/sloping), height table, FAQ folds, short form. 43 sentences checked against 300 live pages: only the finance line repeats (regulated, keep).
+  GO-LIVE: feed post zrfe5suhm1 (same URL): body as one embed block; post-skin.js needs guide_extra.css + the quick form in its booking band; new SEO title/description from the DEV page. Do not make a second live URL.
+- Media walls: `guides/mw_enquire.js` mwEnquire(liveCode, X) with X = web-media-x 427a782 -> DEV 352685103. All buttons, style cards, price result, brochure strip and phone bar go to #kc-book; abj-qb.js now carries notes (style, guide price, brochure) into the enquiry. GO-LIVE: run on live 73279037 rec 5657536503.
+- Tested with sending switched off (web3forms stubbed). Backup tags mw-enquire-dev*-20261228, sloping-guide-dev*-20261228. Tilda tab must have the live code loaded for the form key; key never stored here.
