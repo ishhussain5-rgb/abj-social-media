@@ -11,7 +11,10 @@ window.thSet=(src,nat)=>{const m=THM[src];if(m)return TH_BASE+m[0]+'-330.webp 33
 window.thImg=(tag,sizes)=>{if(/data-th|srcset=/.test(tag))return tag;const s=(tag.match(/\ssrc="([^"]+)"/)||[])[1];if(!s)return tag;const w=+(tag.match(/\swidth="(\d+)"/)||[])[1]||0,ss=thSet(s,w);if(!ss){(window.THMISS=window.THMISS||{})[s]=1;return tag}
   window.THN=(window.THN||0)+1;return tag.replace(/\ssrc="/,' data-th srcset="'+ss+'" sizes="'+sizes+'" src="')};
 window.thTown=c=>{const o=c;c=c.replace(/<section class="tw-(?:ix tw-)?mk"[\s\S]*?<\/section>/g,sec=>{const ix=/^<section class="tw-ix/.test(sec);let n=0;
-    return sec.replace(/<img\b[^>]*>/g,t=>{n++;return thImg(t,ix?'64px':n===1?'(max-width:760px) 88vw, (max-width:1100px) 94vw, 46vw':'(max-width:760px) 44vw, (max-width:1100px) 50vw, 24vw')})});return c===o?null:c};
+    return sec.replace(/<img\b[^>]*>/g,t=>{n++;return thImg(t,ix?'64px':n===1?'(max-width:760px) 88vw, (max-width:1100px) 94vw, 46vw':'(max-width:760px) 44vw, (max-width:1100px) 50vw, 24vw')})});if(c.includes('tw-cr')&&!c.includes('id="tw-crfix"')){const i=c.lastIndexOf('</style>');if(i>0)c=c.slice(0,i+8)+'<style id="tw-crfix">#kc .tw-cr{overflow-x:clip}</style>'+c.slice(i+8)}
+  return c===o?null:c};
 window.TH_FULL='<script id="th-full">/* enlarged view: use the full photo, not the small copy */(function(){function f(){setTimeout(function(){var T=document.querySelectorAll("img[data-th]");[].forEach.call(document.querySelectorAll("img:not([data-th])"),function(m){[].forEach.call(T,function(t){if(m.src&&m.src===t.currentSrc&&m.src!==t.src)m.src=t.src})})},0)}document.addEventListener("click",f);document.addEventListener("keydown",f)})();<\/script>';
-window.thMain=c=>{const o=c;if(!c.includes('<main'))return null;c=c.replace(/<img\b[^>]*>/g,t=>{const s=(t.match(/\ssrc="([^"]+)"/)||[])[1]||'';const k=Object.keys(TH_MAIN).find(k=>s.endsWith(k));return k?thImg(t,TH_MAIN[k]):t});
-  if(c===o)return null;if(!/id="th-full"/.test(c))c+='\n'+TH_FULL;return c};
+/* only inside <main>: the menu shows some of the same photos large, so those must stay full (strips any set there by mistake) */
+window.thMain=c=>{const o=c,A=c.indexOf('<main'),Z=c.lastIndexOf('</main>');if(A<0||Z<A)return null;const strip=x=>x.replace(/<img\b[^>]*data-th[^>]*>/g,t=>t.replace(/ data-th srcset="[^"]*" sizes="[^"]*"/,''));
+  c=strip(c.slice(0,A))+c.slice(A,Z).replace(/<img\b[^>]*>/g,t=>{const s=(t.match(/\ssrc="([^"]+)"/)||[])[1]||'';const k=Object.keys(TH_MAIN).find(k=>s.endsWith(k));return k?thImg(t,TH_MAIN[k]):t})+strip(c.slice(Z));
+  if(c===o)return null;if(/data-th/.test(c)&&!/id="th-full"/.test(c))c+='\n'+TH_FULL;return c};
