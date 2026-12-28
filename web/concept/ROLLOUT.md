@@ -3409,3 +3409,5 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
 - Kitchen fitters DEV 389757303 /kitchen-fitters-peterborough-dev-f5t8: `guides/enquire_route.js` enquireRoute(liveCode, 427a782, {hash:'kitchen', call:true}), hero = book + Call. GO-LIVE: run on live 389763803 rec 5850137403.
 - Live media walls: hero button text wrapped in one span (tag mw-btn-live-20261228).
 - 28 Dec 11:31 (Ish: "yes please"): kitchen fitters LIVE, 389763803 rec 5850137403, tag kf-enquire-live-20261228.
+- 28 Dec ~11:45 (Ish by voice: kitchens, wardrobes and bedrooms on the test site): enquireRoute with ENQ presets (style cards, cost guide, brochure line) on DEV 352648603, 352674603, 352674703, built from the LIVE code. Tags enquire-dev-20261228, enquire-dev2-20261228. Tested at 1440/390/360 with sending stubbed.
+  GO-LIVE: same call on live 73297273 (rec 5657531303), 73280437 (rec 5657532803), 73297487 (rec 5657534703), script @28d3216, X = 427a782.
