@@ -84,6 +84,21 @@
       var v = c.value.trim(); if (!PC.test(v)) return;
       t = setTimeout(function () { pcLookup(v, function (s, mi) { var x = pcText(s, mi, lg); out.textContent = x[0]; out.className = 'qb-pc ' + x[1]; }); }, 450);
     });
+    /* 28 Dec 2026: notes from the page (style tapped, guide price). Shown above the button and sent with the enquiry. */
+    var N = {}, inc = null;
+    f.abjNote = function (k, v) {
+      if (v) N[k] = v; else delete N[k];
+      var ks = Object.keys(N);
+      if (!inc) { inc = document.createElement('p'); inc.className = 'qb-inc'; inc.setAttribute('aria-live', 'polite'); q('.acts').parentNode.insertBefore(inc, q('.acts')); }
+      inc.textContent = ''; inc.hidden = !ks.length;
+      if (!ks.length) return;
+      inc.appendChild(document.createTextNode('We’ll include: '));
+      ks.forEach(function (x) {
+        var s = document.createElement('span'), b = document.createElement('button');
+        s.textContent = N[x]; b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', 'Remove ' + N[x]);
+        b.addEventListener('click', function () { f.abjNote(x, ''); }); s.appendChild(b); inc.appendChild(s);
+      });
+    };
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (q('.qb-hp').checked) return;
@@ -106,13 +121,13 @@
       var nm = n.value.trim(), ph = p.value.trim(), pc = c.value.trim().toUpperCase();
       var room = f.getAttribute('data-room') || rm.value;
       var body = ['Name: ' + nm, 'Phone: ' + ph, 'Postcode: ' + (pc || 'Not given'), 'Project: ' + room,
-        'Sent from the quick form on ' + location.pathname].concat(T ? ['Language: customer used the ' + T.name + ' page'] : []).join('\n');
+        'Sent from the quick form on ' + location.pathname].concat(Object.keys(N).map(function (k) { return k + ': ' + N[k]; })).concat(T ? ['Language: customer used the ' + T.name + ' page'] : []).join('\n');
       btn.disabled = true; var label = btn.textContent; btn.textContent = T ? T.sending : 'Sending…'; msg.hidden = true;
       fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ access_key: C.k, subject: 'New Enquiry - ' + room + ' (quick form)', from_name: 'ABJ Booking', replyto: MAIL,
           name: nm, phone: ph, address: pc, projects: room, heard_from: 'Website quick form', timing: 'Not asked (quick form)',
-          notes: 'Quick form on ' + location.pathname + (T ? ' (' + T.name + ' page)' : ''), call_time: 'Any time', message: body, botcheck: '' })
+          notes: 'Quick form on ' + location.pathname + (T ? ' (' + T.name + ' page)' : '') + Object.keys(N).map(function (k) { return '. ' + k + ': ' + N[k]; }).join(''), call_time: 'Any time', message: body, botcheck: '' })
       }).then(function (r) { return r.json(); }).then(function (d) {
         if (!(d && d.success === true)) throw 0;
         var ok = document.createElement('div'); ok.className = 'qb-ok'; ok.setAttribute('tabindex', '-1'); ok.setAttribute('role', 'status');
@@ -125,6 +140,22 @@
         msg.textContent = T ? T.fail : 'Sorry, that didn’t send. Please try again or call 01733 686767.'; msg.hidden = false;
       });
     });
+  });
+
+  /* links to the quick form: <a href="#kc-book" data-qk="Style liked" data-qv="With a fire" data-qs="style card">.
+     data-qv="@price" reads the cost guide result on the page. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#kc-book"]'), f = document.querySelector('#kc-book form.qb');
+    if (!a || !f || !f.abjNote) return;
+    var k = a.getAttribute('data-qk'), v = a.getAttribute('data-qv');
+    if (v === '@price') {
+      var g = function (i) { var x = document.getElementById(i); return x ? x.textContent.trim() : ''; };
+      v = g('kc-lo') && g('kc-hi') ? 'guide price ' + g('kc-lo') + ' to ' + g('kc-hi') : '';
+      if (v && g('kc-sum')) f.abjNote('Cost guide', g('kc-sum').replace(/\.$/, ''));
+    }
+    if (k && v) f.abjNote(k, v);
+    try { if (window.gtag) window.gtag('event', 'cta_tap', { cta_type: 'book', cta_location: a.getAttribute('data-qs') || 'page', page_path: location.pathname }); } catch (x) {}
+    if (window.matchMedia('(min-width:1000px)').matches) setTimeout(function () { var n = f.querySelector('[name=name]'); if (n && !n.value) n.focus({ preventScroll: true }); }, 700);
   });
 
   /* 3: full booking page */
