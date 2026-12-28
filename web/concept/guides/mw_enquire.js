@@ -19,13 +19,13 @@ window.mwEnquire = function (c, X) {
   c = c.replace(/(<nav class="mbar"[\s\S]*?)href="https:\/\/wa\.me\/447479219421"/, '$1href="https://wa.me/447479219421?text=Hi%20ABJ%2C%20I%20have%20a%20question%20about%20a%20media%20wall%3A"');
   c = c.replace(/(<nav class="mbar"[\s\S]*?)href="\/bookingform#media-wall"/, '$1href="#kc-book" data-qs="phone bar"');
   // brochure: next step for people who have just opened it
-  one('<p>Styles, sizes and finishing touches for bespoke media walls.</p>', '<p>Styles, sizes and finishing touches for bespoke media walls. Found one you like? <a class="brq" href="#kc-book" data-qk="Brochure" data-qv="a style from the brochure" data-qs="brochure">Ask us about it</a></p>', 1);
+const brq = '<script>/* brochure strip is added by script, so its next step is too */(function(){var n=0;(function w(){var p=document.querySelector("#kc .brc .brt p");if(p&&!p.querySelector(".brq")){p.insertAdjacentHTML("beforeend",\' Found one you like? <a class="brq" href="#kc-book" data-qk="Brochure" data-qv="a style from the brochure" data-qs="brochure">Ask us about it</a>\');return}if(++n<60)setTimeout(w,250)})()})();<\/script>';
   // everything else that still points at the long form (header, menu, footer)
   const rest = c.split(B).length - 1; c = c.split(B).join('href="#kc-book"'); log.push('other ' + rest);
   c = c.replace('data-full href="/bookingform%23media-wall"', B);
   // form script that can carry notes + its styles
   let q = 0; c = c.replace(/https:\/\/cdn\.jsdelivr\.net\/gh\/ishhussain5-rgb\/abj-social-media@[0-9a-f]+\/js\/abj-qb\.min\.js/g, () => { q++; return 'https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@' + X + '/js/abj-qb.min.js'; }); if (q !== 1) throw 'qb ' + q;
   const css = '<style id="mw-enq">#kc .qb-inc{margin:16px 0 0;font:400 13.5px/1.9 var(--sans);color:rgba(243,238,230,.78)}#kc .qb-inc span{display:inline-flex;align-items:center;gap:4px;margin:0 6px 4px 0;padding:1px 4px 1px 11px;border:1px solid rgba(201,169,110,.6);color:#F3EEE6}#kc .qb-inc button{border:0;background:none;color:#C9A96E;font-size:18px;line-height:1;padding:5px 7px;cursor:pointer}#kc .brq{color:inherit;border-bottom:1px solid var(--go,#C9A96E);white-space:nowrap}@media (min-width:1101px){#kc .qb{max-width:700px}#kc .qb .acts{flex-wrap:nowrap}#kc .qb .acts .bt{white-space:nowrap;padding-left:22px;padding-right:22px}}@media (max-width:760px){#kc .hero .mwh{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;align-items:center}#kc .hero .mwh .bt{padding-left:8px;padding-right:8px;text-align:center;justify-content:center;letter-spacing:.08em}#kc .hero .mwh .lnk{grid-column:1/-1;justify-self:start}}</style>';
-  const i = c.lastIndexOf('</style>'); c = c.slice(0, i + 8) + css + c.slice(i + 8);
+  const i = c.lastIndexOf('</style>'); c = c.slice(0, i + 8) + css + c.slice(i + 8) + '\n' + brq;
   window.__mwlog = log; return c;
 };
