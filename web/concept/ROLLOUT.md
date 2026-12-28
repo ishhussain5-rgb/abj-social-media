@@ -3429,3 +3429,14 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
     properly; footer check allows #kc-book on the 5 enquiry pages; repeated-sentence check reads every section.
   - LEFT: /offers (January pick), 3 legal pages (old pins, not touched on purpose), town page room-idea thumbs 1080 px shown at 64-163 px (Low, 220 pages).
   Fresh scan started ~14:00.
+- 28 Dec 14:28 scan 88/100. Ish 14:34: "we need to get to high 90's". Done, LIVE:
+  - Small photo copies: branch **web-media-y** (s/*-330.webp, *-660.webp; never clear), `thumbs/thumbs.js` + `thumbs/map.json`. Town pages:
+    every photo in section.tw-mk gets srcset/sizes (thTown); main pages: listed photos inside <main> only (thMain; the menu shows some of the
+    same photos large). th-full script makes enlarged views use the full photo. About 73 kB -> 9 kB a photo on phones. Tag thumbs-20261228
+    (first tests: thumbs2/thumbs3). thTown also adds tw-crfix (credit link tap areas) to every town page.
+    NEW TOWN PAGES: run thTown on the code before publishing.
+  - Legal pages (Ish: "Yes, scripts only"): brochure pin 218c78f -> fb26e45 + republish. Text checked identical by hash before and after.
+    Tag legalpins-20261228.
+  - /offers (Ish: "Take November's down for now"): promo/offers_between.js, tag offers-between-20261228, description, sharing title and X card
+    updated. When January is picked: old card layout is in the backup and in /offers-dev-o8f2; wording in the January plan doc.
+  - Checker: a page over 5 s is timed again (tag retime-20261228).
