@@ -1,5 +1,5 @@
 /* 28 Dec 2026: premium versions of Gallery, FAQ, case studies and Booking for the TEST pages, built from the LIVE code.
-   Needs abjRec/abjCode. lp.build(kind, liveCode, financeDevCode) -> code. Save only to DEV ids; same output goes live later. */
+   Needs abjRec/abjCode. lp.build(kind, liveCode, financeDevCode, aboutLiveCode) -> code. Save only to DEV ids; same output goes live later. */
 window.lp = (function () {
   const CDN = 'https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@d23e7211413a11fc292bc64993a49e4861e7c39c/';
   const must = (ok, m) => { if (!ok) throw 'lp: ' + m; };
@@ -18,11 +18,12 @@ window.lp = (function () {
       '\n <div class="w">\n  ' + kick + '\n  ' + h1 + '\n  ' + p + '\n  ' + acts + '\n </div>\n <span class="cap">' + cap + '</span>\n</section>';
     return c.replace(m[0], () => s);
   }
-  function premium(c, fin) {
+  function premium(c, fin, about) {
     must(!/<!-- ABJ PREMIUM/.test(c), 'already premium'); const A = '<!-- /ABJ A11Y -->'; must(c.split(A).length === 2, 'a11y anchor');
     c = c.replace(A, () => A + '\n' + block(fin));
-    // the old FOOTFIT desktop rules and its social-row mover fight the compact footer: park them out of range
-    return c.replace(/<!-- ABJ FOOTFIT[\s\S]*?<!-- \/ABJ FOOTFIT[^>]*-->/, b => b.replace(/\(min-width:\s*(761|1024|1025|1280|1440|1600)px\)/g, '(min-width:99999px)'));
+    // the shared FOOTFIT fights the compact footer: use the About page's inline copy, where its desktop rules are parked
+    const F = /<!-- ABJ FOOTFIT[\s\S]*?<!-- \/ABJ FOOTFIT -->/, f = about.match(F); must(f && /99999px/.test(f[0]) && F.test(c), 'footfit');
+    return c.replace(F, () => f[0]);
   }
   const NEW = {
     'kc-fq0': [
@@ -50,8 +51,8 @@ window.lp = (function () {
     return c.replace('<!-- ABJ PREMIUM', () => css + '\n<!-- ABJ PREMIUM');
   }
   return {
-    build(kind, live, fin) {
-      let c = premium(live, fin);
+    build(kind, live, fin, about) {
+      let c = premium(live, fin, about);
       if (kind === 'gallery') c = hero(c, fin, 'gallery', 'Two living rooms by ABJ');
       if (kind === 'faq') c = faq(hero(c, fin, 'faq', 'Lit shelving and a built-in fire, made by ABJ'));
       return c;
