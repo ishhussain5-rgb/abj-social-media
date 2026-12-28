@@ -3408,3 +3408,4 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
 - Ads leads are mostly phone calls from the ad (Ish confirmed they were real), so never judge ads by website forms alone. Segment > Click type shows calls, directions and location taps.
 - Kitchen fitters DEV 389757303 /kitchen-fitters-peterborough-dev-f5t8: `guides/enquire_route.js` enquireRoute(liveCode, 427a782, {hash:'kitchen', call:true}), hero = book + Call. GO-LIVE: run on live 389763803 rec 5850137403.
 - Live media walls: hero button text wrapped in one span (tag mw-btn-live-20261228).
+- 28 Dec 11:31 (Ish: "yes please"): kitchen fitters LIVE, 389763803 rec 5850137403, tag kf-enquire-live-20261228.
