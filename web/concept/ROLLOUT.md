@@ -3395,3 +3395,10 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
   GO-LIVE: feed post zrfe5suhm1 (same URL): body as one embed block; post-skin.js needs guide_extra.css + the quick form in its booking band; new SEO title/description from the DEV page. Do not make a second live URL.
 - Media walls: `guides/mw_enquire.js` mwEnquire(liveCode, X) with X = web-media-x 427a782 -> DEV 352685103. All buttons, style cards, price result, brochure strip and phone bar go to #kc-book; abj-qb.js now carries notes (style, guide price, brochure) into the enquiry. GO-LIVE: run on live 73279037 rec 5657536503.
 - Tested with sending switched off (web3forms stubbed). Backup tags mw-enquire-dev*-20261228, sloping-guide-dev*-20261228. Tilda tab must have the live code loaded for the form key; key never stored here.
+
+## 28 Dec 2026 10:55-11:10: LIVE (Ish: "please make live")
+- /media-walls 73279037 rec 5657536503: mwEnquire, tag mw-enquire-live-20261228. One real TEST enquiry arrived in Factory (lead 1128, marked is_test) with style + guide price in Notes.
+- Sloping guide, feed post zrfe5suhm1, same URL: body = one html block (`guides/out/sloping_live_body.html`, form key added at save), new SEO + FB title/description. Old save body: feeds.tilda.cc localStorage 'abj_feed_bak_zrfe5suhm1-before-guide2-20261228'.
+  How: Feeds editor > Save with XHR.send wrapped so `text` = JSON [{ty:'html',co:...}] (posts save goes to /submit/).
+- post-skin.js + post-chrome.html on web-shared @02ed735: guide cards, folds, and any guide can carry the short form through a hidden `<div class="abj-book" data-k ...>` in its body. Tilda fades figcaption to 50%, overridden. Site HEAD pin d986dd8 -> 02ed735 (backup IndexedDB 'sitehead-before-guideskin-20261228'), /abjfeeds 72969701 republished. All 8 guides checked at 390.
+- Cloudflare keeps the plain URL for 10 minutes after a publish; ?c= shows the new copy at once.
