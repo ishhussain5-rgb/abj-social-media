@@ -18,7 +18,7 @@ var MON=['january','february','march','april','may','june','july','august','sept
 function captureRoutes(P,d,html,url){
  try{
   P.qbForm=!!d.querySelector('form.qb');P.qbJs=/\/abj-qb(\.min)?\.js/.test(html);
-  P.bookLinks=[].slice.call(d.querySelectorAll('a[href*="/bookingform"]')).map(function(a){return a.textContent.replace(/\s+/g,' ').trim()||'(no text)'});
+  P.bookLinks=[].slice.call(d.querySelectorAll('#kc a[href*="/bookingform"]')).map(function(a){return a.textContent.replace(/\s+/g,' ').trim()||'(no text)'});
   P.qkCards=d.querySelectorAll('a.card[data-qv]').length;P.qkPrice=!!d.querySelector('#kc-cb[data-qv]');
   var ha=[].slice.call(d.querySelectorAll('.hero .acts a')).map(function(a){return a.getAttribute('href')||''}).join(' ');P.heroTel=/tel:/.test(ha);P.heroWa=/wa\.me/.test(ha);
   /* sentences: paragraphs and list items in the page's own copy */
