@@ -3411,3 +3411,4 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
 - 28 Dec 11:31 (Ish: "yes please"): kitchen fitters LIVE, 389763803 rec 5850137403, tag kf-enquire-live-20261228.
 - 28 Dec ~11:45 (Ish by voice: kitchens, wardrobes and bedrooms on the test site): enquireRoute with ENQ presets (style cards, cost guide, brochure line) on DEV 352648603, 352674603, 352674703, built from the LIVE code. Tags enquire-dev-20261228, enquire-dev2-20261228. Tested at 1440/390/360 with sending stubbed.
   GO-LIVE: same call on live 73297273 (rec 5657531303), 73280437 (rec 5657532803), 73297487 (rec 5657534703), script @28d3216, X = 427a782.
+- 28 Dec 11:40 (Ish by voice: all three live): kitchens 73297273, wardrobes 73280437, bedrooms 73297487 LIVE, tag enquire-live-20261228.
