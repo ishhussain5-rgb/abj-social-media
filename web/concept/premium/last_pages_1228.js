@@ -86,7 +86,7 @@ b.setAttribute('aria-expanded',i?'false':'true');if(!i)g.classList.add('op');b.a
   return {
     build(kind, live, fin, about) {
       let c = premium(live, fin, about);
-      if (kind === 'gallery') c = hero(c, fin, 'gallery', 'Two living rooms by ABJ');
+      if (kind === 'gallery') c = hero(c, fin, 'gallery', 'Two living rooms by ABJ').replace('<!-- ABJ PREMIUM', () => '<style id="gal-fit">@media (min-width:1025px) and (max-height:860px){#kc#kc #kc-gal,#kc#kc#kc-gal,section#kc-gal{padding-top:20px!important;padding-bottom:20px!important}}</style>\n<!-- ABJ PREMIUM');
       if (kind === 'faq') c = faq(hero(c, fin, 'faq', 'Lit shelving and a built-in fire, made by ABJ'));
       return c;
     }

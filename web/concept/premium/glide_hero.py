@@ -1,7 +1,7 @@
 import sys,subprocess,cv2,numpy as np
 from PIL import Image,ImageOps
 B='/mnt/user-data/uploads/ABJ/Content/SMM Content/'
-LR=B+"20.08.24 Laila's Living Room/";KR=B+"41A King's Road Shoot/";FD=B+'18 Fendale Lane/'
+LR,KR,FD=[B+x+'/' for x in __import__('os').environ['HERO_FOLDERS'].split('|')]  # three shoot folders, set when running (no customer addresses in this public repo)
 FPS=25;D=8.0;XF=1.0
 # (file, cx0,cy0,w0, cx1,cy1,w1, dark) in fractions of the image width/height
 J={

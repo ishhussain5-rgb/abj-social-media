@@ -3382,3 +3382,9 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
 - A page reported "nothing matched" after an interrupted run is saved but not published: publish it by id.
 - Checked live 26 Dec: all 247 carry the block; every section is within 800px at 1440x800; no sideways scroll at 390px. letchworth, west-bridgford, great-dunmow and stafford have the later CSS (hero rules for 781-900px screens, tag `fit2-20261226`); the other pages did not need it.
 - On very short screens (1366x650) a few sections are still over: route x9, top x4, plus older one-off layouts (whittlesey, yaxley, cambridge, grantham, spalding, oakham).
+
+## 28 Dec 2026: last pages premium on the TEST site and two case-study drafts
+- NOTHING LIVE; needs Ish's sign-off. Built from the LIVE code with `premium/last_pages_1228.js` (`lp.build(kind, live, financeDev, aboutLive)`), so go-live = the same build saved to the live id.
+  Gallery DEV 354003003, FAQ DEV 354003103, Kings Road DEV 373659003, Handleless DEV 373659103, Booking DEV 354003303. Backup tags `premium-dev-20261228`, `premium-dev2-20261228`.
+  Hero films on web-media-x @6b072b1 (`premium/glide_hero.py`). FAQ: 8 new questions (20 in total), two columns on desktop, tap-to-open topics on phones.
+- Case-study drafts (`premium/cases_1228.js`): 510504303 and 510504403, noindex. Yellow [brackets] are for Ish to fill in. HEAD still has the source page's breadcrumb: replace at go-live.
