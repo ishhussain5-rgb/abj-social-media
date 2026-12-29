@@ -1,0 +1,206 @@
+<!-- ABJ DESIGNER3D -->
+<section class="dz d3" id="d3" aria-label="Design your room in 3D">
+<style>
+/* no snow over the designer */
+body>canvas[aria-hidden="true"],body>button[title="Stop the snow"],body>button[title="Let it snow"]{display:none!important}
+#kc .d3{background:var(--g);color:var(--lin);padding:calc(86px + clamp(14px,1.6vw,28px)) 0 clamp(24px,2.6vw,48px)}
+html:not(#dz-a):not(#dz-b) #kc .d3{padding-top:calc(86px + clamp(14px,1.6vw,28px))!important}
+#kc .d3 .d3g{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(320px,1fr);gap:clamp(22px,2.6vw,52px);align-items:start}
+#kc .d3 .kick{color:var(--go)}
+#kc .d3 h1{font-size:clamp(28px,2.4vw,40px);line-height:1.06;margin:8px 0 8px;color:var(--lin)}
+#kc .d3 .d3-lead{color:rgba(243,238,230,.76);font-size:clamp(14px,.95vw,15.5px);line-height:1.55;max-width:34em;margin:0}
+#kc .d3{--d3h:clamp(400px,calc(100vh - 86px - 132px),800px)}
+#kc .d3 .d3-stage{position:relative;background:#E9E3D8;border-radius:6px;overflow:hidden;height:var(--d3h)}
+#kc .d3 .d3-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
+#kc .d3 .d3-stage canvas:active{cursor:grabbing}
+#kc .d3 .d3-stage canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--go)}
+#kc .d3 .d3-load{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;font:500 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#5a6360;text-align:center;padding:0 24px}
+#kc .d3 .d3-load i{width:34px;height:34px;border-radius:50%;border:2px solid rgba(14,27,26,.15);border-top-color:#0E1B1A;animation:d3s 1s linear infinite}
+@keyframes d3s{to{transform:rotate(360deg)}}
+#kc .d3 .d3-bar{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+#kc .d3 .d3-bar>div{display:flex;gap:6px;pointer-events:auto}
+#kc .d3 .d3-bar button,#kc .d3 .d3-pill{min-height:36px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.82);color:#1b2321;font:500 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 1px 6px rgba(0,0,0,.08);display:inline-flex;align-items:center;gap:6px;backdrop-filter:blur(6px)}
+#kc .d3 .d3-bar button[aria-pressed="true"]{background:#0E1B1A;color:#F3EEE6}
+#kc .d3 .d3-bar button.d3-ic{width:36px;padding:0;justify-content:center;font-size:18px;letter-spacing:0}
+#kc .d3 .d3-foot{position:absolute;left:12px;right:12px;bottom:10px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;pointer-events:none}
+#kc .d3 .d3-hint{font:500 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#1b2321;background:rgba(255,255,255,.72);padding:8px 10px;border-radius:999px;transition:opacity .6s}
+#kc .d3 .d3-note{font:500 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#5a6360;background:rgba(255,255,255,.6);padding:7px 9px;border-radius:3px}
+#kc .d3 .dz-sum{margin:10px 0 0;font-size:13.5px;line-height:1.5;color:rgba(243,238,230,.82)}
+#kc .d3 .dz-sum b{color:var(--lin);font-weight:600}
+#kc .d3 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#kc .d3 .d3-bar button{font:500 10.5px/1 var(--sans)}
+#kc .d3 .dz-seg{display:flex;margin-top:16px;border:1px solid rgba(243,238,230,.28);border-radius:999px;padding:3px;width:max-content;max-width:100%}
+#kc .d3 .dz-seg button{min-height:40px;padding:0 16px;border-radius:999px;font:500 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(243,238,230,.8);white-space:nowrap}
+#kc .d3 .dz-seg button[aria-pressed="true"]{background:var(--lin);color:var(--g)}
+#kc .d3 .dz-tabs{display:flex;gap:2px;margin-top:14px;border-bottom:1px solid rgba(243,238,230,.18);overflow-x:auto;scrollbar-width:none}
+#kc .d3 .dz-tabs::-webkit-scrollbar{display:none}
+#kc .d3 .dz-tabs.d3-more{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+#kc .d3 .dz-tabs button{flex:0 0 auto;min-height:44px;padding:0 7px;font:500 10.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:rgba(243,238,230,.62);border-bottom:2px solid transparent;margin-bottom:-1px}
+#kc .d3 .dz-tabs button[aria-selected="true"]{color:var(--lin);border-bottom-color:var(--go)}
+#kc .d3 .dz-pan{display:block;min-height:210px;padding-top:14px}
+#kc .d3 .dz-fl{margin-bottom:13px}
+#kc .d3 .dz-fl>span,#kc .d3 .dz-fl>label{display:flex;justify-content:space-between;font:500 11px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(243,238,230,.66);margin-bottom:8px}
+#kc .d3 .dz-fl output{color:var(--lin);letter-spacing:.04em}
+#kc .d3 input[type=range]{width:100%;height:28px;accent-color:#C9A96E;background:none}
+#kc .d3 .dz-ch{display:flex;flex-wrap:wrap;gap:6px}
+#kc .d3 .dz-ch button{min-height:38px;padding:0 12px;border:1px solid rgba(243,238,230,.26);border-radius:3px;font-size:13.5px;color:rgba(243,238,230,.88)}
+#kc .d3 .dz-ch button[aria-pressed="true"]{background:var(--lin);border-color:var(--lin);color:var(--g)}
+#kc .d3 .dz-ch button:disabled{opacity:.35;cursor:not-allowed}
+#kc .d3 .dz-sw{display:flex;flex-wrap:wrap;gap:8px}
+#kc .d3 .dz-sw button{width:36px;height:36px;border-radius:50%;border:2px solid rgba(243,238,230,.3);position:relative;background-size:cover}
+#kc .d3 .dz-sw button[aria-pressed="true"]{border-color:var(--go);box-shadow:0 0 0 3px var(--g),0 0 0 5px var(--go)}
+#kc .d3 .dz-hint{font-size:13px;line-height:1.5;color:rgba(243,238,230,.66);margin:0 0 10px}
+#kc .d3 .dz-go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:10px;padding-top:14px;border-top:1px solid rgba(243,238,230,.18)}
+#kc .d3 .dz-go .bt{cursor:pointer}
+#kc .d3 .dz-go a.dz-wa,#kc .d3 .dz-go button.dz-rs{font:500 11.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--lin);border-bottom:1px solid var(--go);padding:8px 0;min-height:44px;display:inline-flex;align-items:center}
+#kc .d3 .dz-go button.dz-rs{color:rgba(243,238,230,.6);border-bottom-color:transparent}
+#kc .d3 :focus-visible{outline:2px solid var(--go);outline-offset:3px}
+#kc .d3 .dz-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#kc .d3 .d3-stage canvas{transition:opacity .2s}
+#kc .d3 .d3-foot>div{display:flex;gap:6px;pointer-events:auto}
+#kc .d3 .d3-foot button{min-height:36px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.82);color:#1b2321;font:500 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 1px 6px rgba(0,0,0,.08);display:inline-flex;align-items:center;gap:6px;backdrop-filter:blur(6px)}
+#kc .d3 .d3-foot button svg{width:15px;height:15px;flex:none}
+#kc .d3 .d3-foot button[aria-pressed="true"]{background:#0E1B1A;color:#F3EEE6}
+#kc .d3 .d3-insp{display:flex;align-items:center;gap:10px;margin-top:14px;min-width:0}
+#kc .d3 .d3-insp>span{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--go);white-space:nowrap}
+#kc .d3 .d3-insp>div{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0;min-width:0}
+#kc .d3 .d3-insp>div::-webkit-scrollbar{display:none}
+#kc .d3 .d3-insp>div.d3-more{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+#kc .d3 .d3-insp button{flex:0 0 auto;min-height:36px;padding:0 12px 0 8px;border:1px solid rgba(243,238,230,.26);border-radius:999px;font-size:13px;color:rgba(243,238,230,.9);display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+#kc .d3 .d3-insp button:hover{border-color:var(--go)}
+#kc .d3 .d3-insp i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+#kc .d3 .d3-pop{position:absolute;z-index:4;width:300px;max-height:calc(100% - 66px);overflow:auto;background:#F7F3EC;color:#1b2321;border-radius:6px;box-shadow:0 10px 34px rgba(0,0,0,.28);padding:12px 14px 6px}
+#kc .d3 .d3-pop[hidden]{display:none}
+#kc .d3 .d3-pop.d3-dock{left:8px!important;right:8px;bottom:8px;top:auto!important;width:auto;max-height:58%}
+#kc .d3 .d3-pop-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+#kc .d3 .d3-pop-h span{font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#7A5C27}
+#kc .d3 .d3-pop-x{width:32px;height:32px;border-radius:50%;font-size:20px;line-height:1;color:#1b2321}
+#kc .d3 .d3-pop .dz-fl>span,#kc .d3 .d3-pop .dz-fl>label{color:#5a6360}
+#kc .d3 .d3-pop .dz-fl output{color:#1b2321}
+#kc .d3 .d3-pop .dz-ch button{border-color:rgba(14,27,26,.22);color:#1b2321;min-height:36px;font-size:13px}
+#kc .d3 .d3-pop .dz-ch button[aria-pressed="true"]{background:#0E1B1A;border-color:#0E1B1A;color:#F3EEE6}
+#kc .d3 .d3-pop .dz-sw button{width:32px;height:32px;border-color:rgba(14,27,26,.18)}
+#kc .d3 .d3-pop .dz-sw button[aria-pressed="true"]{border-color:#7A5C27;box-shadow:0 0 0 2px #F7F3EC,0 0 0 4px #7A5C27}
+#kc .d3 .d3-pop .dz-hint{color:#5a6360}
+#kc .d3 .d3-pop :focus-visible{outline-color:#7A5C27}
+#kc .d3 .d3-pbtn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;margin:0 8px 10px 0;border-radius:3px;background:#0E1B1A;color:#F3EEE6;font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+#kc .d3 .d3-pbtn2{background:none;color:#0E1B1A;box-shadow:inset 0 0 0 1px rgba(14,27,26,.35)}
+#kc .d3 .d3-eve .d3-bar button[aria-pressed="true"],#kc .d3 .d3-eve .d3-foot button[aria-pressed="true"]{box-shadow:0 0 0 1px rgba(243,238,230,.55)}
+#kc .d3 .d3-toast{pointer-events:none;position:absolute;left:50%;top:56px;transform:translateX(-50%);z-index:5;background:#0E1B1A;color:#F3EEE6;font-size:13px;line-height:1.4;padding:9px 14px;border-radius:4px;max-width:calc(100% - 24px);box-shadow:0 6px 20px rgba(0,0,0,.25);text-align:center}
+#kc .d3 .d3-toast[hidden]{display:none}
+#kc .d3 .d3-row{display:flex;gap:8px;margin-top:10px}
+#kc .d3 .d3-row button{flex:1 1 0;min-height:44px;border:1px solid rgba(201,169,110,.65);border-radius:3px;color:var(--lin);font:500 11px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 10px}
+#kc .d3 .d3-row button:hover{background:rgba(201,169,110,.12)}
+#kc .d3 .d3-row svg{width:18px;height:18px;flex:none;color:var(--go)}
+#kc .d3 .d3-row button.d3-glow{animation:d3glow 1.4s ease-in-out 5;background:rgba(201,169,110,.18)}
+@keyframes d3glow{0%,100%{box-shadow:0 0 0 0 rgba(201,169,110,0)}50%{box-shadow:0 0 0 6px rgba(201,169,110,.35)}}
+@media (prefers-reduced-motion:reduce){#kc .d3 .d3-row button.d3-glow{animation:none}}
+#kc .d3 .d3-phm{background:#0E1B1A}
+#kc .d3 .d3-phm .d3-bar,#kc .d3 .d3-phm .d3-hint{display:none}
+#kc .d3 .d3-photo{position:absolute;pointer-events:none;user-select:none;object-fit:fill}
+#kc .d3 .d3-photo[hidden],#kc .d3 .d3-phl[hidden],#kc .d3 .d3-ph[hidden],#kc .d3 .d3-xr[hidden]{display:none}
+#kc .d3 .d3-phl{position:absolute;z-index:3;pointer-events:none}
+#kc .d3 .d3-phl.d3-done{visibility:hidden}
+#kc .d3 .d3-phl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#kc .d3 #d3-quad{fill:rgba(201,169,110,.12);stroke:#C9A96E;stroke-width:2;vector-effect:non-scaling-stroke}
+#kc .d3 .d3-hdl{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;padding:0;border-radius:50%;background:rgba(14,27,26,.45);border:2px solid #fff;box-shadow:0 0 0 2px #C9A96E,0 2px 8px rgba(0,0,0,.4);pointer-events:auto;touch-action:none;cursor:grab}
+#kc .d3 .d3-hdl::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff}
+#kc .d3 .d3-ph{margin-top:10px;background:#F7F3EC;color:#1b2321;border-radius:4px;padding:10px 12px 4px}
+#kc .d3 .d3-pv.d3-phon .d3-row{display:none}
+#kc .d3 .d3-ph p{margin:0 0 8px;font-size:13px;line-height:1.4}
+#kc .d3 .d3-ph-l{display:flex;align-items:center;gap:10px;margin:0 0 8px;font:500 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#5a6360}
+#kc .d3 .d3-ph-l[hidden]{display:none}
+#kc .d3 .d3-ph-l input{flex:1;max-width:260px;accent-color:#7A5C27;height:24px}
+#kc .d3 .d3-ph .d3-pbtn{min-height:36px;margin:0 6px 6px 0;padding:0 12px}
+#kc .d3 .d3-ph .d3-pbtn[hidden]{display:none}
+#kc .d3 .d3-pop a.d3-pbtn img{position:absolute;width:1px;height:1px;opacity:0}
+.d3-xr{position:fixed;inset:0;z-index:2147483000;pointer-events:none;font-family:"DM Sans",Arial,sans-serif}
+.d3-xr p{position:absolute;left:12px;right:12px;top:14px;margin:0;padding:10px 14px;border-radius:6px;background:rgba(14,27,26,.85);color:#F3EEE6;font-size:15px;line-height:1.4;text-align:center}
+.d3-xr div{position:absolute;left:0;right:0;bottom:28px;display:flex;justify-content:center;gap:12px;pointer-events:auto}
+.d3-xr button{min-width:56px;min-height:52px;padding:0 18px;border:0;border-radius:999px;background:rgba(247,243,236,.95);color:#0E1B1A;font:600 15px/1 "DM Sans",Arial,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+/* desktop: options column is exactly as tall as the 3D view + its button row, booking buttons pinned at the bottom (24 Nov, Ish: buttons on the first screen) */
+@media(min-width:900px){
+#kc .d3 .d3-ct{display:flex;flex-direction:column;height:calc(var(--d3h) + 54px);min-height:0}
+#kc .d3 .d3-hd{flex:none}
+#kc .d3 h1{font-size:clamp(26px,2.1vw,36px);margin:6px 0 6px}
+#kc .d3 .d3-lead{font-size:14px;line-height:1.5}
+#kc .d3 .dz-seg{margin-top:12px}
+#kc .d3 .d3-insp{margin-top:10px}
+#kc .d3 .dz-tabs{flex:none;margin-top:10px}
+#kc .d3 .dz-pan{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 8px 4px 0;scrollbar-width:thin;scrollbar-color:rgba(243,238,230,.25) transparent}
+#kc .d3 .dz-pan::-webkit-scrollbar{width:6px}#kc .d3 .dz-pan::-webkit-scrollbar-thumb{background:rgba(243,238,230,.25);border-radius:3px}
+#kc .d3 .dz-go{flex:none;margin-top:8px;padding-top:12px;gap:8px 16px}
+#kc .d3 .dz-go .bt{min-height:46px;padding:0 20px;letter-spacing:.12em}
+#kc .d3 .dz-go a.dz-wa,#kc .d3 .dz-go button.dz-rs{letter-spacing:.12em}
+}
+@media(min-width:900px) and (max-height:820px){#kc .d3 .d3-lead{display:none}#kc .d3 h1{margin-bottom:0}}
+@media(max-width:899px){
+html:not(#dz-a):not(#dz-b) #kc .d3{padding-top:80px!important}
+#kc .d3 .d3g{grid-template-columns:1fr;gap:12px}
+#kc .d3 .d3-hd{order:-2}
+#kc .d3 .d3-lead{display:none}
+#kc .d3 h1{font-size:27px;margin:6px 0 0}
+#kc .d3 .dz-seg{margin-top:10px}
+#kc .d3 .d3-pv{position:sticky;top:62px;z-index:3;background:var(--g);padding:6px 0 6px;min-width:0;margin:0 calc(-1 * var(--pad));padding-left:10px;padding-right:10px}
+#kc .d3 .d3-stage{height:min(46vh,400px);border-radius:4px}
+#kc .d3 .d3-ct{min-width:0}
+#kc .d3 .dz-sum{display:none}
+#kc .d3 .dz-tabs{margin-top:2px}
+#kc .d3 .dz-pan{min-height:0;padding-top:12px}
+#kc .d3 .dz-go{margin-top:4px}
+#kc .d3 .dz-go .bt{width:100%;text-align:center;justify-content:center}
+#kc .d3 .d3-bar button{min-height:32px;padding:0 10px;font-size:10px}
+#kc .d3 .d3-bar button.d3-ic{width:32px}
+#kc .d3 .d3-v2{display:none!important}
+#kc .d3 .d3-foot button{min-height:32px;padding:0 10px;font-size:10px}
+#kc .d3 .d3-foot button span{display:none}
+#kc .d3 .d3-insp{margin-top:10px}
+#kc .d3 .d3-insp>span{display:none}
+#kc .d3 .dz-seg{overflow-x:auto;scrollbar-width:none}
+#kc .d3 .dz-seg button{padding:0 9px;font-size:10px;letter-spacing:.08em}
+#kc .d3 .d3-foot .d3-hint{max-width:58%}
+#kc .d3 .d3-row{margin-top:6px}
+#kc .d3 .d3-row button{min-height:40px;font-size:10px;letter-spacing:.1em;padding:0 6px}
+#kc .d3 .d3-ph{margin-top:6px;padding:7px 9px 2px}
+#kc .d3 .d3-hdl{width:44px;height:44px;margin:-22px 0 0 -22px}
+#kc .d3 .d3-ph p{font-size:11.5px;line-height:1.35;margin-bottom:6px}
+#kc .d3 .d3-ph .d3-pbtn{min-height:30px;padding:0 9px;font-size:10px;letter-spacing:.08em;margin-bottom:5px}
+#kc .d3 .d3-hint{font-size:9.5px;letter-spacing:.1em;padding:7px 9px}
+}
+</style>
+<div class="w"><div class="d3g">
+ <div class="d3-pv">
+  <div class="d3-stage" id="d3-stage">
+   <img class="d3-photo" id="d3-photo" alt="Your room photo" hidden>
+   <canvas id="d3-cv" tabindex="0" role="img" aria-label="3D view of your design. Drag, or use the arrow keys, to look around."></canvas>
+   <div class="d3-load" id="d3-load"><i></i><span>Building your room in 3D</span></div>
+   <div class="d3-bar"><div role="group" aria-label="Camera view"><button type="button" data-view="angle" aria-pressed="true">Angle</button><button type="button" data-view="front" aria-pressed="false">Front</button><button type="button" data-view="top" aria-pressed="false" class="d3-v2">Above</button><button type="button" data-view="eye" aria-pressed="false">Stand in it</button></div>
+   <div><button type="button" class="d3-ic" data-zoom="-1" aria-label="Zoom out">&minus;</button><button type="button" class="d3-ic" data-zoom="1" aria-label="Zoom in">+</button></div></div>
+   <div class="d3-foot"><span class="d3-hint" id="d3-hint">Drag to turn the room, tap anything to change it</span><div>
+    <button type="button" id="d3-mood" aria-pressed="false" aria-label="Switch to evening lighting" title="Evening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Evening</span></button>
+    <button type="button" id="d3-share" aria-label="Share your design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span>Share</span></button>
+    <button type="button" id="d3-snap" aria-label="Save a picture of your design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span>Save</span></button></div></div>
+   <div class="d3-phl" id="d3-phl" hidden><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon id="d3-quad" points=""/></svg><button type="button" class="d3-hdl" aria-label="Top left corner of your wall"></button><button type="button" class="d3-hdl" aria-label="Top right corner of your wall"></button><button type="button" class="d3-hdl" aria-label="Bottom right corner of your wall"></button><button type="button" class="d3-hdl" aria-label="Bottom left corner of your wall"></button></div>
+   <div class="d3-pop" id="d3-pop" hidden role="dialog" aria-label="Change this"><div class="d3-pop-h"><span id="d3-pop-t"></span><button type="button" class="d3-pop-x" id="d3-pop-x" aria-label="Close">&times;</button></div><div id="d3-popb"></div></div>
+   <div class="d3-toast" id="d3-toast" hidden role="status"></div>
+  </div>
+  <div class="d3-ph" id="d3-ph" hidden><p id="d3-ph-t"></p><label class="d3-ph-l" id="d3-ph-l" hidden>Brightness <input type="range" id="d3-ph-exp" min="55" max="165" value="100" aria-label="Match the brightness of your photo"></label><div><button type="button" class="d3-pbtn" id="d3-ph-ok">Done</button><button type="button" class="d3-pbtn" id="d3-ph-fit" hidden>Fit to my wall</button><button type="button" class="d3-pbtn d3-pbtn2" id="d3-ph-edit" hidden>Move corners</button><button type="button" class="d3-pbtn d3-pbtn2" id="d3-ph-x">Back to 3D room</button></div></div>
+  <div class="d3-row"><button type="button" id="d3-photo-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Use your photo</button><button type="button" id="d3-ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>See it in your room</button><input aria-label="Upload a photo of your room" type="file" id="d3-file" accept="image/*" hidden></div>
+  <p class="dz-sum" id="d3-sum"></p>
+  <p class="dz-sr" id="d3-live" aria-live="polite"></p>
+ </div>
+ <div class="d3-ct">
+  <div class="d3-hd"><span class="kick">Design your room in 3D</span>
+  <h1>Design your dream room</h1>
+  <p class="d3-lead">Start from a look you love, then tap anything in the room to change it. Open the doors, step inside, switch to evening light, and send it with your enquiry so our surveyor arrives knowing exactly what you have in mind.</p>
+  <div class="dz-seg" role="group" aria-label="What would you like to design?"><button type="button" data-t="k" aria-pressed="true">Kitchen</button><button type="button" data-t="b" aria-pressed="false">Bedroom</button><button type="button" data-t="w" aria-pressed="false">Wardrobe</button><button type="button" data-t="m" aria-pressed="false">Media wall</button></div>
+  <div class="d3-insp" id="d3-insp" role="group" aria-label="Inspire me"></div></div>
+  <div class="dz-tabs" role="tablist" aria-label="Design steps" id="d3-tabs"></div>
+  <div class="dz-pan" id="d3-pan" role="tabpanel"></div>
+  <div id="d3-price" class="d3-price"></div><div class="dz-go"><a class="bt" id="d3-book" href="/bookingform">Send my design to ABJ</a><a class="dz-wa" id="d3-wa" target="_blank" rel="noopener" href="https://wa.me/">WhatsApp to myself</a></div>
+ </div>
+</div></div>
+<div class="d3-xr" id="d3-xr" hidden><p id="d3-xr-t"></p><div><button type="button" data-xr="l" aria-label="Turn left">&#x27F2;</button><button type="button" data-xr="r" aria-label="Turn right">&#x27F3;</button><button type="button" data-xr="end">Close</button></div></div>
+<script type="module" src="https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@ca27cb5/web/designer3d/designer3d.js"></script>
+</section>
+<!-- /ABJ DESIGNER3D -->

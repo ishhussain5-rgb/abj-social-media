@@ -1,4 +1,4 @@
-/* ABJ 3D room designer v3.2 (9 Dec 2026: live guide price, one-page PDF design pack, before/after slider on your own photo; v3: ambient occlusion + evening glow pipeline, step-by-step journey with camera focus, finished reveal). v2 (23 Nov 2026). Kitchen, fitted bedroom, wardrobe and media wall built live in three.js.
+/* ABJ 3D room designer v4 (29 Dec 2026: send the design from here with a short form, pick-a-look first step, real Egger boards, welcome back, WhatsApp to yourself; v3.2, 9 Dec 2026: live guide price, one-page PDF design pack, before/after slider on your own photo; v3: ambient occlusion + evening glow pipeline, step-by-step journey with camera focus, finished reveal). v2 (23 Nov 2026). Kitchen, fitted bedroom, wardrobe and media wall built live in three.js.
    Markup + styles: designer3d.html (section #d3). Booking hand-off: sessionStorage 'abj_design' (read by ABJ DESIGNFILL on the
    booking form) now includes a link that reopens the exact design (#d3=...). GA event: room_designer_3d.
    v2: inspire-me looks, tap the room to change it, doors/drawers that open, share link, day/evening lighting, floor + wall
@@ -19,6 +19,12 @@ const COL = {
   navy: ['Navy', '#26334A'], forest: ['Forest green', '#2C463C'], charcoal: ['Charcoal', '#3A3D40'],
   black: ['Black', '#1F2022'], oak: ['Oak', '#C39A6B', 1], walnut: ['Walnut', '#6E4A33', 1]
 };
+/* real Egger boards (29 Dec 2026). Colours measured from the board photos on cutandedgexpress.co.uk: key = [name, colour, 1 for woodgrain, code]. The keys are part of shared links: never rename one. */
+[['W1100', 'Alpine White', '#F2F3EE'], ['W1200', 'Porcelain White', '#E9E2D3'], ['U104', 'Alabaster White', '#F3EBD1'], ['U708', 'Light Grey', '#C9C6BE'], ['U750', 'Taupe Grey', '#CEC7B5'], ['U702', 'Cashmere Grey', '#CEC2B4'], ['U156', 'Sand Beige', '#E3CEB6'],
+ ['U638', 'Sage Green', '#C1BCA5'], ['U636', 'Fjord Green', '#919F9F'], ['U604', 'Reed Green', '#768077'], ['U699', 'Fir Green', '#1D3A2E'], ['U540', 'Denim', '#8B9CAC'], ['U507', 'Smoke Blue', '#697B92'], ['U599', 'Indigo Blue', '#292F3B'], ['U732', 'Dust Grey', '#7D8182'], ['U961', 'Graphite Grey', '#404042'], ['U999', 'Black', '#121216'],
+ ['H1176', 'White Halifax Oak', '#CDBBA3', 1], ['H1334', 'Light Sorano Oak', '#CDAC80', 1], ['H3303', 'Natural Hamilton Oak', '#C09E71', 1], ['H3309', 'Sand Gladstone Oak', '#BBA183', 1], ['H1180', 'Natural Halifax Oak', '#AF916F', 1], ['H3730', 'Natural Hickory', '#B09168', 1], ['H3700', 'Natural Pacific Walnut', '#B08C68', 1], ['H1181', 'Tobacco Halifax Oak', '#856951', 1], ['H3702', 'Tobacco Pacific Walnut', '#5B4B3B', 1], ['H3325', 'Tobacco Gladstone Oak', '#564235', 1], ['H1137', 'Black-Brown Sorano Oak', '#1F100E', 1]
+].forEach(e => { COL[e[0].toLowerCase()] = [e[1], e[2], e[3] || 0, e[0]]; });
+const cn = k => COL[k][3] ? 'Egger ' + COL[k][3] + ' ' + COL[k][0] : COL[k][0].toLowerCase();
 const HF = { brass: ['Brushed brass', '#B99A5E'], black: ['Matt black', '#222222'], chrome: ['Chrome', '#D7DBDE'] };
 const TOP = {
   quartzw: ['White quartz', '#EFEDE8'], calacatta: ['Calacatta gold quartz', '#F1EEE8'], quartzb: ['Black quartz', '#1E1F21'],
@@ -74,7 +80,8 @@ const ENUM = {
   room: { floor: FLOOR, wallc: WALLC, kwin: L.kwin, swin: L.swin }
 };
 const NUM = { k: { A: [200, 600], B: [180, 450] }, w: { W: [100, 450], H: [200, 300] }, m: { W: [180, 450], H: [200, 300], tv: [43, 85] }, b: { W: [300, 550] }, room: { ceil: [230, 300] } };
-const TABS = { k: ['Layout', 'Style', 'Colours', 'Worktop', 'Handles', 'Extras', 'Room'], b: ['Size', 'Bed', 'Storage', 'Doors', 'Room'], w: ['Size', 'Doors', 'Colour', 'Handles', 'Inside', 'Room'], m: ['Size', 'TV & fire', 'Layout', 'Finish', 'Room'] };
+const TABS = { k: ['Look', 'Layout', 'Doors', 'Worktop', 'Details', 'Room'], b: ['Look', 'Size', 'Bed', 'Storage', 'Doors', 'Room'], w: ['Look', 'Size', 'Doors', 'Inside', 'Room'], m: ['Look', 'Size', 'TV & fire', 'Layout', 'Finish', 'Room'] };
+const LOOKS = 'https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@3ad0bbb/web/designer3d/looks/';
 const NAME = { k: 'kitchen', b: 'bedroom', w: 'wardrobe', m: 'media wall' };
 const PRESETS = {
   k: [
@@ -106,11 +113,11 @@ const PRESETS = {
 };
 const copy = o => JSON.parse(JSON.stringify(o));
 let S = copy(DEF);
-let fromLink = false;
+let fromLink = false, SAVED = null, BACK = false;
 (function restore() {
   let src = null;
   try { const h = location.hash.match(/[#&]d3=([A-Za-z0-9_-]+)/); if (h) { src = dec(h[1]); fromLink = !!src; } } catch (e) {}
-  if (!src) try { src = JSON.parse(localStorage.getItem('abj_d3') || 'null'); } catch (e) {}
+  try { const o = JSON.parse(localStorage.getItem('abj_d3') || 'null'); if (o && o.mine) SAVED = clean(o); if (!src && o) { src = o; BACK = !!o.mine; } } catch (e) {}
   const c = clean(src); ['k', 'w', 'm', 'b', 'room'].forEach(t => { if (c[t]) Object.assign(S[t], c[t]); }); if (c.t) S.t = c.t;
 })();
 /* deep link from the service pages and the style quiz (24 Nov): ?room=kitchen|bedroom|wardrobe|mediawall [&look=0-4] [&photo=1] */
@@ -119,8 +126,9 @@ let DEEP = null;
   try {
     if (fromLink) return; const q = new URLSearchParams(/[?&]room=/.test(location.search) ? location.search : location.hash.replace(/^#/, '')); /* 24 Dec: links now use #room=... so the designer has one address */
     const r = { kitchen: 'k', kitchens: 'k', k: 'k', bedroom: 'b', bedrooms: 'b', b: 'b', wardrobe: 'w', wardrobes: 'w', w: 'w', mediawall: 'm', 'media-wall': 'm', mediawalls: 'm', media: 'm', m: 'm' }[(q.get('room') || '').toLowerCase()];
-    if (!r) return; S.t = r; DEEP = { t: r, photo: q.get('photo') === '1' };
-    const lk = q.get('look'); if (lk != null && /^\d$/.test(lk) && PRESETS[r][+lk]) { const p = PRESETS[r][+lk]; Object.assign(S[r], copy(p[2])); Object.assign(S.room, p[3]); DEEP.look = p[0]; }
+    if (!r) return; if (q.get('mine') === '1' && SAVED && SAVED.t === r) return; S.t = r; BACK = false; DEEP = { t: r, photo: q.get('photo') === '1' };
+    const lk = q.get('look'); if (lk != null && /^\d$/.test(lk) && PRESETS[r][+lk]) { const p = PRESETS[r][+lk]; Object.assign(S[r], copy(p[2])); Object.assign(S.room, p[3]); DEEP.look = p[0]; S.tab = 1; }
+    const dc = (q.get('col') || '').toLowerCase(); if (dc && Object.prototype.hasOwnProperty.call(COL, dc)) { S[r].col = dc; DEEP.col = 1; }
   } catch (e) {}
 })();
 function clean(src) {
@@ -148,7 +156,8 @@ function dec(s) {
 }
 function link() { return location.origin + location.pathname + '#d3=' + enc(); }
 let saveT = 0;
-function remember() { clearTimeout(saveT); saveT = setTimeout(() => { try { const o = copy(S); delete o.tab; delete o.view; localStorage.setItem('abj_d3', JSON.stringify(o)); } catch (e) {} }, 400); }
+let TOUCH = 0; const EVD = {};
+function remember() { if (!TOUCH) return; clearTimeout(saveT); saveT = setTimeout(() => { try { const o = copy(S); delete o.tab; delete o.view; o.mine = 1; localStorage.setItem('abj_d3', JSON.stringify(o)); } catch (e) {} }, 400); }
 
 /* ================================================================== renderer */
 const cv = $('d3-cv'), stage = $('d3-stage'), load = $('d3-load');
@@ -818,7 +827,7 @@ function wbays(o) { return Math.max(1, Math.round((o.W - (o.shelf === 'none' ? 0
 
 /* ================================================================== wardrobe */
 function wardrobe(p) {
-  const o = S.w, ceil = S.room.ceil / 100, W = o.W / 100, H = Math.min(o.H / 100, ceil), X = W, Z = 3.4, inside = S.tab === 4;
+  const o = S.w, ceil = S.room.ceil / 100, W = o.W / 100, H = Math.min(o.H / 100, ceil), X = W, Z = 3.4, inside = TABS.w[S.tab] === 'Inside';
   shell(p, X, Z, { left: true, right: true, wallH: H + .05, sideWin: true });
   const cm = colMat(o.col, false), hf = o.hf, sw = o.shelf === 'none' ? 0 : .45, dx = o.shelf === 'left' ? sw : 0, dw = W - sw;
   bx(p, W, .08, .54, 0, 0, 0, paint(shade(COL[o.col][1], -.12)));
@@ -1241,7 +1250,7 @@ function price() {
   xs.forEach(k => { const e = P.x[k], m2 = e[2] ? mult : 1; lo += e[0] * m2; hi += e[1] * m2; });
   lo += P.inst[none ? 0 : sz][0]; hi += P.inst[none ? 0 : sz][1];
   const rd = v => v >= 3000 ? Math.round(v / 100) * 100 : Math.round(v / 50) * 50, gbp = v => '\u00A3' + rd(v).toLocaleString('en-GB');
-  const not = S.t === 'k' ? 'Appliances, sink and tap are not included.' : S.t === 'm' ? 'The TV and the electric fire are not included.' : '';
+  const not = S.t === 'k' ? 'Appliances, sink and tap are extra.' : S.t === 'm' ? 'The TV and the electric fire are not included.' : '';
   return { lo: rd(lo), hi: rd(hi), text: gbp(lo) + ' to ' + gbp(hi), not };
 }
 const PRICE_NOTE = 'A rough guide from recent ABJ quotes, including making, fitting and VAT. It is not a quote: your exact price comes with your design after a free home visit.';
@@ -1249,8 +1258,8 @@ function priceUI() {
   let el = $('d3-price'); if (!el) { el = document.createElement('div'); el.id = 'd3-price'; el.className = 'd3-price'; const go = root.querySelector('.dz-go'); go.parentNode.insertBefore(el, go); }
   const p = price();
   el.innerHTML = '<div><span>Guide price</span><b></b></div><p></p>';
-  el.querySelector('b').textContent = p.text; el.querySelector('p').textContent = 'Rough guide, fitting and VAT included. Not a quote: your exact price follows a free home visit.' + (p.not ? ' ' + p.not : '');
-  if (!$('d3-pdf')) { const b = document.createElement('button'); b.type = 'button'; b.id = 'd3-pdf'; b.className = 'dz-rs d3-pdfb'; b.textContent = 'Download design pack (PDF)'; const rs = $('d3-rs'); rs.parentNode.insertBefore(b, rs); b.addEventListener('click', pack); }
+  el.querySelector('b').textContent = p.text; el.querySelector('p').textContent = 'Rough guide with fitting and VAT, not a quote.' + (p.not ? ' ' + p.not : '');
+  if (!$('d3-pdf')) { const b = document.createElement('button'); b.type = 'button'; b.id = 'd3-pdf'; b.className = 'dz-rs d3-pdfb'; b.textContent = 'PDF';b.setAttribute('aria-label', 'Download your design pack as a PDF'); root.querySelector('.dz-go').appendChild(b); b.addEventListener('click', pack); }
 }
 
 /* ================================================================== v3.2 design pack: a one-page PDF made in the browser (nothing is uploaded) */
@@ -1516,14 +1525,14 @@ UI.onChange = k => { if (k === 'lay' || k === 'isl' || k === 'preset') rebuild(t
 UI.onType = () => { finishOff(); UI.pop(null); if (C.mode === 'eye') { C.mode = 'orbit'; S.view = 'angle'; root.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === 'angle')); } rebuild(true); };
 UI.onReset = () => rebuild(true);
 /* v3 journey: each step turns the camera to the part being chosen; the last step ends on a finished reveal */
-const FOCUS = { Layout: [.55, 1.14, 1], Size: [.5, 1.16, 1], Style: [.3, 1.24, .82], Doors: [.32, 1.26, .85], Colours: [.6, 1.12, .92], Colour: [.4, 1.2, .9], Finish: [.28, 1.26, .85], Worktop: [.38, .82, .78], Handles: [.18, 1.3, .62],
+const FOCUS = { Layout: [.55, 1.14, 1], Size: [.5, 1.16, 1], Details: [.6, 1.06, .86], Doors: [.32, 1.26, .85], Colours: [.6, 1.12, .92], Colour: [.4, 1.2, .9], Finish: [.28, 1.26, .85], Worktop: [.38, .82, .78], Handles: [.18, 1.3, .62],
   Extras: [.72, 1.02, .9], Room: [.78, 1.0, 1.12], 'TV & fire': [0, 1.3, .82], Bed: [.22, 1.2, .82], Storage: [-.36, 1.2, .9], Inside: [0, 1.32, .9] };
 function camTo(v, ms) {
   if (C.mode === 'eye' || VIS !== 'room' || !v) return; const from = [C.az, C.pol, C.zoom], t0 = performance.now();
   C.tw = now => { const k = Math.min(1, (now - t0) / (ms || 900)), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; C.az = from[0] + (v[0] - from[0]) * e; C.pol = from[1] + (v[1] - from[1]) * e; C.zoom = from[2] + (v[2] - from[2]) * e; applyCam(); return k < 1; }; req();
 }
-function focusStep() { let v = FOCUS[TABS[S.t][S.tab]]; if (v && S.t === 'm' && TABS.m[S.tab] === 'Layout') v = [.34, 1.22, .9]; if (v && S.t === 'k' && S.tab === 0) v = [viewOf('angle')[0], viewOf('angle')[1], 1]; camTo(v); }
-UI.onTab = (prev) => { if (S.t === 'w' && (prev === 4 || S.tab === 4)) setDoors(S.tab === 4); if (prev !== S.tab) focusStep(); };
+function focusStep() { let v = FOCUS[TABS[S.t][S.tab]]; if (v && S.t === 'm' && TABS.m[S.tab] === 'Layout') v = [.34, 1.22, .9]; if (TABS[S.t][S.tab] === 'Look' || (S.t === 'k' && TABS.k[S.tab] === 'Layout')) v = [viewOf('angle')[0], viewOf('angle')[1], 1]; camTo(v); }
+UI.onTab = (prev) => { if (S.t === 'w' && (TABS.w[prev] === 'Inside' || TABS.w[S.tab] === 'Inside')) setDoors(TABS.w[S.tab] === 'Inside'); if (prev !== S.tab) focusStep(); };
 function finish() {
   if (VIS !== 'room') return; UI.pop(null);
   if (C.mode === 'eye') { C.mode = 'orbit'; S.view = 'angle'; root.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === 'angle')); }
@@ -1531,7 +1540,7 @@ function finish() {
   let el = $('d3-fin'); if (!el) { el = document.createElement('div'); el.id = 'd3-fin'; el.className = 'd3-fin-card'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Your finished design'); stage.appendChild(el); }
   const book = $('d3-book');
   el.innerHTML = '<button type="button" class="d3-fin-x" data-fin="x" aria-label="Keep editing">&times;</button><span class="d3-fin-k">Your ' + NAME[S.t] + ' is ready</span><p class="d3-fin-t">Here it is, designed by you.<em>Guide price ' + price().text + '</em></p>'
-    + '<div class="d3-fin-b"><a class="d3-fin-go" data-fin="book" href="' + book.getAttribute('href') + '">Book a free design visit<span>&nbsp;with this</span></a><button type="button" data-fin="wa"><span>Send on&nbsp;</span>WhatsApp</button><button type="button" data-fin="pdf"><span>Design pack&nbsp;</span>PDF</button><button type="button" data-fin="save" class="d3-fin-sv">Save<span>&nbsp;picture</span></button></div>'
+    + '<div class="d3-fin-b"><a class="d3-fin-go" data-fin="book" href="' + book.getAttribute('href') + '">Send my design<span>&nbsp;to ABJ</span></a><button type="button" data-fin="me">WhatsApp<span>&nbsp;to myself</span></button><button type="button" data-fin="pdf">PDF</button><button type="button" data-fin="save" class="d3-fin-sv">Picture</button></div>'
     + '<p class="d3-fin-n">For ideas only. At your free visit an ABJ designer measures up and draws the real thing.</p>';
   el.hidden = false; stage.classList.add('d3-finale');
   const v = viewOf('angle'), t0 = performance.now(), a0 = v[0] - .9, p0 = C.pol, z0 = C.zoom;
@@ -1545,7 +1554,8 @@ stage.addEventListener('click', e => {
   if (k === 'x') { finishOff(); return; }
   if (k === 'save') { snap(); return; }
   if (k === 'pdf') { pack(); return; }
-  if (k === 'wa') { $('d3-wa').click(); return; }
+  if (k === 'me') { toMe(); return; }
+  if (k === 'book' && sendOpen()) { e.preventDefault(); return; }
   if (k === 'book') { try { sessionStorage.setItem('abj_design', UI.summary() + ' Website guide price shown: ' + price().text + '. Open my 3D design: ' + link()); } catch (er) {} ev('book'); }
 });
 (function css() {
@@ -1564,19 +1574,83 @@ stage.addEventListener('click', e => {
     + '#kc .d3 .d3-ba{position:absolute;inset:0;z-index:5}#kc .d3 .d3-ba[hidden]{display:none}#kc .d3 .d3-ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}#kc .d3 .d3-ba i{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#F3EEE6;box-shadow:0 0 0 1px rgba(14,27,26,.25);pointer-events:none}#kc .d3 .d3-ba i b{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#F3EEE6;box-shadow:0 4px 14px rgba(0,0,0,.35);background-image:linear-gradient(90deg,transparent 12px,#0E1B1A 12px,#0E1B1A 14px,transparent 14px,transparent 24px,#0E1B1A 24px,#0E1B1A 26px,transparent 26px);background-size:100% 14px;background-repeat:no-repeat;background-position:center}'
     + '#kc .d3 .d3-ba span{position:absolute;top:12px;padding:6px 10px;border-radius:2px;background:rgba(14,27,26,.78);color:#F3EEE6;font:500 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;pointer-events:none}#kc .d3 .d3-ba-l{left:12px}#kc .d3 .d3-ba-r{right:12px}#kc .d3 .d3-pbtn[aria-pressed="true"]{background:#0E1B1A;color:#F3EEE6}'
     + '@media (max-width:899px){#kc .d3 .d3-fin-sv{display:none!important}#kc .d3 .d3-fin-card{bottom:8px;padding:10px 10px 10px}#kc .d3 .d3-fin-n,#kc .d3 .d3-fin-b span{display:none}#kc .d3 .d3-fin-t{font-size:0;margin:0 0 6px}#kc .d3 .d3-fin-t em{margin:0}#kc .d3 .d3-price p{font-size:10.5px}#kc .d3 .d3-fin-k{display:block;margin:2px 0 8px}#kc .d3 .d3-fin-b{flex-wrap:nowrap;gap:6px}#kc .d3 .d3-fin-b a,#kc .d3 .d3-fin-b button{padding:0 9px;letter-spacing:.08em;font-size:10px;justify-content:center;text-align:center}#kc .d3 .d3-fin-b a{flex:1.6}#kc .d3 .d3-fin-b button{flex:1}#kc .d3 .d3-fin-x{top:-4px;right:0}#kc .d3 .d3-navr span{display:none}#kc .d3 .d3-navr{justify-content:flex-end}#kc .d3 .d3-navr div{width:100%}#kc .d3 .d3-nav button{flex:1}}'
+    + '#kc .d3 .d3-insp[hidden]{display:none}#kc .d3 .d3-lk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}#kc .d3 .d3-lk button{position:relative;display:block;padding:0;border:1px solid rgba(243,238,230,.22);border-radius:4px;overflow:hidden;background:rgba(243,238,230,.06);text-align:left;min-height:44px}#kc .d3 .d3-lk img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}#kc .d3 .d3-lk span{position:absolute;left:0;right:0;bottom:0;padding:22px 9px 8px;font:500 12px/1.2 var(--sans);color:#fff;background:linear-gradient(transparent,rgba(14,27,26,.86))}#kc .d3 .d3-lk button:hover{border-color:var(--go)}#kc .d3 .d3-lk button[aria-pressed="true"]{border-color:var(--go);box-shadow:0 0 0 1px var(--go)}'
+    + '#kc .d3 .d3-cg{display:flex;gap:16px;margin:-2px 0 8px}#kc .d3 .d3-cg button{min-height:32px;padding:0;font:500 12.5px/1 var(--sans);color:rgba(243,238,230,.66);border-bottom:1px solid transparent}#kc .d3 .d3-cg button[aria-pressed="true"]{color:var(--lin);border-bottom-color:var(--go)}#kc .d3 .d3-pop .d3-cg{gap:12px}#kc .d3 .d3-pop .d3-cg button{color:#5a6360;font-size:12px}#kc .d3 .d3-pop .d3-cg button[aria-pressed="true"]{color:#1b2321;border-bottom-color:#7A5C27}'
+    + '#kc .d3 .d3-navr .d3-again{margin:0 auto 0 0;min-height:32px;padding:0 2px;font:400 12.5px/1 var(--sans);letter-spacing:0;text-transform:none;color:rgba(243,238,230,.62);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(243,238,230,.3);white-space:nowrap;flex:none}'
+    + '#kc .d3 .d3-back{position:absolute;left:12px;bottom:58px;z-index:5;max-width:min(330px,calc(100% - 24px));background:rgba(14,27,26,.94);color:#F3EEE6;border:1px solid rgba(201,169,110,.45);border-radius:6px;padding:12px 14px;box-shadow:0 14px 40px rgba(0,0,0,.3)}#kc .d3 .d3-back p{margin:0 0 10px;font:400 14px/1.45 var(--sans)}#kc .d3 .d3-back div{display:flex;gap:8px}#kc .d3 .d3-back button{min-height:40px;padding:0 14px;border-radius:2px;font:500 12.5px/1 var(--sans);border:1px solid rgba(243,238,230,.35);color:#F3EEE6}#kc .d3 .d3-back button:first-child{background:#F3EEE6;color:#0E1B1A;border-color:#F3EEE6}'
+    + '#kc .d3 .d3-sending>:not(.d3-send){display:none!important}#kc .d3 .d3-ct>.d3-send{display:none}#kc .d3 .d3-sending>.d3-send{display:flex;flex-direction:column;justify-content:center;height:100%;gap:0}#kc .d3 .d3-send .d3-sx{align-self:flex-start;min-height:44px;padding:0;font:400 14px/1 var(--sans);color:rgba(243,238,230,.75);text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(243,238,230,.3)}#kc .d3 .d3-send h2{font:400 clamp(30px,2.6vw,42px)/1.08 var(--serif);color:var(--lin);margin:6px 0 8px;outline:0}#kc .d3 .d3-send h2 em{font-style:italic;color:#9FD3AE}#kc .d3 .d3-sl{margin:0 0 14px;font-size:15px;line-height:1.55;color:rgba(243,238,230,.8);max-width:34em}'
+    + '#kc .d3 .d3-sg{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 16px;padding:10px 0;border-top:1px solid rgba(243,238,230,.16);border-bottom:1px solid rgba(243,238,230,.16)}#kc .d3 .d3-sg span{font-size:14px;color:rgba(243,238,230,.72)}#kc .d3 .d3-sg b{font:400 clamp(20px,1.7vw,26px)/1 var(--serif);color:var(--lin)}'
+    + '#kc .d3 .d3-sf{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}#kc .d3 .d3-sf label{display:block;min-width:0}#kc .d3 .d3-sf label:last-child{grid-column:1/-1}#kc .d3 .d3-sf span{display:block;font-size:13px;color:rgba(243,238,230,.78);margin-bottom:4px}#kc .d3 .d3-sf i{font-style:normal;color:rgba(243,238,230,.55)}#kc .d3 .d3-sf input{width:100%;min-height:46px;padding:0 12px;border:1px solid rgba(243,238,230,.3);border-radius:3px;background:rgba(243,238,230,.06);color:var(--lin);font:400 16px/1 var(--sans)}#kc .d3 .d3-sf input::placeholder{color:rgba(243,238,230,.42)}#kc .d3 .d3-sf .bad input{border-color:#E9A38B}#kc .d3 .d3-sm{margin:12px 0 0;color:#F2B9A5;font-size:14px;line-height:1.45}#kc .d3 .d3-hp{position:absolute;left:-9999px}'
+    + '#kc .d3 .d3-sb{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}#kc .d3 .d3-sb button{min-height:48px;padding:0 20px;border-radius:2px;font:500 14px/1 var(--sans);border:1px solid rgba(243,238,230,.35);color:var(--lin)}#kc .d3 .d3-sb .d3-sgo{background:var(--lin);color:#0E1B1A;border-color:var(--lin);min-width:230px}#kc .d3 .d3-sb .d3-sgo:disabled{opacity:.6}#kc .d3 .d3-send .d3-sb2{margin:0 0 10px;flex-wrap:nowrap}#kc .d3 .d3-send .d3-sb2 button{flex:0 1 auto;min-width:96px}#kc .d3 .d3-send .d3-sl+.d3-sl{margin:6px 0 10px}#kc .d3 .d3-st{margin:14px 0 0;font-size:12.5px;line-height:1.5;color:rgba(243,238,230,.62)}#kc .d3 .d3-st a{color:inherit;text-decoration:underline;text-underline-offset:3px}'
+    + '@media (min-width:900px) and (max-height:820px){#kc .dz.d3 .d3-hd .kick{display:none}#kc .dz.d3 h1{font-size:26px;margin:0}#kc .dz.d3 .dz-tabs{margin-top:6px}#kc .dz.d3 .d3-price{padding:7px 12px}#kc .dz.d3 .dz-go{margin-top:6px;padding-top:8px}#kc .dz.d3 .d3-navr{margin-top:8px}}@media (min-width:900px) and (max-height:760px){#kc .dz.d3 .d3-ct{height:calc(var(--d3h) + 98px)}}@media (min-width:900px){#kc .d3 .d3-lead{display:none}#kc .d3 h1{margin-bottom:0}#kc .d3 .d3-price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}#kc .d3 .d3-price{gap:2px 14px;padding:9px 12px}#kc .d3 .d3-price div{flex:none}#kc .d3 .d3-price p{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.4}#kc .d3 #d3-tabs{justify-content:space-between;gap:4px}#kc .d3 #d3-tabs button{letter-spacing:.06em;padding-left:0;padding-right:2px}#kc .dz.d3 .dz-seg{margin-top:8px}#kc .d3 #d3-pan .dz-sw{gap:6px}#kc .d3 #d3-pan .dz-sw button{width:34px;height:34px}#kc .d3 #d3-pan{margin-left:-5px;padding-left:5px}#kc .d3 #d3-pan.d3-mv{-webkit-mask-image:linear-gradient(#000 calc(100% - 46px),transparent);mask-image:linear-gradient(#000 calc(100% - 46px),transparent)}#kc .d3 .dz-go{flex-wrap:nowrap}#kc .d3 .dz-go .bt{white-space:nowrap}#kc .d3 .dz-go a.dz-wa,#kc .d3 .dz-go button.dz-rs{white-space:nowrap}}'
+    + '@media (max-width:899px){#kc .dz.d3.d3-snd .d3-stage{height:min(27vh,230px)}#kc .d3.d3-snd .d3-row,#kc .d3.d3-snd .d3-foot,#kc .d3.d3-snd .d3-bar{display:none}#kc .d3 .d3-lk{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:42%;overflow-x:auto;scroll-snap-type:x proximity;margin:0 calc(-1*var(--pad)) 10px;padding:2px var(--pad);scrollbar-width:none}#kc .d3 .d3-lk::-webkit-scrollbar{display:none}#kc .d3 .d3-lk button{scroll-snap-align:start}#kc .d3 .d3-sending>.d3-send{height:auto;padding-bottom:18px}#kc .d3 .d3-send .d3-sx{min-height:40px}#kc .d3 .d3-send h2{font-size:28px;margin:2px 0 6px}#kc .d3 .d3-sf{gap:12px}#kc .d3 .d3-sb .d3-sgo{width:100%}#kc .d3 .d3-back{left:8px;right:8px;bottom:8px;max-width:none;padding:10px 12px}#kc .d3 .d3-back p{margin-bottom:8px;font-size:13.5px}#kc .d3 .d3-fin-b a{flex:1.8}}'
     + '@media (prefers-reduced-motion:reduce){#kc .d3 .d3-fin-card{transition:none}}';
   document.head.appendChild(st);
 })();
+/* v4: send the design from here. Same service and field names as the quick form (abj-qb.js), so the lead reaches ABJ Factory with
+   the design, the guide price and a link that opens it. The key is set in the page (window.ABJ_QB.k); without it the old booking page opens instead. */
+function toMe() { const a = $('d3-wa'); a.click(); }
+const ROOMQ = { k: 'Kitchen', b: 'Bedroom', w: 'Wardrobe (Fitted/Sliding)', m: 'Media Wall' };
+const PCRE = /^\s*[A-PR-UWYZ][A-HK-Y]?\d[A-Z\d]?\s*\d[ABD-HJLNP-UW-Z]{2}\s*$/i;
+function sendOpen() {
+  const key = (window.ABJ_QB || {}).k; if (!key) return false;
+  const ct = root.querySelector('.d3-ct'); let el = $('d3-send'); if (el && el.dataset.done) { el.remove(); el = null; }
+  if (!el) {
+    el = document.createElement('form'); el.id = 'd3-send'; el.className = 'd3-send'; el.noValidate = true; el.setAttribute('aria-label', 'Send my design to ABJ');
+    el.innerHTML = '<button type="button" class="d3-sx" data-send="back">&larr; Back to my design</button><h2 tabindex="-1">Send us your <em class="d3-sn"></em></h2><p class="d3-sl">We get the design you can see, and our surveyor arrives knowing what you like.</p>'
+      + '<p class="d3-sg"><span>Guide price</span><b></b></p>'
+      + '<div class="d3-sf"><label><span>Your name</span><input name="name" type="text" autocomplete="name" placeholder="e.g. Sarah Johnson" required></label><label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="07700 900123" required></label><label><span>Postcode <i>(optional)</i></span><input name="postcode" type="text" autocomplete="postal-code" autocapitalize="characters" placeholder="e.g. PE1 2AZ"></label></div>'
+      + '<input class="d3-hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="d3-sm" role="alert" hidden></p>'
+      + '<div class="d3-sb"><button type="submit" class="d3-sgo">Send my design to ABJ</button></div>'
+      + '<p class="d3-st">Free visit, no obligation. For ideas only: an ABJ designer draws the real thing after we have measured. <a href="/privacypolicy">How we use your details</a></p>';
+    ct.appendChild(el);
+    el.addEventListener('click', e => { const b = e.target.closest('[data-send]'); if (!b) return; const k = b.dataset.send; if (k === 'back') sendClose(); else if (k === 'me') toMe(); else if (k === 'pdf') pack(); else if (k === 'save') snap(); });
+    el.addEventListener('input', e => { const l = e.target.closest('label'); if (l) l.classList.remove('bad'); e.target.removeAttribute('aria-invalid'); el.querySelector('.d3-sm').hidden = true; });
+    el.addEventListener('submit', sendGo);
+  }
+  UI.pop(null); finishOff(); const bk = $('d3-back'); if (bk) bk.remove();
+  if (S.t === 'w') setDoors(false);
+  el.querySelector('.d3-sn').textContent = NAME[S.t] + '.'; el.querySelector('.d3-sg b').textContent = price().text;
+  ct.classList.add('d3-sending'); if (VIS === 'room' && C.mode !== 'eye') { const v = viewOf('angle'); camTo([v[0] + .1, v[1], 1], 1100); }
+  root.classList.add('d3-snd'); dispatchEvent(new Event('resize'));
+  if (small) requestAnimationFrame(() => scrollTo({ top: el.getBoundingClientRect().top + scrollY - 70 - root.querySelector('.d3-pv').offsetHeight, behavior: 'smooth' }));
+  setTimeout(() => el.querySelector(small ? 'h2' : '[name=name]').focus({ preventScroll: true }), 350); ev('send_open'); return true;
+}
+function sendClose() { const ct = root.querySelector('.d3-ct'); ct.classList.remove('d3-sending'); root.classList.remove('d3-snd'); dispatchEvent(new Event('resize')); $('d3-book').focus({ preventScroll: true }); }
+function sendGo(e) {
+  e.preventDefault(); const f = e.currentTarget, q = n => f.querySelector('[name=' + n + ']'), n = q('name'), p = q('phone'), c = q('postcode'), msg = f.querySelector('.d3-sm'), btn = f.querySelector('.d3-sgo');
+  if (q('botcheck').checked || btn.disabled) return; const bad = [], mark = x => { x.closest('label').classList.add('bad'); x.setAttribute('aria-invalid', 'true'); bad.push(x); };
+  if (n.value.trim().length < 2) mark(n); if (!/^[\d\s+()-]{7,}$/.test(p.value.trim())) mark(p); if (c.value.trim() && !PCRE.test(c.value)) mark(c);
+  if (bad.length) { msg.textContent = 'Please add ' + bad.map(x => x === n ? 'your name' : x === p ? 'a phone number we can reach you on' : 'a full postcode, or leave it blank').join(' and ') + '.'; msg.hidden = false; bad[0].focus(); return; }
+  const nm = n.value.trim(), ph = p.value.trim(), pc = c.value.trim().toUpperCase(), room = ROOMQ[S.t], des = 'My design from your website: ' + UI.summary() + ' Website guide price shown: ' + price().text + '. Open my 3D design: ' + link();
+  btn.disabled = true; const lab = btn.textContent; btn.textContent = 'Sending\u2026'; msg.hidden = true;
+  fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ access_key: window.ABJ_QB.k, subject: 'New Enquiry - ' + room + ' (3D design)', from_name: 'ABJ Booking', replyto: 'info@abjkitchensandbedrooms.co.uk', name: nm, phone: ph, address: pc, projects: room, heard_from: 'Website 3D designer', timing: 'Not asked (3D designer)', notes: des, call_time: 'Any time',
+      message: ['Name: ' + nm, 'Phone: ' + ph, 'Postcode: ' + (pc || 'Not given'), 'Project: ' + room, 'Sent from the 3D designer', des].join('\n'), botcheck: '' }) })
+    .then(r => r.json()).then(d => { if (!(d && d.success === true)) throw 0;
+      f.dataset.done = 1; f.innerHTML = '<span class="d3-fin-k">Design sent</span><h2 tabindex="-1"></h2><p class="d3-sl"></p><p class="d3-sl">Keep a copy:</p><div class="d3-sb d3-sb2"><button type="button" data-send="me">WhatsApp</button><button type="button" data-send="pdf">PDF</button><button type="button" data-send="save">Picture</button></div><button type="button" class="d3-sx" data-send="back">&larr; Keep designing</button>';
+      f.querySelector('h2').textContent = 'Thank you, ' + nm.split(' ')[0] + '.'; f.querySelector('.d3-sl').textContent = 'We have your ' + NAME[S.t] + '. We\u2019ll call you on ' + ph + ' to arrange your free visit, usually within 2 hours on weekdays.'; f.querySelector('h2').focus({ preventScroll: true }); ev('sent');
+    }).catch(() => { btn.disabled = false; btn.textContent = lab; msg.textContent = 'Sorry, that didn\u2019t send. Please try again or call 01733 686767.'; msg.hidden = false; });
+}
+UI.send = sendOpen;
 UI.link = link;
 rebuild(true); resize();
 if (/d3debug/.test(location.search)) window.__d3 = { fx: () => FX, req, mood, R, scene, cam, S: () => S, info: () => info, PH, makeUsdz, setPts: p => { PH.pts = p; drawQuad(); applyCam(); req(); }, C, view: o => { Object.assign(C, o); applyCam(); req(); } };
 load.style.display = 'none';
 UI.all();
 fxLoad().then(req);
+const showBack = (o, last) => { let el = $('d3-back'); if (!el) { el = document.createElement('div'); el.id = 'd3-back'; el.className = 'd3-back'; el.setAttribute('role', 'status'); stage.appendChild(el); }
+  el.innerHTML = '<p><b>Welcome back.</b> ' + (last ? 'You were designing a ' + NAME[o.t] + ' last time.' : 'This is the ' + NAME[o.t] + ' you were designing.') + '</p><div><button type="button" data-back="' + (last ? 'open' : 'x') + '">' + (last ? 'Open it' : 'Carry on') + '</button><button type="button" data-back="' + (last ? 'x' : 'new') + '">' + (last ? 'No thanks' : 'Start a new one') + '</button></div>'; };
+stage.addEventListener('click', e => { const b = e.target.closest('[data-back]'); if (!b) return; const k = b.dataset.back; $('d3-back').remove(); if (k === 'x') { ev(BACK ? 'back_carry' : 'back_no'); return; }
+  if (k === 'new') { const t = S.t; S = copy(DEF); S.t = t; TOUCH = 0; try { localStorage.removeItem('abj_d3'); } catch (er) {} ev('back_new'); }
+  else { S = copy(DEF); ['k', 'w', 'm', 'b', 'room'].forEach(t => { if (SAVED[t]) Object.assign(S[t], SAVED[t]); }); S.t = SAVED.t; TOUCH = 1; ev('back_open'); }
+  S.tab = 0; UI.all(1); UI.onReset(); });
+root.addEventListener('pointerdown', e => { const b = $('d3-back'); if (b && !e.target.closest('#d3-back')) b.remove(); }, true);
+if (BACK) { showBack(S, false); TOUCH = 1; } else if (SAVED && DEEP && !DEEP.photo) showBack(SAVED, true);
 if (fromLink) setTimeout(() => UI.toast('You are looking at a shared design. Change anything you like.'), 600);
 else if (DEEP) {
   ev('deep_' + DEEP.t + (DEEP.look ? '_look' : '') + (DEEP.photo ? '_photo' : ''));
-  if (DEEP.look) setTimeout(() => UI.toast('Starting from the ' + DEEP.look + ' look. Change anything you like.'), 600);
+  if (DEEP.look && !$('d3-back')) setTimeout(() => UI.toast(DEEP.col ? 'Your colour is on. Now make the rest yours.' : 'Starting from the ' + DEEP.look + ' look. Change anything you like.'), 600);
   if (DEEP.photo) { const pb = $('d3-photo-btn'); if (pb) { pb.classList.add('d3-glow'); setTimeout(() => pb.classList.remove('d3-glow'), 9000); if (innerWidth < 900) setTimeout(() => pb.scrollIntoView({ block: 'center', behavior: 'smooth' }), 700); } }
 }
 
@@ -1591,15 +1665,15 @@ function setupUI() {
   const rng = (lab, k, min, max, step, cur, unit, pre) => { const id = (pre || 'd3-') + k; return '<div class="dz-fl"><label for="' + id + '">' + lab + ' <output id="' + id + 'o">' + cur + ' ' + unit + '</output></label><input type="range" id="' + id + '" data-k="' + k + '" data-u="' + unit + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + cur + '"></div>'; };
   const hint = t => '<p class="dz-hint">' + t + '</p>';
   const WOOD_BG = { oak: 'linear-gradient(100deg,#c79f70,#b3895c 40%,#cfa878 60%,#ad8457)', walnut: 'linear-gradient(100deg,#76503a,#5f402c 45%,#7c5640 60%,#583b29)' };
-  const COLS = () => { const m = {}; for (const k in COL) m[k] = [COL[k][0], WOOD_BG[k] || COL[k][1]]; return m; };
+  const COLS = () => { const m = {}; for (const k in COL) m[k] = [COL[k][0] + (COL[k][3] ? ' (Egger ' + COL[k][3] + ')' : ''), WOOD_BG[k] || (COL[k][2] ? 'repeating-linear-gradient(94deg,' + COL[k][1] + ' 0 5px,color-mix(in srgb,' + COL[k][1] + ' 84%,#2a1a0c) 5px 6px,' + COL[k][1] + ' 6px 11px,color-mix(in srgb,' + COL[k][1] + ' 88%,#fff) 11px 12px)' : COL[k][1])]; return m; };
   const TOPS = { quartzw: ['White quartz', 'linear-gradient(135deg,#f3f1ec 40%,#c9c9cf 42%,#f3f1ec 46%)'], calacatta: ['Calacatta gold quartz', 'linear-gradient(135deg,#f3f0ea 38%,#b08a48 41%,#d6d3cf 44%,#f3f0ea 48%)'], quartzb: ['Black quartz', 'radial-gradient(#555 1px,transparent 1.5px) 0 0/6px 6px,#1e1f21'], oak: ['Solid oak', 'linear-gradient(90deg,#c39566,#a97b4f 50%,#c99c6c)'], concrete: ['Concrete grey', 'radial-gradient(#7a7874 1px,transparent 2px) 0 0/7px 7px,#8e8c88'] };
   const FLOORS = { oak: ['Natural oak', 'repeating-linear-gradient(0deg,#c49a6c 0 9px,#b58a5d 9px 10px)'], greyoak: ['Grey oak', 'repeating-linear-gradient(0deg,#a39b90 0 9px,#958d82 9px 10px)'], herring: ['Oak chevron', 'repeating-linear-gradient(45deg,#c79f70 0 6px,#b3895c 6px 7px)'], tile: ['Grey porcelain', 'linear-gradient(#7d7b77,#7d7b77) 50% 0/2px 100% no-repeat,linear-gradient(#7d7b77,#7d7b77) 0 50%/100% 2px no-repeat,#9c9a96'], stone: ['Limestone', 'linear-gradient(#c4b8a3,#c4b8a3) 50% 0/2px 100% no-repeat,#dcd0bc'] };
   const WALLS = () => { const m = {}; for (const k in WALLC) m[k] = WALLC[k]; return m; };
   const isl = () => S.k.isl !== 'none' && S.k.lay !== 'galley';
   /* fields per thing you can tap; also used by the side panel */
   const F = {
-    col: () => sws(S.t === 'k' ? 'Cupboard colour' : S.t === 'm' ? (S.m.fin === 'paint' ? 'Colour' : 'Cupboard colour') : 'Door colour', 'col', COLS(), S[S.t].col),
-    col2: () => sws('Island colour', 'col2', COLS(), S.k.col2, { same: ['Same as cupboards', 'linear-gradient(135deg,#F3EEE6 49%,#0E1B1A 51%)'] }),
+    col: () => colField(S.t === 'k' ? 'Cupboard colour' : S.t === 'm' ? (S.m.fin === 'paint' ? 'Colour' : 'Cupboard colour') : 'Door colour', 'col', S[S.t].col),
+    col2: () => colField('Island colour', 'col2', S.k.col2, { same: ['Same as cupboards', 'linear-gradient(135deg,#F3EEE6 49%,#0E1B1A 51%)'] }),
     kstyle: () => chips('Door style', 'style', L.kstyle, S.k.style), wstyle: () => chips('Door style', 'style', L.wstyle, S.w.style), bstyle: () => chips('Door style', 'style', L.bstyle, S.b.style),
     top: () => sws('Worktop', 'top', TOPS, S.k.top), spl: () => chips('Behind the worktop', 'spl', L.spl, S.k.spl),
     khd: () => S.k.style === 'handleless' ? hint('Handleless doors open from a recessed rail, so no handles. Pick the rail and tap finish.') + sws('Rail and tap finish', 'hf', HF, S.k.hf) : chips('Handle', 'hd', L.khd, S.k.hd) + sws('Handle and tap finish', 'hf', HF, S.k.hf),
@@ -1612,53 +1686,64 @@ function setupUI() {
     k: { door: ['Cupboards', () => F.col() + F.kstyle()], island: ['Island', () => F.col2()], worktop: ['Worktop', () => F.top()], splash: ['Behind the worktop', () => F.spl()], handle: ['Handles and taps', () => F.khd()],
          sink: ['Sink', () => chips('Sink', 'sink', L.sink, S.k.sink)], hob: ['Hob', () => isl() ? chips('Hob', 'hob', L.hob, S.k.hob) : hint('Your hob sits on the worktop.')], hood: ['Extractor', () => chips('Extractor', 'ext', L.ext, S.k.ext)],
          pend: ['Pendant lights', () => chips('Pendant lights', 'pend', L.yn, S.k.pend) + sws('Finish', 'hf', HF, S.k.hf)], stools: ['Bar stools', () => chips('Bar stools', 'stools', L.yn, S.k.stools)], shelf: ['Above the worktop', () => chips('Above the worktop', 'wall', L.wall, S.k.wall) + chips('LED lights', 'led', L.onoff, S.k.led)], oven: ['Tall units', () => chips('Tall units', 'tall', L.tall, S.k.tall)] },
-    w: { door: ['Doors', () => F.col() + F.wstyle()], handle: ['Handles', () => F.whd()], shelf: ['Open shelves', () => chips('Open shelves', 'shelf', L.shelf, S.w.shelf) + chips('LED lighting', 'led', L.onoff, S.w.led)], inside: ['Inside', () => hint('Plan what goes in each section.') + '<button type="button" class="d3-pbtn" data-tab="4">Plan the inside</button>'], bench: ['Room', () => F.floor() + F.wall()] },
+    w: { door: ['Doors', () => F.col() + F.wstyle()], handle: ['Handles', () => F.whd()], shelf: ['Open shelves', () => chips('Open shelves', 'shelf', L.shelf, S.w.shelf) + chips('LED lighting', 'led', L.onoff, S.w.led)], inside: ['Inside', () => hint('Plan what goes in each section.') + '<button type="button" class="d3-pbtn" data-tab="3">Plan the inside</button>'], bench: ['Room', () => F.floor() + F.wall()] },
     m: { panel: ['Centre panel', () => chips('Centre panel', 'fin', L.mfin, S.m.fin) + (S.m.fin === 'paint' ? F.col() : '')], side: ['Either side of the TV', () => chips('Either side of the TV', 'side', L.side, S.m.side)], base: ['Below the TV', () => chips('Below the TV', 'base', L.base, S.m.base) + F.col()],
          tv: ['TV', pre => rng('TV size', 'tv', 43, 85, 1, S.m.tv, 'inch', pre) + chips('Fire', 'fire', L.fire, S.m.fire)], fire: ['Fire', () => chips('Fire', 'fire', L.fire, S.m.fire)], decor: ['Room', () => F.floor() + F.wall()] },
     b: { door: ['Wardrobe doors', () => F.col() + F.bstyle()], handle: ['Handles', () => F.whd()], head: ['Headboard', () => chips('Headboard', 'head', L.head, S.b.head) + F.col()], bed: ['Bed', () => chips('Bed size', 'bed', L.bed, S.b.bed) + chips('Headboard', 'head', L.head, S.b.head)],
          bside: ['Bedside units', () => chips('Bedside units', 'bside', L.bside, S.b.bside)], bridge: ['Over the bed', () => chips('Bridge units over the bed', 'bridge', L.yn, S.b.bridge, () => S.b.wards === 'none') + chips('LED lighting', 'led', L.onoff, S.b.led)], dress: ['Dressing table', () => chips('Dressing table', 'dress', L.yn, S.b.dress)], inside: ['Wardrobes', () => chips('Wardrobes', 'wards', L.bwards, S.b.wards)] }
   };
   const COMMON = { floor: ['Floor', () => F.floor()], wall: ['Walls', pre => F.wall() + F.ceil(pre)], window: ['Window', () => F.win()], plant: ['Room', () => F.floor() + F.wall()] };
+  let cg = {};
+  const colGroup = k => !COL[k] || !COL[k][3] ? 'pop' : COL[k][2] ? 'wood' : 'plain';
+  /* popular colours, then the real boards behind two more tabs, so nobody faces forty dots at once */
+  const colField = (lab, k, cur, extra) => {
+    const g = cg[k] || (cur === 'same' ? 'pop' : colGroup(cur)), all = COLS(), m = {}; for (const c in all) if (colGroup(c) === g) m[c] = all[c];
+    const nm = cur === 'same' ? 'Same as cupboards' : COL[cur][0] + (COL[cur][3] ? ' (Egger ' + COL[cur][3] + ')' : '');
+    let h = sws(lab, k, m, cur, g === 'pop' ? extra : null).replace(/<output>[^<]*<\/output>/, '<output>' + nm + '</output>');
+    const tb = '<div class="d3-cg" role="group" aria-label="Colour range">' + [['pop', 'Popular'], ['plain', 'Egger plain'], ['wood', 'Egger woodgrain']].map(x => '<button type="button" data-cg="' + x[0] + '" data-f="' + k + '" aria-pressed="' + (g === x[0]) + '">' + x[1] + '</button>').join('') + '</div>';
+    return h.replace('<div class="dz-sw"', tb + '<div class="dz-sw"');
+  };
+  const boards = () => hint((cg.col || colGroup(S[S.t].col)) === 'pop' ? 'A guide to the look. The surveyor brings real swatches, so you can see them in your own light.' : 'Real Egger boards, shown as closely as a screen allows. The surveyor brings swatches to your visit.');
+  const looks = () => { const o = S[S.t]; return '<div class="d3-lk" role="group" aria-label="Pick a look">' + PRESETS[S.t].map((p, i) => { const on = Object.keys(p[2]).every(k => JSON.stringify(o[k]) === JSON.stringify(p[2][k])); return '<button type="button" data-preset="' + i + '" aria-pressed="' + on + '"><img src="' + LOOKS + S.t + i + '.webp" alt="" width="240" height="180" loading="lazy" onerror="this.remove()"><span>' + p[0] + '</span></button>'; }).join('') + '</div>'; };
   function panel() {
-    const t = S.t, o = S[t], i = S.tab; let h = '';
-    if (TABS[t][i] === 'Room') h = F.floor() + F.wall() + F.ceil() + F.win() + hint('Floor and walls are just to set the scene. They are not part of the quote.');
+    const t = S.t, o = S[t], n = TABS[t][S.tab]; let h = '';
+    if (n === 'Look') h = looks() + hint('Pick the one you like most. You can change every part of it next.');
+    else if (n === 'Room') h = F.floor() + F.wall() + F.ceil() + F.win() + hint('Floor and walls are just to set the scene. They are not part of the quote.');
     else if (t === 'k') {
-      if (i === 0) h = chips('Layout', 'lay', L.lay, o.lay) + chips('Island', 'isl', L.isl, o.lay === 'galley' ? 'none' : o.isl, v => o.lay === 'galley' && v !== 'none')
+      if (n === 'Layout') h = chips('Layout', 'lay', L.lay, o.lay) + chips('Island', 'isl', L.isl, o.lay === 'galley' ? 'none' : o.isl, v => o.lay === 'galley' && v !== 'none')
         + rng(o.lay === 'galley' ? 'Length of each run' : 'Main wall', 'A', 200, 600, 10, o.A, 'cm') + (o.lay === 'L' || o.lay === 'U' ? rng('Side wall', 'B', 180, 450, 10, o.B, 'cm') : '')
         + hint('Rough sizes are fine. Our surveyor measures everything at your free design visit.');
-      if (i === 1) h = F.kstyle() + chips('Finish', 'fin', L.fin, o.fin, v => v === 'gloss' && (o.style === 'shaker' || o.style === 'inframe')) + chips('Tall units', 'tall', L.tall, o.tall) + chips('Above the worktop', 'wall', L.wall, o.wall);
-      if (i === 2) h = F.col() + (isl() ? F.col2() : '') + hint('A guide to the look. The surveyor brings real door samples and swatches to your visit.');
-      if (i === 3) h = F.top() + F.spl();
-      if (i === 4) h = F.khd();
-      if (i === 5) { const il = isl(); h = chips('Sink', 'sink', L.sink, o.sink) + (il ? chips('Hob', 'hob', L.hob, o.hob) : '') + ((!il || o.hob === 'run') ? chips('Extractor', 'ext', L.ext, o.ext) : '') + (il ? chips('Pendant lights', 'pend', L.yn, o.pend) + chips('Bar stools', 'stools', L.yn, o.stools) : '') + chips('LED lights under cupboards', 'led', L.onoff, o.led); }
+      if (n === 'Doors') h = F.kstyle() + F.col() + (isl() ? F.col2() : '') + chips('Finish', 'fin', L.fin, o.fin, v => v === 'gloss' && (o.style === 'shaker' || o.style === 'inframe')) + boards();
+      if (n === 'Worktop') h = F.top() + F.spl();
+      if (n === 'Details') { const il = isl(); h = F.khd() + chips('Tall units', 'tall', L.tall, o.tall) + chips('Above the worktop', 'wall', L.wall, o.wall) + chips('Sink', 'sink', L.sink, o.sink) + (il ? chips('Hob', 'hob', L.hob, o.hob) : '') + ((!il || o.hob === 'run') ? chips('Extractor', 'ext', L.ext, o.ext) : '') + (il ? chips('Pendant lights', 'pend', L.yn, o.pend) + chips('Bar stools', 'stools', L.yn, o.stools) : '') + chips('LED lights under cupboards', 'led', L.onoff, o.led); }
     } else if (t === 'w') {
-      if (i === 0) h = rng('Width', 'W', 100, 450, 5, o.W, 'cm') + rng('Height', 'H', 200, 300, 5, o.H, 'cm') + hint('Not sure of the sizes? A rough guess is fine. Our surveyor measures everything at the visit.');
-      if (i === 1) h = chips('How the doors open', 'open', L.open, o.open) + F.wstyle() + chips('Open shelves', 'shelf', L.shelf, o.shelf);
-      if (i === 2) h = F.col() + hint('A guide to the look. At your visit the surveyor brings real swatches so you can see the colours in your own light.');
-      if (i === 3) h = F.whd();
-      if (i === 4) { const nb = wbays(o); h = hint('The doors are open so you can plan the inside. Choose what goes in each section, left to right.'); for (let b = 0; b < nb; b++) h += chips('Section ' + (b + 1), 'bay' + b, L.bay, o.bays[b % o.bays.length]); h += chips('LED lighting', 'led', L.onoff, o.led); }
+      if (n === 'Size') h = rng('Width', 'W', 100, 450, 5, o.W, 'cm') + rng('Height', 'H', 200, 300, 5, o.H, 'cm') + hint('Not sure of the sizes? A rough guess is fine. Our surveyor measures everything at the visit.');
+      if (n === 'Doors') h = chips('How the doors open', 'open', L.open, o.open) + F.wstyle() + F.col() + F.whd() + chips('Open shelves', 'shelf', L.shelf, o.shelf) + boards();
+      if (n === 'Inside') { const nb = wbays(o); h = hint('The doors are open so you can plan the inside. Choose what goes in each section, left to right.'); for (let b = 0; b < nb; b++) h += chips('Section ' + (b + 1), 'bay' + b, L.bay, o.bays[b % o.bays.length]); h += chips('LED lighting', 'led', L.onoff, o.led); }
     } else if (t === 'm') {
-      if (i === 0) h = rng('Width', 'W', 180, 450, 5, o.W, 'cm') + rng('Height', 'H', 200, 300, 5, o.H, 'cm') + hint('Most media walls run the full width of the wall. A rough guess is fine for now.');
-      if (i === 1) h = rng('TV size', 'tv', 43, 85, 1, o.tv, 'inch') + chips('Fire', 'fire', L.fire, o.fire) + hint('We build the wall around your TV and our fitters hang it for you.');
-      if (i === 2) h = chips('Either side of the TV', 'side', L.side, o.side) + chips('Below the TV', 'base', L.base, o.base);
-      if (i === 3) h = chips('Centre panel', 'fin', L.mfin, o.fin) + F.col() + chips('LED lighting', 'led', L.onoff, o.led);
+      if (n === 'Size') h = rng('Width', 'W', 180, 450, 5, o.W, 'cm') + rng('Height', 'H', 200, 300, 5, o.H, 'cm') + hint('Most media walls run the full width of the wall. A rough guess is fine for now.');
+      if (n === 'TV & fire') h = rng('TV size', 'tv', 43, 85, 1, o.tv, 'inch') + chips('Fire', 'fire', L.fire, o.fire) + hint('We build the wall around your TV and our fitters hang it for you.');
+      if (n === 'Layout') h = chips('Either side of the TV', 'side', L.side, o.side) + chips('Below the TV', 'base', L.base, o.base);
+      if (n === 'Finish') h = chips('Centre panel', 'fin', L.mfin, o.fin) + F.col() + chips('LED lighting', 'led', L.onoff, o.led) + boards();
     } else {
-      if (i === 0) h = rng('Width of the wall', 'W', 300, 550, 10, o.W, 'cm') + chips('Bed size', 'bed', L.bed, o.bed) + hint('Measure the wall behind the bed. A rough guess is fine, our surveyor measures everything.');
-      if (i === 1) h = chips('Headboard', 'head', L.head, o.head) + chips('Bedside units', 'bside', L.bside, o.bside);
-      if (i === 2) h = chips('Wardrobes', 'wards', L.bwards, o.wards) + chips('Bridge units over the bed', 'bridge', L.yn, o.wards === 'none' ? 'no' : o.bridge, () => o.wards === 'none') + chips('Dressing table', 'dress', L.yn, o.dress) + chips('LED lighting', 'led', L.onoff, o.led);
-      if (i === 3) h = F.bstyle() + F.col() + F.whd();
+      if (n === 'Size') h = rng('Width of the wall', 'W', 300, 550, 10, o.W, 'cm') + chips('Bed size', 'bed', L.bed, o.bed) + hint('Measure the wall behind the bed. A rough guess is fine, our surveyor measures everything.');
+      if (n === 'Bed') h = chips('Headboard', 'head', L.head, o.head) + chips('Bedside units', 'bside', L.bside, o.bside);
+      if (n === 'Storage') h = chips('Wardrobes', 'wards', L.bwards, o.wards) + chips('Bridge units over the bed', 'bridge', L.yn, o.wards === 'none' ? 'no' : o.bridge, () => o.wards === 'none') + chips('Dressing table', 'dress', L.yn, o.dress) + chips('LED lighting', 'led', L.onoff, o.led);
+      if (n === 'Doors') h = F.bstyle() + F.col() + F.whd() + boards();
     }
-    $('d3-pan').innerHTML = h;
+    const pn = $('d3-pan'); pn.innerHTML = h; more();
+    if (!pn.dataset.m) { pn.dataset.m = 1; pn.addEventListener('scroll', more, { passive: true }); addEventListener('resize', more); }
   }
+  function more() { const p = $('d3-pan'); p.classList.toggle('d3-mv', p.scrollTop + p.clientHeight < p.scrollHeight - 8); }
   function nav() {
     let el = $('d3-nav'); if (!el) { el = document.createElement('div'); el.id = 'd3-nav'; el.className = 'd3-nav'; $('d3-pan').after(el); }
     const T = TABS[S.t], i = S.tab, last = i === T.length - 1;
-    el.innerHTML = '<div class="d3-prog" aria-hidden="true"><i style="width:' + Math.round((i + 1) / T.length * 100) + '%"></i></div><div class="d3-navr"><span>Step ' + (i + 1) + ' of ' + T.length + '</span><div>'
+    el.innerHTML = '<div class="d3-prog" aria-hidden="true"><i style="width:' + Math.round((i + 1) / T.length * 100) + '%"></i></div><div class="d3-navr"><span>Step ' + (i + 1) + ' of ' + T.length + '</span><button type="button" class="d3-again" id="d3-rs">Start again</button><div>'
       + (i ? '<button type="button" class="d3-nb" data-step="-1">Back</button>' : '')
       + (last ? '<button type="button" class="d3-nn d3-fin" data-step="fin">See it finished</button>' : '<button type="button" class="d3-nn" data-step="1">Next: ' + T[i + 1] + '</button>') + '</div></div>';
   }
   function tabs() { let h = ''; TABS[S.t].forEach((t, i) => { h += '<button type="button" role="tab" data-tab="' + i + '" aria-selected="' + (S.tab === i) + '"' + (i < S.tab ? ' class="d3-done"' : '') + '><b>' + (i + 1) + '</b>' + t + '</button>'; }); nav(); const tb = $('d3-tabs'); tb.innerHTML = h; const fit = () => tb.classList.toggle('d3-more', tb.scrollWidth > tb.clientWidth + 2 && tb.scrollLeft + tb.clientWidth < tb.scrollWidth - 4); fit(); if (!tb.dataset.f) { tb.dataset.f = 1; tb.addEventListener('scroll', fit, { passive: true }); addEventListener('resize', fit); } }
-  function insp() { const el = $('d3-insp'); if (!el) return; let h = '<span>Inspire me</span><div>'; PRESETS[S.t].forEach((p, i) => { h += '<button type="button" data-preset="' + i + '"><i style="background:' + p[1] + '"></i>' + p[0] + '</button>'; }); el.innerHTML = h + '</div>'; const d = el.lastChild, fit = () => d.classList.toggle('d3-more', d.scrollLeft + d.clientWidth < d.scrollWidth - 4); fit(); d.addEventListener('scroll', fit, { passive: true }); }
+  function insp() { const el = $('d3-insp'); if (!el) return; el.hidden = true; return; let h = '<span>Inspire me</span><div>'; PRESETS[S.t].forEach((p, i) => { h += '<button type="button" data-preset="' + i + '"><i style="background:' + p[1] + '"></i>' + p[0] + '</button>'; }); el.innerHTML = h + '</div>'; const d = el.lastChild, fit = () => d.classList.toggle('d3-more', d.scrollLeft + d.clientWidth < d.scrollWidth - 4); fit(); d.addEventListener('scroll', fit, { passive: true }); }
   function popRender() {
     const el = $('d3-pop'); if (!el) return;
     if (!popPart) { el.hidden = true; return; }
@@ -1666,7 +1751,7 @@ function setupUI() {
     if (popPart === 'custom' && custom) { title = custom[0]; body = custom[1]; }
     else if (popPart === 'share') {
       const u = api.link(), wa = 'https://wa.me/?text=' + encodeURIComponent('Have a look at the ' + NAME[S.t] + ' I designed on the ABJ Kitchens & Bedrooms website: ' + u);
-      title = 'Share your design'; body = '<p class="dz-hint">Send this link and they will see exactly what you designed, in 3D.</p><a class="d3-pbtn" data-share="wa" target="_blank" rel="noopener" href="' + E(wa) + '">Send on WhatsApp</a><button type="button" class="d3-pbtn d3-pbtn2" data-share="copy">Copy link</button>';
+      title = 'Share your design'; body = '<p class="dz-hint">The link opens exactly what you designed, in 3D. Send it to yourself to keep it, or to someone at home.</p><a class="d3-pbtn" data-share="wa" target="_blank" rel="noopener" href="' + E(wa) + '">WhatsApp it</a><button type="button" class="d3-pbtn d3-pbtn2" data-share="copy">Copy link</button>';
     } else {
       const d = (POP[S.t] && POP[S.t][popPart]) || COMMON[popPart]; if (!d) { popPart = null; el.hidden = true; return; }
       title = d[0]; body = d[1]('d3p-');
@@ -1689,26 +1774,26 @@ function setupUI() {
     if (S.t === 'k') {
       const o = S.k, il = isl();
       return lc(L.lay[o.lay]).replace(/^./, c => c.toUpperCase()) + ' kitchen' + (il ? (o.isl === 'waterfall' ? ' with a waterfall island' : ' with an island') : '') + ', about ' + o.A + ' cm' + (o.lay === 'L' || o.lay === 'U' ? ' by ' + o.B + ' cm' : '')
-        + '. ' + L.kstyle[o.style] + ' doors in ' + lc(COL[o.col][0]) + (o.fin === 'gloss' && (o.style === 'handleless' || o.style === 'flat') ? ' gloss' : '') + (il && o.col2 !== 'same' ? ', island in ' + lc(COL[o.col2][0]) : '')
+        + '. ' + L.kstyle[o.style] + ' doors in ' + cn(o.col) + (o.fin === 'gloss' && (o.style === 'handleless' || o.style === 'flat') ? ' gloss' : '') + (il && o.col2 !== 'same' ? ', island in ' + cn(o.col2) : '')
         + '. ' + TOP[o.top][0] + ' worktop, ' + lc(L.spl[o.spl]) + '. ' + (o.style === 'handleless' ? HF[o.hf][0] + ' rail' : HF[o.hf][0] + ' ' + lc(L.khd[o.hd]) + ' handles')
         + '. Tall units: ' + lc(L.tall[o.tall]) + '. Above the worktop: ' + lc(L.wall[o.wall]) + '. ' + L.sink[o.sink] + ' sink' + (il ? ', hob ' + lc(L.hob[o.hob]) : '') + ((!il || o.hob === 'run') ? ', ' + lc(L.ext[o.ext]) : '')
         + (il ? (o.pend === 'yes' ? ', pendant lights' : '') + (o.stools === 'yes' ? ', bar stools' : '') : '') + ', LED under cupboards ' + o.led + '.' + room;
     }
     if (S.t === 'w') {
       const o = S.w, nb = wbays(o), ins = []; for (let b = 0; b < nb; b++) ins.push(lc(L.bay[o.bays[b % o.bays.length]]));
-      return 'Fitted wardrobe, ' + o.W + ' cm wide by ' + o.H + ' cm high, ' + lc(L.open[o.open]) + ' ' + lc(L.wstyle[o.style]) + ' doors in ' + lc(COL[o.col][0])
+      return 'Fitted wardrobe, ' + o.W + ' cm wide by ' + o.H + ' cm high, ' + lc(L.open[o.open]) + ' ' + lc(L.wstyle[o.style]) + ' doors in ' + cn(o.col)
         + (o.open === 'hinged' && o.style !== 'handleless' && o.hd !== 'none' ? ', ' + lc(HF[o.hf][0]) + ' ' + lc(L.whd[o.hd]) + ' handles' : '') + (o.shelf === 'none' ? '' : ', open shelves on the ' + o.shelf)
         + '. Inside, left to right: ' + ins.join(', ') + '. LED lighting ' + o.led + '.' + room;
     }
     if (S.t === 'm') {
       const m = S.m;
       return 'Media wall, ' + m.W + ' cm wide by ' + m.H + ' cm high, for a ' + m.tv + ' inch TV, ' + (m.fire === 'yes' ? 'with an electric fire' : 'no fire') + ', ' + lc(L.side[m.side]) + ' at the sides, '
-        + (m.base === 'none' ? 'no unit below' : lc(L.base[m.base])) + ', ' + lc(L.mfin[m.fin]) + ' centre panel' + (m.fin === 'paint' ? ' in ' + lc(COL[m.col][0]) : ', cupboards in ' + lc(COL[m.col][0])) + ', LED lighting ' + m.led + '.' + room;
+        + (m.base === 'none' ? 'no unit below' : lc(L.base[m.base])) + ', ' + lc(L.mfin[m.fin]) + ' centre panel' + (m.fin === 'paint' ? ' in ' + cn(m.col) : ', cupboards in ' + cn(m.col)) + ', LED lighting ' + m.led + '.' + room;
     }
     const b = S.b;
     return 'Fitted bedroom on a ' + b.W + ' cm wall: ' + lc(L.bed[b.bed]) + ' bed' + (b.head === 'none' ? '' : ' with a ' + lc(L.head[b.head]) + ' headboard') + ', '
       + (b.wards === 'none' ? 'no wardrobes' : 'wardrobes ' + (b.wards === 'both' ? 'either side of the bed' : 'on one side')) + (b.wards !== 'none' && b.bridge === 'yes' ? ' with bridge units over the bed' : '')
-      + ', ' + (b.bside === 'none' ? 'no bedside units' : lc(L.bside[b.bside]) + ' bedside units') + (b.dress === 'yes' ? ', dressing table' : '') + '. ' + L.bstyle[b.style] + ' doors in ' + lc(COL[b.col][0])
+      + ', ' + (b.bside === 'none' ? 'no bedside units' : lc(L.bside[b.bside]) + ' bedside units') + (b.dress === 'yes' ? ', dressing table' : '') + '. ' + L.bstyle[b.style] + ' doors in ' + cn(b.col)
       + (b.style !== 'handleless' && b.hd !== 'none' ? ', ' + lc(HF[b.hf][0]) + ' ' + lc(L.whd[b.hd]) + ' handles' : '') + ', LED lighting ' + b.led + '.' + room;
   }
   function text(say) {
@@ -1733,38 +1818,41 @@ function setupUI() {
     if (b.dataset.t) { if (b.dataset.t === S.t) return; S.t = b.dataset.t; S.tab = 0; api.all(1); api.onType(); ev('type'); return; }
     if (b.dataset.step) {
       if (b.dataset.step === 'fin') { popPart = null; popRender(); api.onFinish(); return; }
-      const prev = S.tab; S.tab = Math.max(0, Math.min(TABS[S.t].length - 1, S.tab + (+b.dataset.step))); tabs(); panel(); api.onTab(prev);
+      const prev = S.tab; cg = {}; S.tab = Math.max(0, Math.min(TABS[S.t].length - 1, S.tab + (+b.dataset.step))); tabs(); panel(); api.onTab(prev);
       const sel = $('d3-tabs').querySelector('[aria-selected="true"]'); sel && sel.scrollIntoView({ block: 'nearest', inline: 'center' }); $('d3-pan').scrollTop = 0; ev('step'); return;
     }
-    if (b.dataset.tab) { const prev = S.tab; S.tab = +b.dataset.tab; tabs(); panel(); api.onTab(prev); if (b.closest('#d3-pop')) { popPart = null; popRender(); } return; }
-    if (b.dataset.preset != null) { const p = PRESETS[S.t][+b.dataset.preset]; if (!p) return; Object.assign(S[S.t], copy(p[2])); Object.assign(S.room, p[3]); popPart = null; api.all(1); api.onChange('preset'); ev('inspire'); return; }
-    if (b.id === 'd3-rs') { const t = S.t; S = copy(DEF); S.t = t; try { localStorage.removeItem('abj_d3'); } catch (er) {} api.all(1); api.onReset(); ev('reset'); return; }
+    if (b.dataset.cg) { const cf = b.dataset.f; cg[cf] = b.dataset.cg; const pop = b.closest('#d3-pop'); panel(); popRender(); const f = (pop ? $('d3-popb') : $('d3-pan')).querySelector('[data-f="' + cf + '"][data-cg="' + cg[cf] + '"]'); f && f.focus({ preventScroll: true }); return; }
+    if (b.dataset.tab) { cg = {}; const prev = S.tab; S.tab = +b.dataset.tab; tabs(); panel(); api.onTab(prev); if (b.closest('#d3-pop')) { popPart = null; popRender(); } return; }
+    if (b.dataset.preset != null) { const p = PRESETS[S.t][+b.dataset.preset]; if (!p) return; Object.assign(S[S.t], copy(p[2])); Object.assign(S.room, p[3]); popPart = null; cg = {}; TOUCH = 1; api.all(1); api.onChange('preset'); ev('inspire'); const fp = $('d3-pan').querySelector('[data-preset="' + b.dataset.preset + '"]'); fp && fp.focus({ preventScroll: true }); return; }
+    if (b.id === 'd3-rs') { const t = S.t; S = copy(DEF); S.t = t; S.tab = 0; cg = {}; TOUCH = 0; try { localStorage.removeItem('abj_d3'); } catch (er) {} api.all(1); api.onReset(); ev('reset'); return; }
     const k = b.dataset.k; if (!k || b.disabled) return; const o = own(k);
     if (k.indexOf('bay') === 0) { const nb = wbays(S.w), a = []; for (let i = 0; i < Math.max(nb, S.w.bays.length); i++) a.push(S.w.bays[i % S.w.bays.length]); a[+k.slice(3)] = b.dataset.v; S.w.bays = a.slice(0, 6); }
     else o[k] = b.dataset.v;
     if (S.t === 'k' && k === 'style' && (b.dataset.v === 'shaker' || b.dataset.v === 'inframe')) S.k.fin = 'matt';
     if (S.t === 'b' && k === 'wards' && b.dataset.v === 'none') S.b.bridge = 'no';
-    after(k, b); api.onChange(k); ev('change');
+    TOUCH = 1; after(k, b); api.onChange(k); ev('change');
   });
   r.addEventListener('input', e => {
     const x = e.target; if (x.type !== 'range' || !x.dataset.k) return; const k = x.dataset.k; own(k)[k] = +x.value;
     const out = $(x.id + 'o'); if (out) out.textContent = x.value + ' ' + x.dataset.u; text();
     if (x.closest('#d3-pop')) { const p = $('d3-' + k), po = $('d3-' + k + 'o'); if (p) { p.value = x.value; po.textContent = out.textContent; } }
     else { const p = $('d3p-' + k), po = $('d3p-' + k + 'o'); if (p) { p.value = x.value; po.textContent = out.textContent; } }
-    api.onChange(k); ev('change');
+    TOUCH = 1; api.onChange(k); ev('change');
   });
   r.addEventListener('keydown', e => {
     if (e.key === 'Escape' && popPart) { popPart = null; popRender(); return; }
     if (!e.target.closest('#d3-tabs') || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return; const n = TABS[S.t].length, prev = S.tab; S.tab = (S.tab + (e.key === 'ArrowRight' ? 1 : n - 1)) % n; tabs(); panel(); api.onTab(prev); $('d3-tabs').querySelector('[aria-selected="true"]').focus();
   });
-  $('d3-book').addEventListener('click', () => { try { sessionStorage.setItem('abj_design', summary() + ' Website guide price shown: ' + price().text + '. Open my 3D design: ' + api.link()); } catch (e) {} ev('book'); });
-  $('d3-wa').addEventListener('click', e => { e.currentTarget.href = 'https://wa.me/447479219421?text=' + encodeURIComponent('Hi ABJ, I designed this on your website: ' + summary() + ' Open my 3D design: ' + api.link()); ev('whatsapp'); });
+  $('d3-book').addEventListener('click', e => { if (api.send && api.send()) { e.preventDefault(); return; } try { sessionStorage.setItem('abj_design', summary() + ' Website guide price shown: ' + price().text + '. Open my 3D design: ' + api.link()); } catch (e) {} ev('book'); });
+  $('d3-wa').addEventListener('click', e => { e.currentTarget.href = 'https://wa.me/?text=' + encodeURIComponent('My ' + NAME[S.t] + ' design from ABJ Kitchens & Bedrooms. Tap to open it in 3D: ' + api.link()); ev('whatsapp_me'); });
   r.addEventListener('pointerdown', e => { if (popPart && !e.target.closest('#d3-pop') && !e.target.closest('#d3-cv') && !e.target.closest('#d3-share')) { popPart = null; popRender(); } });
   return api;
 }
 }
 const sent = {};
 function ev(a) {
+  /* GA4 has no 'action' dimension, so each stage also gets its own event name: designer_start / _finish / _send_open / _sent / _whatsapp_me / _back */
+  try { const nm = { change: 'start', inspire: 'start', finish: 'finish', send_open: 'send_open', sent: 'sent', whatsapp_me: 'whatsapp_me', back_carry: 'back', back_open: 'back' }[a]; if (nm && !(EVD[nm + S.t]) && window.gtag) { EVD[nm + S.t] = 1; window.gtag('event', 'designer_' + nm, { room: NAME[S.t], page_path: location.pathname }); } } catch (e) {}
   if (a === 'change' || a === 'rotate' || a === 'tap') { if (sent[a]) return; sent[a] = 1; }
   try { const t = document.querySelector('#d3 .dz-seg [aria-pressed="true"]'); window.gtag && gtag('event', 'room_designer_3d', { action: a, type: t ? t.textContent.toLowerCase() : '' }); } catch (e) {}
 }
