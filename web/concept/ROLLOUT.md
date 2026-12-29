@@ -3440,3 +3440,10 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
   - /offers (Ish: "Take November's down for now"): promo/offers_between.js, tag offers-between-20261228, description, sharing title and X card
     updated. When January is picked: old card layout is in the backup and in /offers-dev-o8f2; wording in the January plan doc.
   - Checker: a page over 5 s is timed again (tag retime-20261228).
+
+## 29 Dec 2026 - 3D designer v4 + kitchens colour card (TEST ONLY, live untouched)
+- Ish: "please action all 6 items". Designer DEV 405333603 (/design-your-room-dev-d4z8, rebuilt from live code) and kitchens DEV 352648603 (/bespoke-kitchens-dev-k7q2, rebuilt from live code, card straight after #kc-styles).
+- Script: web-shared @ca27cb5 web/designer3d/designer3d.js (source web/concept/designer3d/designer3d.js); looks/ and play/ pictures @3ad0bbb; card script d3play.js @7d3e5b1. Markup designer3d.v4.html, card generator d3play.py, Tilda helpers d3v4_put.js (d3Page, d3Card).
+- What: send form in the designer (web3forms, same key/fields as the quick form, heard_from "Website 3D designer"), looks first, 6 steps for a kitchen, 28 Egger boards (keys = codes, never rename), welcome back / WhatsApp to myself, snow hidden on the designer, GA4 events designer_start/_finish/_send_open/_sent/_whatsapp_me/_back.
+- The DEV pages carry the real form key: a form sent there is a real enquiry.
+- Before live: Ish/Laila confirm the Egger list; swap /design-your-room-dev-d4z8 links back to /design-your-room (only on the kitchens DEV copy; the generator output is already right); cards for the other 8 service pages need their own wording and pictures; add the new pins and the card checks to the site scanner.
