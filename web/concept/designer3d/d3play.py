@@ -1,7 +1,7 @@
 """Designer card for the service pages with colour dots (29 Dec 2026). python3 d3play.py -> out/d3play-<key>.html
    Pictures: branch web-shared, web/designer3d/play/<file>-<col>.webp and -m.webp (made with the designer itself: /design-your-room?d3hq=1#room=..&look=..&col=..)."""
 import os
-SHA = '3ad0bbb'
+SHA = '7d3e5b1'
 CDN = f'https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@{SHA}/web/designer3d/'
 CSS = """<style id="d3p-css">
 #kc .d3c.d3p{padding:clamp(36px,3.6vw,60px) 0}
@@ -23,11 +23,11 @@ CSS = """<style id="d3p-css">
 #kc .d3p .d3c-g{grid-template-columns:1fr;gap:16px}
 #kc .d3p .d3c-im{margin:0 calc(-1*var(--pad));border-radius:0;box-shadow:none}
 #kc .d3p .d3c-im img{aspect-ratio:4/3}
-#kc .d3p h2{font-size:30px;margin:8px 0}
+#kc .d3p h2{font-size:30px;margin:8px 0;text-wrap:balance}
 #kc .d3p .d3c-l{font-size:15px;line-height:1.55}
-#kc .d3p-dots{gap:9px;margin-top:14px;flex-wrap:nowrap}
+#kc .d3p-dots{gap:8px 10px;margin-top:14px}
 #kc .d3p-dots button{width:40px;height:40px;flex:none}
-#kc .d3p-dots output{min-width:0;font-size:14px;line-height:1.2}
+#kc .d3p-dots output{flex:1 0 100%;font-size:14px;line-height:1.2}
 #kc .d3p .d3c-a{margin-top:18px}
 }
 @media(prefers-reduced-motion:reduce){#kc .d3p .d3c-im .d3p-old{transition:none}}
