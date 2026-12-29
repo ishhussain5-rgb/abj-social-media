@@ -8,7 +8,7 @@
     const small = matchMedia('(max-width:760px)').matches, url = b => b.dataset.src + (small ? '-m' : '') + '.webp', links = [...s.querySelectorAll('a[href*="/design-your-room"]')];
     const base = new Map(links.map(a => [a, a.getAttribute('href')])), label = go.innerHTML; let mine = false, cur = 0;
     try { const o = JSON.parse(localStorage.getItem('abj_d3') || 'null'); mine = !!(o && o.mine && { k: 'kitchen', b: 'bedroom', w: 'wardrobe', m: 'mediawall' }[o.t] === room); } catch (e) {}
-    if (mine) { go.textContent = 'Carry on with my ' + s.dataset.name; go.setAttribute('href', base.get(go).replace(/#.*/, '#room=' + room + '&mine=1')); }
+    if (mine) { go.innerHTML = '<span class="dk">Carry on with my ' + s.dataset.name + '</span><span class="mb">Carry on</span>'; go.setAttribute('href', base.get(go).replace(/#.*/, '#room=' + room + '&mine=1')); }
     let ready = false; const pre = () => { if (ready) return; ready = true; dots.forEach(b => { new Image().src = url(b); }); };
     dots.forEach((b, i) => { b.addEventListener('pointerenter', pre, { passive: true }); b.addEventListener('focus', pre);
       b.addEventListener('click', () => {
