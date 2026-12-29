@@ -5,6 +5,7 @@ SHA = '7d3e5b1'
 CDN = f'https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@{SHA}/web/designer3d/'
 CSS = """<style id="d3p-css">
 #kc .d3c.d3p{padding:clamp(36px,3.6vw,60px) 0}
+#kc .d3p~.proj{background:none}
 #kc .d3p .d3c-g{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,4vw,76px)}
 #kc .d3p .d3c-im img{aspect-ratio:3/2;display:block}
 #kc .d3p .d3c-im .d3p-old{position:absolute;inset:0;height:100%;opacity:1;transition:opacity .36s ease}
