@@ -148,7 +148,7 @@ P['libraries']=dict(room='Home library',label='Home libraries',crumb='Home libra
   ('desk-nook','Oak shelves over a small built-in desk beside a window','The window study','Shelves above, a desk below and daylight from the side.'),
   ('alcove-books','Grey box shelving on oak slats above a bench with drawers','Bench and boxes','Square compartments up high, a bench for sitting and drawers under it.'),
   ('bookshelf-oak','Three thick oak shelves holding colourful books and photo frames','Oak, thick and simple','Deep oak shelves with no visible brackets.'),
-  ('slat-shelves','Dark floating shelves on a slatted wall holding a row of colourful paperbacks','The feature strip','A slim panel of slats and shelves for favourites only.')],
+  ('lit-shelf','Lit oak shelf full of books beneath a breakfast bar with yellow stools','The leftover space','Cookbooks and comics under a breakfast bar, lit from inside.')],
  cta='Show us your books and your wall',
  mk='Measured in books',mh='Every shelf the right height',mp='Give each kind of book its own shelf height and you can fit an extra row or two on the same wall.',
  svg=d_lib,dl=[('Paperbacks','Just under 20 cm tall. A 23 cm gap leaves room for a finger.'),('Hardbacks','Usually around 24 cm, so we allow 28.'),('Art books','Often over 30 cm and heavy: low down, on short shelves.'),('Depth','25 cm suits most books. Deeper shelves just collect clutter.')],mn='A guide only. Bring us your tallest book.',
