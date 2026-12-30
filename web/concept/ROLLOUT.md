@@ -3453,3 +3453,14 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
 - Designer v4.1 (&style= in links) web-shared @834ea6e: on DEV designer only. MUST go live before the sliding card does.
 - Cards on DEV: kitchen design 381329803, shaker 381697803, handleless 381698003, wardrobes 352674603, bedrooms 352674703, media walls 352685103 (all rebuilt from live code). Sliding 377674503 and walk-in 377674603 have no DEV page: previewed in the browser only.
 - To go live: d3Card(liveCode, out/d3play-<key>.html); add the paths to D3P in the scanner.
+
+## 30 Dec 2026 - 2027 brochure + home bars, libraries, playrooms and trade pages (TEST ONLY, live untouched)
+- Ish: "amazing brochure", then "home bars, libraries and playrooms", plus a separate trade page.
+- Brochure: 16 pages A4, Design canvas (private to Ish) + PDF. Source `web/concept/brochure2027/`. Not on the site yet: replacing the current main brochure needs his OK.
+- Pages: source `web/concept/rooms/gen.py` (copy, scale drawings, FAQs), builder `rooms/roomsgo.js` (takes the form key, finance wording and shared CSS from the live Shaker code), photos web-shared `web/rooms/`.
+  DEV ids: bars 516503503 /home-bars-peterborough-dev-b7r2, libraries 516504103 /home-libraries-peterborough-dev-l5k9, playrooms 516504303 /playrooms-peterborough-dev-p3m6, trade 516504603 /trade-dev-t8n4 (all noindex).
+- Live addresses planned: /home-bars-peterborough, /home-libraries-peterborough, /playrooms-peterborough, /trade. `gen.py live` switches the links between them.
+- Trade page: no finance paragraph (consumer credit), form asks "You are a" and sends "Trade: ...". No trade discount or terms are promised: ask Ish.
+- Photo rule: abj-b-slatted-shelves shows aftershave bottles, not drinks. Don't use it for bars.
+- Checked: 1440/1920/390/360, no sideways scroll, no broken or repeated photos, every link opens, forms with sending stubbed, sentences compared with all 300 live pages.
+- Before live: his OK, add to menu/footer, sitemap, scanner lists, thumbs and brochure strip wording.
