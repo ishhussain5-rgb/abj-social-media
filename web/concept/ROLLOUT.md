@@ -3489,3 +3489,6 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
 - NEW PAGES copied from older saved code need abjTfHdr as well.
 - Scanner: health_hbro_1230.js applied (tag health-hbro-20261230). No scan run.
 - Google Business Profile (Ish approved): seven prices removed; description says 100 miles and names home bars, libraries, playrooms and trade; products added without price: Bespoke Home Bars, Bespoke Home Libraries, Fitted Playroom Storage, Trade Kitchens & Fitted Furniture; services added under Cabinet maker: Home Bars, Playroom Storage, Trade Kitchens & Fitted Furniture; service "Built-In Wardrobe Internals & Upgrades" deleted (ABJ does not upgrade existing wardrobes). All were Pending with Google when last checked.
+- Guide articles (8) use web-shared out-live/post-chrome.html, so they needed their own copy: header button, menu row and footer links added @1ce7157. Site HEAD pin 02ed735 -> 1ce7157 (backup abj_home_bak 'sitehead-before-guidebrochure-20261230'), /abjfeeds 72969701 republished; 8/8 checked live on phone width.
+- Google at 12:07: six of the seven price edits cleared, Feature Walls and the four new products still Pending, description under review.
+- To raise with Ish: a Google post (29 Dec, separate scheduler) shows a grey shaker kitchen with waterfall island that looks like the do-not-use one.
