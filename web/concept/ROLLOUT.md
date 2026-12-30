@@ -3447,3 +3447,9 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
 - What: send form in the designer (web3forms, same key/fields as the quick form, heard_from "Website 3D designer"), looks first, 6 steps for a kitchen, 28 Egger boards (keys = codes, never rename), welcome back / WhatsApp to myself, snow hidden on the designer, GA4 events designer_start/_finish/_send_open/_sent/_whatsapp_me/_back.
 - The DEV pages carry the real form key: a form sent there is a real enquiry.
 - Before live: Ish/Laila confirm the Egger list; swap /design-your-room-dev-d4z8 links back to /design-your-room (only on the kitchens DEV copy; the generator output is already right); cards for the other 8 service pages need their own wording and pictures; add the new pins and the card checks to the site scanner.
+
+## 30 Dec 2026 - designer v4 LIVE; eight more colour cards on test
+- Ish approved (08:3x, question card): designer live 405423903, kitchens live 73297273 (backups tag d3v4live); "Yes, all 28" Egger boards.
+- Designer v4.1 (&style= in links) web-shared @834ea6e: on DEV designer only. MUST go live before the sliding card does.
+- Cards on DEV: kitchen design 381329803, shaker 381697803, handleless 381698003, wardrobes 352674603, bedrooms 352674703, media walls 352685103 (all rebuilt from live code). Sliding 377674503 and walk-in 377674603 have no DEV page: previewed in the browser only.
+- To go live: d3Card(liveCode, out/d3play-<key>.html); add the paths to D3P in the scanner.
