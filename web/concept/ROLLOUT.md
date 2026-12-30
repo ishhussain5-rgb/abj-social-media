@@ -3473,3 +3473,12 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
   NEW PAGES copied from an older saved code need abjTf1230 as well.
 - Town brochures (17) and the 3 collections are still the older design.
 - Scanner: health_rooms_1230.js (D3P for nine pages, navnew, oldbro, scale).
+- 11:10-11:25: site pass FINISHED, all 304 sitemap pages carry the menu row, footer links and new brochure address (490xxx run lost Chrome at ~135; restarted from run_1230_ids.json). Scanner updated (tag health-rooms-20261230). Sitemap resubmitted (Success) and indexing requested for the four new pages.
+- OPEN, needs Ish's yes: town pages without their own brochure offer the bedroom catalogue ("bedrooms" in the address). fix_1230b.js fixes it: done and checked on Dereham 491453703, 230 left (ids >= 491021303 in run_1230_ids.json, tag townbro-20261230). Republishes only those pages.
+
+## 30 Dec 2026 - Google audit (read-only apart from sitemap + indexing requests)
+- GSC 28 days: 198 clicks (216), 45.6K impressions (24.5K), pos 30.4 (22.8). Last 7 days 53 clicks (40). 306 indexed / 195 not. Town pages last 7 days: 7,020 impressions, 8 clicks.
+  "kitchens peterborough" 28 days: homepage 28.6; shaker, design, showroom, supply-only, cabinets, handleless, /bespoke-kitchens all 57-88. Slide starts ~10 Nov. Profile link: 996 impressions / 54 clicks (3,069 / 84).
+- Live Google check (signed in, near the showroom): kitchens peterborough = 3rd in the map pack, in the AI Overview, homepage on page one; fitted wardrobes = page one; media wall = first web result; kitchen showroom = no web result on page one.
+- GA4 2-29 Dec: 277 sessions (310), 26 key events (28): generate_lead 12, whatsapp_click 11, phone_call 3. /media-walls 36 landing sessions, 0 key events. Paid 28 sessions, 0. brochure_open 30 / 24 users. AI Assistant 15 sessions.
+- GBP Jul-Dec: 1,150 interactions (559 web, 413 directions, 128 calls, 50 chats). To fix: products at GBP100, "80 miles", no home bars/libraries/playrooms/trade; "women-owned" to confirm; service "Built-In Wardrobe Internals & Upgrades" to confirm.
