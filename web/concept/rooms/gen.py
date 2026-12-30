@@ -26,6 +26,7 @@ CSS='''<style id="abj-scd">/* scale drawing section, home bars / libraries / pla
 #kc .scd dl{margin:22px 0 0;display:grid;gap:0}#kc .scd dl div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;padding:11px 0;border-top:1px solid rgba(243,238,230,.18)}
 #kc .scd dt{color:#C9A96E;font-weight:500}#kc .scd dd{margin:0;color:rgba(243,238,230,.9)}
 #kc .scd .no{font-size:13px;opacity:.75;margin-top:16px}
+#kc .bk .t .qb p.qb-inc{max-width:none;margin:4px 0 -6px;font:400 13px/1.7 var(--sans);color:rgba(243,238,230,.78)}#kc .qb-inc span{display:inline-flex;align-items:center;gap:4px;margin:0 6px 4px 0;padding:1px 4px 1px 11px;border:1px solid rgba(201,169,110,.6);color:#F3EEE6}#kc .qb-inc button{border:0;background:none;color:#C9A96E;font-size:18px;line-height:1;padding:5px 7px;cursor:pointer}
 #kc #kc-book .qb-g.tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:900px){#kc .scd{padding:40px 0}#kc .scd .g{grid-template-columns:minmax(0,1fr);gap:22px}#kc .scd svg{max-height:none}#kc .scd svg text{font-size:19px}#kc .scd svg .sm{font-size:17px}#kc .scd h2{margin:8px 0 10px}#kc .scd dl{margin-top:14px;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}#kc .scd dl div{display:block;padding:9px 0;font-size:14.5px;line-height:1.42}#kc .scd p{font-size:15.5px;line-height:1.55}#kc .scd .no{margin-top:10px}#kc #kc-book .qb-g.tr{gap:10px}}
 </style>'''
@@ -192,7 +193,7 @@ P['playrooms']=dict(room='Playroom',label='Playrooms',crumb='Playrooms',
  li=['Wipe-clean boards inside and out','Hinges and runners that close gently','Tall units secured to the wall','Shelves that can move up as they grow'],fl=('More ideas for bedrooms','/bespoke-bedrooms'),
  sm=[('stairs-shoes','Shoes on pull-out racks beneath an oak staircase','Muddy shoes stay in the hall'),('slat-alcove','Open white shelves next to grey boxes on oak slats','Low open shelves')],
  rv=('Nelly A.','Bedroom furniture','The team designed and built bedroom furniture exactly the way we envisioned it. The highlight is the extendable bed &mdash; it&rsquo;s beautifully made, super practical, and saves so much room space.'),
- ph='Four steps to a calmer room',pp='Making takes four to six weeks. Fitting is one to two weeks; tell us if term time suits you better.',
+ ph='Four steps to a calmer room',pp='Allow four to six weeks for the making and one or two for the fitting; tell us if term time suits you better.',
  ps=[('Meet the toys','We measure up and look at what you really own, including the box nobody has opened since Christmas.'),('Pick the colours','Choose fronts and handles from swatches, then see the room in 3D before you agree to it.'),('Built away from home','Sawing, edging and assembly happen in our workshop, not on your carpet.'),('Fitted and fixed','Everything is fastened back, checked for wobble and left clean for the first game.')],
  bimg=('alcove-books','Slatted oak alcove with box shelves, a low bench and children’s magazines','50% 60%'),bk='Free design visit',bh='Let’s sort the toys out',bp='Pick a time that works around naps and school runs. A surveyor will measure, listen and leave you with ideas, and the 3D design and price follow.',
  wa='Hi ABJ, I’d like some help with a playroom. Here is how it looks now:',btn='Request my free visit',

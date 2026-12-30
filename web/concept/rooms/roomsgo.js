@@ -20,7 +20,7 @@
       let tail = base.slice(me);
       tail = tail.replace(/(<h2[^>]*>)[^<]*Shaker[^<]*(<\/h2>)/, '$1' + meta.foot + '$2').split('/bookingform#kitchen').join('#kc-book');
       let head = base.slice(0, ms).replace(/<!-- ABJ [^>]*-->/, '<!-- ABJ ' + key + ' page: source web/concept/rooms/gen.py -->').split('/bookingform#kitchen').join('#kc-book');
-      const code = head + m.trim() + tail;
+      const code = (head + m.trim() + tail).replace(/abj-social-media@[0-9a-f]+\/js\/abj-qb\.min\.js/g, 'abj-social-media@427a782260bc5e091a0d2bd7444e483814d4b1bc/js/abj-qb.min.js');
       if ((code.match(/<h1/g) || []).length !== 1) throw 'h1'; if (/Shaker kitchen<\/h2>/.test(tail)) throw 'footer';
       return { code, meta, keep };
     },
