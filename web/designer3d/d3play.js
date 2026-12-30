@@ -13,7 +13,7 @@
     dots.forEach((b, i) => { b.addEventListener('pointerenter', pre, { passive: true }); b.addEventListener('focus', pre);
       b.addEventListener('click', () => {
         const n = ++cur; dots.forEach(x => x.setAttribute('aria-pressed', x === b)); out.textContent = b.dataset.name;
-        links.forEach(a => a.setAttribute('href', base.get(a).replace(/&col=[^&]*/, '') + '&col=' + b.dataset.col)); if (mine) { mine = false; go.innerHTML = label; }
+        links.forEach(a => a.setAttribute('href', base.get(a).replace(/&(col|style)=[^&]*/g, '') + '&' + (b.dataset.q || 'col=' + b.dataset.col))); if (mine) { mine = false; go.innerHTML = label; }
         const t = new Image(); t.src = url(b); (t.decode ? t.decode() : Promise.resolve()).catch(() => {}).then(() => { if (n !== cur) return;
           const old = im.cloneNode(); old.className = 'd3p-old'; old.alt = ''; old.removeAttribute('loading'); im.after(old); im.removeAttribute('srcset'); im.src = t.src; im.alt = im.dataset.alt.replace('%', b.dataset.name.toLowerCase());
           requestAnimationFrame(() => requestAnimationFrame(() => { old.style.opacity = 0; })); setTimeout(() => old.remove(), 420); });
