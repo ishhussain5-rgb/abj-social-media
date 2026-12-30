@@ -3,7 +3,7 @@
    python3 gen.py [dev|live]  ->  out/<key>.html : a <main> with {{QBSTYLE}}, {{FIN}}, {{D3KEEP}} placeholders.
    roomsgo.js fills those from the live Shaker page code (so the form key and the finance wording are never retyped here)."""
 import json,html,sys,os,re
-H=os.path.dirname(os.path.abspath(__file__)); MODE=(sys.argv+['dev'])[1]; SHA='8ae9306'
+H=os.path.dirname(os.path.abspath(__file__)); MODE=(sys.argv+['dev'])[1]; SHA='0c6d240'
 DIM=json.load(open(f'{H}/dims.json')); U=f'https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@{SHA}/web/rooms/'
 SL=dict(bars='home-bars-peterborough',libraries='home-libraries-peterborough',playrooms='playrooms-peterborough',trade='trade')
 DEV=dict(bars='-dev-b7r2',libraries='-dev-l5k9',playrooms='-dev-p3m6',trade='-dev-t8n4')
@@ -208,10 +208,10 @@ P['playrooms']=dict(room='Playroom',label='Playrooms',crumb='Playrooms',
  title='Playroom Storage & Fitted Furniture Peterborough | ABJ',desc='Playroom storage made to measure in Peterborough: low cubbyholes, toy drawers, desks and beds in any colour. Free design visit from ABJ.',
  svc=('Playroom storage and furniture','Playroom furniture design, manufacture and installation'),foot='Let&rsquo;s sort the playroom')
 P['trade']=dict(room='',label='Trade',crumb='Trade',
- hero=('trade-hero','White and dark oak kitchen island with a pale worktop, made by ABJ'),kick='For the trade · Peterborough',
+ hero=('trade-wide','Dark handleless kitchen with a long island under a roof lantern, made by ABJ'),kick='For the trade · Peterborough',
  h1='A trade workshop for builders, developers and designers',
  sub='Kitchens, wardrobes and fitted furniture made in Peterborough to your drawings, supplied to site or fitted by our own team.',
- a2='What we make',cap='White and dark oak island',
+ a2='What we make',cap='Handleless kitchen under a roof lantern',
  ik='Your job, our workshop',big='You need cabinets that turn up right, on an agreed day, from people you can ring if something changes on site. We draw, cut, edge and assemble under one roof, so there is no chain of suppliers to chase.',
  facts=['<b>Supply only</b> or fitted','<b>18 mm</b> rigid cabinets','<b>4 to 6 weeks</b> from sign-off','Team of about <b>25</b>'],
  sh='What we make for the trade',sp='One order can cover every fitted room in the house.',
@@ -231,7 +231,7 @@ P['trade']=dict(room='',label='Trade',crumb='Trade',
  rv=('Maksim M.','TV units &amp; wardrobes','ABJ Kitchens and Bedrooms Ltd designed and installed bespoke TV media units and two fitted wardrobes for us. The quality is excellent, prices were reasonable, and the whole process was smooth from start to finish.'),
  ph='Working with us',pp='The first job sets up the drawings and finishes. After that, a repeat is mostly a phone call.',
  ps=[('Send the job over','Drawings, a schedule or photos with sizes. Tell us your dates and who is fitting.'),('Price and drawings back','You get a clear list of what is included, ready to put in front of your client.'),('Survey and sign-off','We confirm the final sizes on site when the walls are ready, then release it to the workshop.'),('Handed over','Our team installs it, or your fitter takes delivery with the drawings to match.')],
- bimg=('trade-run','Long run of gloss brown handleless units under a roof lantern','50% 60%'),bk='Trade enquiries',bh='Tell us about the project',bp='Leave your details and someone will ring you back. If you already have drawings, send them on WhatsApp or to info@abjkitchensandbedrooms.co.uk with the site postcode.',
+ bimg=('trade-hero','White and dark oak kitchen island with a pale worktop and open shelf','35% 50%'),bk='Trade enquiries',bh='Tell us about the project',bp='Leave your details and someone will ring you back. If you already have drawings, send them on WhatsApp or to info@abjkitchensandbedrooms.co.uk with the site postcode.',
  wa='Hi ABJ, I’m enquiring for the trade. Here are the drawings and site postcode:',btn='Request a call back',
  dh='Who we work with',dp=['Builders and developers come to us for kitchens and wardrobes that arrive built. Architects and interior designers send us drawings they want followed. Landlords usually start with our [HMO fit-outs](/hmo-makeover), and commercial clients with [office fit-outs](/office-fit-out-peterborough).','If it is only boards you are after, our sister company [Cut & Edge Express](https://cutandedgexpress.com) cuts and edges panels to a cutting list. For anything that needs designing, assembling or fitting, start here.'],
  rel=[('Supply-only kitchens','/supply-only-kitchens-peterborough'),('HMO fit-outs','/hmo-makeover'),('Office fit-outs','/office-fit-out-peterborough'),('Our showroom','/kitchen-showroom-peterborough')],
