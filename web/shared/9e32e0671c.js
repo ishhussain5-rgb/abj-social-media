@@ -73,11 +73,11 @@ function G(){if(!DK)return;var wh=innerHeight-86;var GR=k.querySelectorAll(".thr
 window.addEventListener("load",function(){setTimeout(function(){G();RLF()},400)});
 
 /* brochures: every page offers a PDF (its town brochure, a product catalogue or the main ABJ brochure) */
-var BRB="https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@fb26e45/brochures/";
+var BRB="https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@3a7025f/brochures/";
 function BR(){if(k.querySelector(".brc"))return;var lp=location.pathname;try{var c5=document.querySelector("link[rel=canonical]");if(c5)lp+=" "+new URL(c5.href).pathname}catch(er){}lp=lp.toLowerCase();
 if(/terms|privacy|payment-terms|bookingform/.test(lp))return;
 var T={"stamford":"Stamford","oundle":"Oundle","market-deeping":"Market Deeping","bourne":"Bourne","spalding":"Spalding","grantham":"Grantham","huntingdon":"Huntingdon","st-ives":"St Ives","ely":"Ely","wisbech":"Wisbech","oakham":"Oakham","cambridge":"Cambridge","st-neots":"St Neots","corby":"Corby","kettering":"Kettering","kings-lynn":"King’s Lynn","fenland":"Fenland","march-whittlesey-chatteris":"Fenland"};
-var f="abj-brochure",t="The ABJ brochure",d="Kitchens, wardrobes, bedrooms and media walls, with styles, materials and how we work.",n=10,sh="the ABJ brochure",tw="";
+var f="abj-brochure",t="The ABJ brochure",d="Every room we make, from kitchens to home bars, plus how it all works and a grid to sketch your own.",n=16,sh="the ABJ brochure",tw="";
 for(var q in T){if(lp.indexOf("fitted-kitchens-bedrooms-"+q)>-1){tw=T[q];f="abj-"+(tw==="Fenland"?"fenland":q)+"-brochure";break}}
 if(tw){t="The "+tw+" brochure";d="Kitchens, wardrobes, bedrooms and media walls for "+tw+" homes, with styles, materials and how we work.";sh="the "+tw+" brochure"}
 else if(/media-wall|alcove|decors/.test(lp)){f="abj-media-walls-catalogue";t="The media wall collection";d="Styles, sizes and finishing touches for bespoke media walls.";n=9;sh="the media wall catalogue"}
