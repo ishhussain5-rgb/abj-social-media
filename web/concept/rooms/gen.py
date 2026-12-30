@@ -3,7 +3,7 @@
    python3 gen.py [dev|live]  ->  out/<key>.html : a <main> with {{QBSTYLE}}, {{FIN}}, {{D3KEEP}} placeholders.
    roomsgo.js fills those from the live Shaker page code (so the form key and the finance wording are never retyped here)."""
 import json,html,sys,os,re
-H=os.path.dirname(os.path.abspath(__file__)); MODE=(sys.argv+['dev'])[1]; SHA='0c6d240'
+H=os.path.dirname(os.path.abspath(__file__)); MODE=(sys.argv+['dev'])[1]; SHA='c80fa57'
 DIM=json.load(open(f'{H}/dims.json')); U=f'https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@{SHA}/web/rooms/'
 SL=dict(bars='home-bars-peterborough',libraries='home-libraries-peterborough',playrooms='playrooms-peterborough',trade='trade')
 DEV=dict(bars='-dev-b7r2',libraries='-dev-l5k9',playrooms='-dev-p3m6',trade='-dev-t8n4')
@@ -108,7 +108,7 @@ P['bars']=dict(room='Home bar',label='Home bars',crumb='Home bars',
  facts=['<b>Any wall</b> or alcove','<b>LED</b> lit shelves','Space for a <b>drinks fridge</b>','Made in <b>Peterborough</b>'],
  sh='Where a bar can go',sp='Six starting points. Tap one and it goes on your enquiry.',
  cards=[('bar-wall','Dark home bar along one wall with mirrored shelves of spirits','The full wall','Low cupboards from end to end with a mirrored tower of shelves in the middle.'),
-  ('slat-shelves','Black floating shelves on walnut slats holding bottles and books','Slats and shelves','Three chunky shelves on a slatted panel. Small, warm and easy to place.'),
+  ('bar-top','Raised granite bar top with dark staggered shelves and downlights above','The raised bar top','A higher counter hides the mess behind it, with staggered shelves at the end.'),
   ('under-stairs-slat','Slatted panel and low cupboards built under a glass staircase','Under the stairs','The slope suits a slatted back with a run of cupboards beneath.'),
   ('lit-niche','Dark metallic wall of doors with a lit oak niche across the middle','The hidden bar','A lit slot in a wall of plain doors, with everything else out of sight.'),
   ('lit-shelf','Lit oak shelf tucked under a breakfast bar with yellow stools','The breakfast bar','Shelving on the seating side of an island, lit from inside.'),
@@ -148,7 +148,7 @@ P['libraries']=dict(room='Home library',label='Home libraries',crumb='Home libra
   ('desk-nook','Oak shelves over a small built-in desk beside a window','The window study','Shelves above, a desk below and daylight from the side.'),
   ('alcove-books','Grey box shelving on oak slats above a bench with drawers','Bench and boxes','Square compartments up high, a bench for sitting and drawers under it.'),
   ('bookshelf-oak','Three thick oak shelves holding colourful books and photo frames','Oak, thick and simple','Deep oak shelves with no visible brackets.'),
-  ('slat-shelves','Dark floating shelves on a slatted wall with a row of red book spines','The feature strip','A slim panel of slats and shelves for favourites only.')],
+  ('slat-shelves','Dark floating shelves on a slatted wall holding a row of colourful paperbacks','The feature strip','A slim panel of slats and shelves for favourites only.')],
  cta='Show us your books and your wall',
  mk='Measured in books',mh='Every shelf the right height',mp='Give each kind of book its own shelf height and you can fit an extra row or two on the same wall.',
  svg=d_lib,dl=[('Paperbacks','Just under 20 cm tall. A 23 cm gap leaves room for a finger.'),('Hardbacks','Usually around 24 cm, so we allow 28.'),('Art books','Often over 30 cm and heavy: low down, on short shelves.'),('Depth','25 cm suits most books. Deeper shelves just collect clutter.')],mn='A guide only. Bring us your tallest book.',
@@ -172,14 +172,14 @@ P['libraries']=dict(room='Home library',label='Home libraries',crumb='Home libra
  title='Home Libraries & Fitted Bookcases Peterborough | ABJ',desc='Fitted home libraries, bookcases and study walls made to measure in Peterborough. Lit shelves, built-in desks and free design visits from ABJ.',
  svc=('Home libraries and fitted bookcases','Home library and fitted bookcase design, manufacture and installation'),foot='Let&rsquo;s shelve those books')
 P['playrooms']=dict(room='Playroom',label='Playrooms',crumb='Playrooms',
- hero=('play-hero','Orange cupboard doors open over a row of dark cubbyholes'),kick='Playrooms · Peterborough',
+ hero=('play-wide','Orange, grey and lime cupboard doors with black handles above open cubbyholes'),kick='Playrooms · Peterborough',
  h1='Playroom storage and fitted furniture in Peterborough',
  sub='Low cubbyholes, big drawers and high cupboards, made to measure so the toys have a home and you get your floor back.',
- a2='See playroom ideas',cap='Colour outside, cubbyholes below',
+ a2='See playroom ideas',cap='Colour up top, cubbyholes below',
  ik='Tidy in ten minutes',big='Children put things away when it is easy: a drawer that slides, a box they can lift, a hook they can reach. So we start at their eye level and work up. The top row belongs to you.',
  facts=['<b>Child height</b> first','<b>Soft-close</b> doors and drawers','Fixed to the <b>wall</b>','Any <b>colour</b> you like'],
  sh='Ideas from rooms we have fitted',sp='Mix and match. A playroom can borrow from every one of these.',
- cards=[('colour-doors','Orange, grey and lime cupboard doors above a row of open cubbyholes','Bold doors','Bright fronts up high with a row of open boxes underneath.'),
+ cards=[('open-doors','Orange cupboard doors standing open to show adjustable shelves, with open boxes beneath','Shut or on show','Shelves behind bright doors for you, open boxes underneath for them.'),
   ('stairs-drawers','White drawers and pull-outs open beneath a staircase','Drawers under the stairs','Huge pull-outs that swallow train sets and dressing-up clothes.'),
   ('low-hooks','Oak slatted panel with coat hooks fixed at two different heights','Hooks at two heights','One row for you and a lower one for small coats and school bags.'),
   ('storage-bed','Single bed with a long storage drawer pulled out underneath','Beds that hide things','A bed base with full-length drawers for bedding, or for a hundred soft toys.'),
