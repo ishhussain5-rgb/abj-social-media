@@ -3464,3 +3464,12 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
 - Photo rule: abj-b-slatted-shelves shows aftershave bottles, not drinks. Don't use it for bars.
 - Checked: 1440/1920/390/360, no sideways scroll, no broken or repeated photos, every link opens, forms with sending stubbed, sentences compared with all 300 live pages.
 - Before live: his OK, add to menu/footer, sitemap, scanner lists, thumbs and brochure strip wording.
+
+## 30 Dec 2026 (10:00-10:50) - LIVE: designer v4.1, eight colour cards, four new pages, new main brochure
+- Ish: go live yes; brochure yes; "Yes we do [trade prices / account terms] and they need to contact us"; colour cards yes. January offer: he is chasing, nothing changed on /offers.
+- Designer 405423903 on v4.1 (web-shared @834ea6e, tag d3v41live). Cards live on 381512303, 381737303, 381737403, 73280437, 377674503, 377674603, 73297487, 73279037 (tag d3cards-20261230).
+- New live pages (built with roomsgo.js abjRM.live from the Shaker page): /home-bars-peterborough 516625003, /home-libraries-peterborough 516625903, /playrooms-peterborough 516626603, /trade 516627203. `gen.py live` = live links; `gen.py dev` = test links.
+- Site pass fix_1230.js on all 300 other pages (tag site-20261230): menu row (.mm-x), four footer links in More, brochure web-media-s @3a7025f (16 pages, 3.7 MB web copy), shared layer script web-shared @a5e2298, footer year now updates itself.
+  NEW PAGES copied from an older saved code need abjTf1230 as well.
+- Town brochures (17) and the 3 collections are still the older design.
+- Scanner: health_rooms_1230.js (D3P for nine pages, navnew, oldbro, scale).
