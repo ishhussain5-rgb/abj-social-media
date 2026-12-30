@@ -1,29 +1,29 @@
 {
  "bars": {
-  "alias": "home-bars-peterborough-dev-b7r2",
+  "alias": "home-bars-peterborough",
   "title": "Home Bars Peterborough | Bespoke & Fitted | ABJ",
   "desc": "Bespoke home bars designed, made and fitted by ABJ in Peterborough. Lit bottle shelves, hidden storage and drinks fridges. Book a free design visit.",
   "foot": "Let&rsquo;s design your home bar",
   "og": "https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@c80fa57/web/rooms/bar-hero.webp"
  },
  "libraries": {
-  "alias": "home-libraries-peterborough-dev-l5k9",
+  "alias": "home-libraries-peterborough",
   "title": "Home Libraries & Fitted Bookcases Peterborough | ABJ",
   "desc": "Fitted home libraries, bookcases and study walls made to measure in Peterborough. Lit shelves, built-in desks and free design visits from ABJ.",
   "foot": "Let&rsquo;s shelve those books",
   "og": "https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@c80fa57/web/rooms/library-hero.webp"
  },
  "playrooms": {
-  "alias": "playrooms-peterborough-dev-p3m6",
+  "alias": "playrooms-peterborough",
   "title": "Playroom Storage & Fitted Furniture Peterborough | ABJ",
   "desc": "Playroom storage made to measure in Peterborough: low cubbyholes, toy drawers, desks and beds in any colour. Free design visit from ABJ.",
   "foot": "Let&rsquo;s sort the playroom",
   "og": "https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@c80fa57/web/rooms/play-wide.webp"
  },
  "trade": {
-  "alias": "trade-dev-t8n4",
+  "alias": "trade",
   "title": "Trade Kitchens & Fitted Furniture Peterborough | ABJ",
-  "desc": "Trade kitchens, wardrobes and fitted furniture made in Peterborough for builders, developers and designers. Supply only or fitted. Send us your drawings.",
+  "desc": "Trade kitchens, wardrobes and fitted furniture made in Peterborough for builders, developers and designers. Trade prices and terms: contact us.",
   "foot": "Let&rsquo;s talk about your next job",
   "og": "https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@c80fa57/web/rooms/trade-wide.webp"
  }

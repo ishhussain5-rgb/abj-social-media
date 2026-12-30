@@ -24,6 +24,28 @@
       if ((code.match(/<h1/g) || []).length !== 1) throw 'h1'; if (/Shaker kitchen<\/h2>/.test(tail)) throw 'footer';
       return { code, meta, keep };
     },
+    async live(key, commit, base, dup, tf, og) {
+      let { code, meta } = await this.build(base, key, commit); const SITE = 'https://abjkitchensandbedrooms.co.uk/';
+      if (/-dev-[a-z0-9]{4}/.test(code) || /DEV \(/.test(code)) throw 'dev left'; code = tf(code) || code;
+      const id = this.live_[key] || +(await new Promise(res => td__ajax({ url: '/projects/submit/', dataToSend: { comm: 'dublicatepage', pageid: dup, csrf: getCSRF() }, ui: { ctext: 'dup' }, onSuccess: a => res(a), onError: () => res('err') })));
+      if (!(id > 0)) throw 'dup'; this.live_[key] = id;
+      td__showform__EditPageSettings(id); let f = null;
+      for (let i = 0; i < 30 && !f; i++) { await W(500); f = document.querySelector('#popup_pagesettings #formpageedit'); }
+      if (!f) throw 'settings'; await W(800); const url = SITE + meta.alias, t = meta.title;
+      const set = (n, v) => { const e = f.querySelector('[name="' + n + '"]'); if (!e) throw 'field ' + n; e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); };
+      set('title', t); set('descr', meta.desc); set('meta_title', t); set('meta_descr', meta.desc); set('fb_title', t); set('fb_descr', meta.desc); set('alias', meta.alias); set('link_canonical', url); set('fb_img', og + key + '.jpg');
+      (([...document.querySelectorAll('#popup_pagesettings .js-ps-popup-submit')].find(b => b.offsetParent)) || document.querySelector('#popup_pagesettings .js-ps-popup-submit')).click(); await W(3500); try { closepopup(); } catch (e) {}
+      const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;'), nm = t.replace(/ \| ABJ$/, '').replace(/ \| .*$/, '');
+      const head = '<!-- ABJ ' + nm.replace(/&/g, 'and') + ': breadcrumb (Service and FAQ schema are in the page block) -->\n<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: nm, item: url }] }) + '</script>\n<meta name="twitter:title" content="' + esc(t) + '">\n<meta name="twitter:description" content="' + esc(meta.desc) + '">\n';
+      const fr = document.createElement('iframe'); fr.style.cssText = 'position:fixed;left:-3000px;top:0;width:1200px;height:800px'; fr.src = '/projects/editheadcode/?projectid=6121364&pageid=' + id; document.body.appendChild(fr); let ok = 0;
+      for (let i = 0; i < 80 && !ok; i++) { await W(500); try { ok = fr.contentWindow.ace && fr.contentDocument.querySelector('.ace_editor'); } catch (e) {} } if (!ok) throw 'head editor';
+      const hw = fr.contentWindow, old = hw.ace.edit(hw.document.querySelector('.ace_editor')).getValue(); this.oldhead = old;
+      hw.ace.edit(hw.document.querySelector('.ace_editor')).setValue(head, -1); [...hw.document.querySelectorAll('textarea')].filter(x => /BreadcrumbList/.test(x.value)).forEach(x => { x.value = head; });
+      hw.document.querySelector('.js-btn-save').click(); await W(3000); fr.remove();
+      window.__devOnly = false; window.__r = []; await abjRec(id, o => o.includes('<main>') ? code : null, 'rooms-live-20261230');
+      return key + ' ' + id + ' ' + window.__r.join(';');
+    },
+    live_: {},
     async dev(key, commit, base, dup) {
       const { code, meta } = await this.build(base, key, commit); let id = this.ids[key];
       if (!id) {
