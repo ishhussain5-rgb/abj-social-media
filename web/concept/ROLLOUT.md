@@ -3482,3 +3482,10 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
 - Live Google check (signed in, near the showroom): kitchens peterborough = 3rd in the map pack, in the AI Overview, homepage on page one; fitted wardrobes = page one; media wall = first web result; kitchen showroom = no web result on page one.
 - GA4 2-29 Dec: 277 sessions (310), 26 key events (28): generate_lead 12, whatsapp_click 11, phone_call 3. /media-walls 36 landing sessions, 0 key events. Paid 28 sessions, 0. brochure_open 30 / 24 users. AI Assistant 15 sessions.
 - GBP Jul-Dec: 1,150 interactions (559 web, 413 directions, 128 calls, 50 chats). To fix: products at GBP100, "80 miles", no home bars/libraries/playrooms/trade; "women-owned" to confirm; service "Built-In Wardrobe Internals & Upgrades" to confirm.
+
+## 30 Dec 2026 (midday) - header brochure button, town brochures, Google profile
+- Ish: "put the link on the header and nicely please". fix_1230c.js adds a solid gold BROCHURE button (class hbro) first in the header group, opens the 2027 PDF in a new tab (data-bro tracking). Run on all 304 sitemap pages (tag hdrbro-20261230) and read back live: 304/304 have it once.
+- Same run applied fix_1230b.js: towns without their own brochure now offer abj-brochure.pdf. Oakham has no rule and does not need it (own brochure).
+- NEW PAGES copied from older saved code need abjTfHdr as well.
+- Scanner: health_hbro_1230.js applied (tag health-hbro-20261230). No scan run.
+- Google Business Profile (Ish approved): seven prices removed; description says 100 miles and names home bars, libraries, playrooms and trade; products added without price: Bespoke Home Bars, Bespoke Home Libraries, Fitted Playroom Storage, Trade Kitchens & Fitted Furniture; services added under Cabinet maker: Home Bars, Playroom Storage, Trade Kitchens & Fitted Furniture; service "Built-In Wardrobe Internals & Upgrades" deleted (ABJ does not upgrade existing wardrobes). All were Pending with Google when last checked.
