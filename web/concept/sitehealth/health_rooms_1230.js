@@ -1,0 +1,11 @@
+/* 30 Dec 2026: the scanner learns the eight new 3D colour cards, the four new room/trade pages, the new menu row and the 2027 brochure.
+   healthRooms(code) -> new code, null if this is not the record or it is already done. */
+window.healthRooms = o => {
+  if (!/var D3P=\['\/bespoke-kitchens'\];/.test(o)) return null;
+  const one = (s, a, b) => { if (s.split(a).length !== 2) throw 'anchor ' + a.slice(0, 50); return s.replace(a, () => b); };
+  let c = one(o, "var D3P=['/bespoke-kitchens'];\nvar DEVP=[", "var D3P=['/bespoke-kitchens','/kitchen-design-peterborough','/shaker-kitchens-peterborough','/handleless-kitchens-peterborough','/bespoke-wardrobes','/sliding-wardrobes','/walk-in-wardrobes','/bespoke-bedrooms-abj','/media-walls'];\nvar SCDP=['/home-bars-peterborough','/home-libraries-peterborough','/playrooms-peterborough','/trade'];\nvar DEVP=['/home-bars-peterborough-dev-b7r2','/home-libraries-peterborough-dev-l5k9','/playrooms-peterborough-dev-p3m6','/trade-dev-t8n4',");
+  c = one(c, " devlink:['Live page links to a test page'", " navnew:['Home bars, libraries, playrooms or trade missing from the menu or footer','biz','Low','Those pages would be hard to find.','Run abjTf1230 from web/concept/fix_1230.js on the page.'],\n oldbro:['Page still offers the old main brochure','biz','Low','Visitors would download the 2026 brochure.','Point the brochure address at the newest copy (fix_1230.js shows how).'],\n scale:['Scale drawing missing on a room page','biz','Low','The drawing with sizes is what makes the page different.','Rebuild the page from web/concept/rooms/gen.py.'],\n devlink:['Live page links to a test page'");
+  c = one(c, "P.qbForm=!!d.querySelector('form.qb');", "P.navNew=!d.querySelector('#kc-hd')||(!!d.querySelector('.mm-x a[href=\"/trade\"]')&&!!d.querySelector('.ft a[href=\"/home-bars-peterborough\"]'));P.oldBro=/@fb26e45\\/brochures/.test(html);P.scd=!!d.querySelector('#kc-scale svg');\n  P.qbForm=!!d.querySelector('form.qb');");
+  c = one(c, "if(path==='/design-your-room'&&!P.d3Send)", "if(P.navNew===false)add('navnew',P.url,'link row or footer links not found');\n  if(P.oldBro)add('oldbro',P.url,'old brochure address');\n  if(SCDP.indexOf(path)>=0&&!P.scd)add('scale',P.url,'drawing not found');\n  if(path==='/design-your-room'&&!P.d3Send)");
+  return c;
+};
