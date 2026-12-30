@@ -1,4 +1,4 @@
-/* ABJ 3D room designer v4 (29 Dec 2026: send the design from here with a short form, pick-a-look first step, real Egger boards, welcome back, WhatsApp to yourself; v3.2, 9 Dec 2026: live guide price, one-page PDF design pack, before/after slider on your own photo; v3: ambient occlusion + evening glow pipeline, step-by-step journey with camera focus, finished reveal). v2 (23 Nov 2026). Kitchen, fitted bedroom, wardrobe and media wall built live in three.js.
+/* ABJ 3D room designer v4.1 (30 Dec 2026: &style= in links; v4, 29 Dec 2026: send the design from here with a short form, pick-a-look first step, real Egger boards, welcome back, WhatsApp to yourself; v3.2, 9 Dec 2026: live guide price, one-page PDF design pack, before/after slider on your own photo; v3: ambient occlusion + evening glow pipeline, step-by-step journey with camera focus, finished reveal). v2 (23 Nov 2026). Kitchen, fitted bedroom, wardrobe and media wall built live in three.js.
    Markup + styles: designer3d.html (section #d3). Booking hand-off: sessionStorage 'abj_design' (read by ABJ DESIGNFILL on the
    booking form) now includes a link that reopens the exact design (#d3=...). GA event: room_designer_3d.
    v2: inspire-me looks, tap the room to change it, doors/drawers that open, share link, day/evening lighting, floor + wall
@@ -129,6 +129,7 @@ let DEEP = null;
     if (!r) return; if (q.get('mine') === '1' && SAVED && SAVED.t === r) return; S.t = r; BACK = false; DEEP = { t: r, photo: q.get('photo') === '1' };
     const lk = q.get('look'); if (lk != null && /^\d$/.test(lk) && PRESETS[r][+lk]) { const p = PRESETS[r][+lk]; Object.assign(S[r], copy(p[2])); Object.assign(S.room, p[3]); DEEP.look = p[0]; S.tab = 1; }
     const dc = (q.get('col') || '').toLowerCase(); if (dc && Object.prototype.hasOwnProperty.call(COL, dc)) { S[r].col = dc; DEEP.col = 1; }
+    const ds = q.get('style') || ''; if (ds && ENUM[r] && ENUM[r].style && Object.prototype.hasOwnProperty.call(ENUM[r].style, ds)) { S[r].style = ds; DEEP.col = 1; }
   } catch (e) {}
 })();
 function clean(src) {
@@ -1650,7 +1651,7 @@ if (BACK) { showBack(S, false); TOUCH = 1; } else if (SAVED && DEEP && !DEEP.pho
 if (fromLink) setTimeout(() => UI.toast('You are looking at a shared design. Change anything you like.'), 600);
 else if (DEEP) {
   ev('deep_' + DEEP.t + (DEEP.look ? '_look' : '') + (DEEP.photo ? '_photo' : ''));
-  if (DEEP.look && !$('d3-back')) setTimeout(() => UI.toast(DEEP.col ? 'Your colour is on. Now make the rest yours.' : 'Starting from the ' + DEEP.look + ' look. Change anything you like.'), 600);
+  if (DEEP.look && !$('d3-back')) setTimeout(() => UI.toast(DEEP.col ? 'Your choice is on. Now make the rest yours.' : 'Starting from the ' + DEEP.look + ' look. Change anything you like.'), 600);
   if (DEEP.photo) { const pb = $('d3-photo-btn'); if (pb) { pb.classList.add('d3-glow'); setTimeout(() => pb.classList.remove('d3-glow'), 9000); if (innerWidth < 900) setTimeout(() => pb.scrollIntoView({ block: 'center', behavior: 'smooth' }), 700); } }
 }
 
