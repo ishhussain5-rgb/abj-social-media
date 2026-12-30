@@ -249,6 +249,7 @@ def page(k):
     imgs=[d['hero'][0]]+[c[0] for c in d['cards']]+[d['fig'][0]]+[s[0] for s in d['sm']]+[d['bimg'][0]]
     assert len(set(imgs))==len(imgs),(k,[i for i in imgs if imgs.count(i)>1])
     o=['<main>',CSS]
+    if k=='bars': o.append('<style>@media (max-width:760px){#kc .hero.hm{background:#0E1B1A}#kc .hero.hm .hi{height:60%!important;bottom:auto!important;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}}</style>')
     o.append(f'''<section class="hero hm" aria-label="{html.escape(d['label'])}">
  {img(d['hero'][0],d['hero'][1],'hi',lazy=False)}
  <div class="w">
