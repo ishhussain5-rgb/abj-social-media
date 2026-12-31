@@ -3523,3 +3523,4 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
 - Second Pinterest pin removed, and both pin images taken out of media/2026-12/pinterest/.
 - Read back live: 305/305 have the header fix, form fix, brochure button, menu link and footer link once each. 12 pages measured at 360-1920 px: no wrapping, no sideways scroll. Page Not Found page also got the menu row (fix_1230.js) it had missed.
 - TO DO from 1 Jan: request indexing for /kitchen-appliances-peterborough (quota used up on 31 Dec).
+- 19:55: appliances page brand block rebuilt, one box per brand (appl_brands_1231.js, tag brands-20261231; live 519154503 and DEV 519100403). Ish wants the real brand logos: waiting for official files from ABJ's supplier or the brands' trade teams; drop each into its <li> as <img alt="Brand">.
