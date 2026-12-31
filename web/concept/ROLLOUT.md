@@ -3496,3 +3496,10 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
 ## 31 Dec 2026 - competitor analysis (read-only, nothing changed on the site)
 - Full write-up is a private Claude doc for Ish: "ABJ Kitchens competitor analysis" (cdad182f-8a20-4ca2-9e7a-6b539f74ae8e).
 - Website gaps found, none approved yet: appliances page, accessible kitchens page, "we organise everything" wording, team page, video design meetings, email sign-up, brochure request form.
+
+## 31 Dec 2026 (evening) - January offers, appliances page, team page, one-team band: ALL ON TEST, nothing live
+- Offers (Ish: "please pick 2x offers"): free old-kitchen removal CLEAR27 (GBP8,000+, first 10) and free shoe rack + pull-down rail TIDY27 (GBP3,000+, first 15). promo/offers_jan27.js applied to the LIVE code, saved on DEV 354002703 (/offers-dev-o8f2). To go live: abjRec('343764303', offersJan, 'offers-jan27-live'), publish, check title/description. No "worth" figures: normal prices not confirmed. Then GBP/social only if Ish asks.
+- /kitchen-appliances-peterborough-dev-a6w2 = page 519100403; /meet-the-team-dev-m3k8 = page 519100603 (rooms/gen2.py + roomsgo.js; base = live Shaker). Live: `python3 gen2.py live`, then abjRM.live. Team: Laila, Taz, Violeta, Kestutis need surname, role OK and photo (TBC in TEAM); all ten need to agree. Appliances: Ish to confirm brand list and that customers may bring their own appliances.
+- onecall.js band on DEV kitchens 352648603 and shaker 381697803; wording for kitchen design and handleless is in the file.
+- HEADER FAULT (ours, since the brochure button 30 Dec): menu, phone number and "Book a design visit" wrap onto two lines at about 1366-1500 px on live pages, and at 1180 px it runs 9 px over. Fix = fix_1231.js abjTfHdFit (one line 800-1920 px, phone number hidden under 1300 px). On the DEV pages above. LIVE run over 304 pages was blocked by auto mode: needs Ish's yes. Then the guide skin (post-chrome.html on web-shared + site HEAD pin 1ce7157) needs the same.
+- After go-live: menu/footer links to the two new pages, sitemap, indexing requests, scanner checks.
