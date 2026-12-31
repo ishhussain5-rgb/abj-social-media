@@ -3515,9 +3515,11 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
 - /pl, /lt, /ru: the longer form button text causes a real sideways scroll at 1180-1280 px; same /*qbfit*/ fix, needs a yes.
 
 ## 31 Dec 2026 (18:15 on, Ish: yes to all four) - appliances page LIVE, menu and footer links, form buttons
-- /kitchen-appliances-peterborough = page 519154503 (abjRM.live from the live Shaker page; DEV 519100403 stays). Share picture web/rooms/og-appliances.jpg on web-shared. Indexing requested.
+- /kitchen-appliances-peterborough = page 519154503 (abjRM.live from the live Shaker page; DEV 519100403 stays). Share picture web/rooms/og-appliances.jpg on web-shared. Indexing NOT requested yet: daily quota used up 31 Dec; ask again from 1 Jan. Sitemap resubmitted.
 - fix_1231b.js over 304 pages + the Page Not Found page (tag site-20261231b): Appliances in the menu row (short names on phones), Kitchen appliances in the footer Rooms column, booking form buttons inside the form at 1101-1559 px (no upper limit on /pl /lt /ru).
 - NEW PAGES copied from older saved code need abjTfHdr, abjTfHdFit and abjTf1231b as well. Add 519154503 to the id list for the next site pass.
 - Guide articles: post-chrome.html web-shared @65de0a5, site HEAD pin 163746b -> 65de0a5, 72969701 republished, 8/8 checked.
 - Scanner: health_appl_1231.js (tag health-appl-20261231). No scan run.
 - Second Pinterest pin removed, and both pin images taken out of media/2026-12/pinterest/.
+- Read back live: 305/305 have the header fix, form fix, brochure button, menu link and footer link once each. 12 pages measured at 360-1920 px: no wrapping, no sideways scroll. Page Not Found page also got the menu row (fix_1230.js) it had missed.
+- TO DO from 1 Jan: request indexing for /kitchen-appliances-peterborough (quota used up on 31 Dec).
