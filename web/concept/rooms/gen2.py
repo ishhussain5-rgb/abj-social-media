@@ -3,13 +3,13 @@
    Uses the page template in gen.py. Team: names marked TBC below need Ish's OK and a photo before going live."""
 import gen,json,html,os,re
 from gen import e,P,T,L,Rr,V,svg,WA,CSS,rich,link,quote
-SHA2='f02f067'; J=f'https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@{SHA2}/web/rooms/'; TN='https://static.tildacdn.net/'
-E={'ap-hero':(J+'ap-hero.webp',1920,1200),'ap-ovens':(J+'ap-ovens.webp',900,1350),'ap-range':(J+'ap-range.webp',1000,1250),'ap-showroom':(J+'ap-showroom.webp',1280,1600),
+SHA2='061129f'; J=f'https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@{SHA2}/web/rooms/'; TN='https://static.tildacdn.net/'
+E={'ap-hero':(J+'ap-hero2.webp',1920,1200),'ap-ovens':(J+'ap-ovens.webp',900,1350),'ap-range':(J+'ap-range.webp',1000,1250),'ap-showroom':(J+'ap-showroom.webp',1280,1600),
  'ap-downdraft':(TN+'tila3662-6135-4839-a539-303263393433/abj-open-plan-kitche.webp',1067,1600),'ap-coffee':(TN+'tila6463-6437-4835-b039-363431373138/abj-open-plan-kitche.webp',1600,1067),
  'ap-fridge':(TN+'tila6664-3632-4562-b164-393964383962/abj-kitchen-cream-gl.webp',640,801),'ap-wine':('https://static.tildacdn.com/tild3239-3135-4239-a532-636633346339/abj-cab49.jpg',1600,928),
  'ap-larder':(TN+'tila6364-6537-4439-a235-663130643435/abj-handleless-islan.webp',1067,1600),'ap-hob':(TN+'tila3437-6438-4633-a438-666562323762/abj-handleless-islan.webp',1067,1600),
  'ap-book':('https://static.tildacdn.one/tila3030-3365-4739-b832-356537616631/abj-wt-reviews2-s136.webp',1365,1153),
- 'tm-hero':(J+'tm-hero.webp',1920,1080),'tm-showroom':(J+'tm-showroom.webp',1400,1400),
+ 'tm-hero':(J+'tm-hero2.webp',1920,1080),'tm-showroom':(J+'tm-showroom.webp',1400,1400),
  'alex':(TN+'tila3032-6133-4835-a437-633533383634/abj-team-alex.webp',600,683),'vitalijus':(TN+'tila6664-6239-4564-a536-333233393765/abj-team-vitalijus.jpg',600,683),'ruslan':(TN+'tila6634-3137-4561-b339-313930373738/abj-team-ruslan.webp',600,683),
  'val':(TN+'tila6332-3863-4061-a565-353437623461/abj-team-val.jpg',600,684),'nerijus':(TN+'tila3862-3238-4662-b564-393138343764/abj-team-nerijus.jpg',600,684),'julija':(TN+'tila3361-3666-4265-a630-636665346437/abj-team-julija.webp',600,683)}
 def img(k,alt,cls='',pos='',lazy=True):
@@ -84,7 +84,7 @@ TCSS='''<style id="abj-tm">/* Meet the team */
 #kc .tm .card{cursor:default}#kc .tm .card figure{aspect-ratio:600/683}#kc .tm .card .n{letter-spacing:.14em;text-transform:uppercase;font-size:11px}
 #kc .tm .card b.ro{display:block;font:500 13px/1.4 var(--sans);color:#8A6B34;margin:2px 0 8px}
 #kc .tm .mono{display:flex;align-items:center;justify-content:center;background:#16302C;color:#C9A96E;font:300 92px/1 var(--serif)}
-#kc .tq{background:#16302C;color:#F3EEE6;padding:clamp(44px,8vh,88px) 0}#kc .tq h2{color:#F3EEE6;margin:14px 0 30px}#kc .tq .kick{color:#C9A96E}
+#kc .tq{background:#16302C;color:#F3EEE6;padding:clamp(44px,8vh,88px) 0}#kc .tq h2{color:#F3EEE6;margin:14px 0 30px}#kc section.tq .kick,#kc section.scd .kick{color:#D9BC82!important}
 #kc .tq .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px)}#kc .tq figure{margin:0;border-top:1px solid rgba(201,169,110,.5);padding-top:20px}
 #kc .tq blockquote{margin:0 0 16px;font:300 clamp(20px,1.65vw,26px)/1.42 var(--serif)}#kc .tq figcaption{font-size:13.5px;color:rgba(243,238,230,.8)}#kc .tq figcaption b{color:#F3EEE6;font-weight:500}
 #kc .tq a.lnk{display:inline-block;margin-top:28px;color:#F3EEE6}
@@ -116,7 +116,7 @@ def team():
         fig=f'<figure class="mono" aria-hidden="true">{n[0]}</figure>' if k=='TBC' else f'<figure>{img(k,n+", "+r+" at ABJ Kitchens & Bedrooms",pos="50% 20%")}</figure>'
         c+=f'  <div class="card">{fig}<span class="n">{e(st)}</span><h3>{e(n)}</h3><b class="ro">{e(r)}</b><p>{e(t)}</p></div>\n'
     o.append(f'''<section class="sty tm" id="kc-styles">
- <div class="w sh"><div class="rv"><span class="kick">In the order you meet us</span><h2 style="margin-top:16px">From the first visit to the last door</h2></div><div class="rv" style="display:flex;align-items:flex-end;gap:40px"><p>Ten of the faces you are most likely to see.</p><div class="arw" data-for="kc-rail"><button type="button" data-d="-1" aria-label="Previous">&larr;</button><button type="button" data-d="1" aria-label="Next">&rarr;</button></div></div></div>
+ <div class="w sh"><div class="rv"><span class="kick">In the order you meet us</span><h2 style="margin-top:16px">First visit to last door</h2></div><div class="rv" style="display:flex;align-items:flex-end;gap:40px"><p>Ten of the faces you are most likely to see.</p><div class="arw" data-for="kc-rail"><button type="button" data-d="-1" aria-label="Previous">&larr;</button><button type="button" data-d="1" aria-label="Next">&rarr;</button></div></div></div>
  <div class="rail" id="kc-rail">
 {c} </div>
 </section>
@@ -147,6 +147,7 @@ def team():
 if __name__=='__main__':
     H=gen.H; meta=json.load(open(f'{H}/out/meta.json'))
     d=P['appliances']; d['rv']=('x','x','x'); a=gen.page('appliances'); a=re.sub(r'<section class="q1".*?</section>\n','',a,flags=re.S)
+    a=a.replace(CSS,CSS+'<style>#kc section.scd .kick{color:#D9BC82!important}</style>',1)
     for k,t,d in (('appliances',a,d),('team',team(),TD)):
         assert '—' not in t; open(f'{H}/out/{k}.html','w').write(t); assert len(d['title'])<=60 and len(d['desc'])<=160,(k,len(d['title']),len(d['desc']))
         meta[k]=dict(alias=gen.SL[k]+(gen.DEV[k] if gen.MODE=='dev' else ''),title=d['title'],desc=d['desc'],foot=d['foot'],og=E[d['hero'][0]][0]); print(k,len(t))
