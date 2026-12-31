@@ -3492,3 +3492,7 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
 - Guide articles (8) use web-shared out-live/post-chrome.html, so they needed their own copy: header button, menu row and footer links added @1ce7157. Site HEAD pin 02ed735 -> 1ce7157 (backup abj_home_bak 'sitehead-before-guidebrochure-20261230'), /abjfeeds 72969701 republished; 8/8 checked live on phone width.
 - Google at 12:07: six of the seven price edits cleared, Feature Walls and the four new products still Pending, description under review.
 - To raise with Ish: a Google post (29 Dec, separate scheduler) shows a grey shaker kitchen with waterfall island that looks like the do-not-use one.
+
+## 31 Dec 2026 - competitor analysis (read-only, nothing changed on the site)
+- Full write-up is a private Claude doc for Ish: "ABJ Kitchens competitor analysis" (cdad182f-8a20-4ca2-9e7a-6b539f74ae8e).
+- Website gaps found, none approved yet: appliances page, accessible kitchens page, "we organise everything" wording, team page, video design meetings, email sign-up, brochure request form.
