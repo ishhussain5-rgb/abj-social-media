@@ -144,9 +144,12 @@ def team():
 {''.join(f'  <details><summary>{e(q)}</summary><p>{e(a)}</p></details>{chr(10)}' for q,a in d['faq'])} </div></div></section>''')
     ld={"@context":"https://schema.org","@graph":[{"@type":"AboutPage","name":"Meet the team","about":{"@id":"https://abjkitchensandbedrooms.co.uk/#business"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in d['faq']]}]}
     o.append('<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>\n</main>'); return '\n'.join(o)
+BR0='<div class="facts"><span><b>Bosch</b> and <b>Neff</b></span><span><b>Siemens</b> and <b>AEG</b></span><span><b>Samsung</b> and <b>Rangemaster</b></span><span>Other makes on request</span></div>'
+BR1='<style>#kc .brg{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair)}#kc .brg li{margin:0;padding:0 10px;height:96px;display:flex;align-items:center;justify-content:center;background:#F8F5EF;font:400 27px/1 var(--serif,"Cormorant Garamond",serif);color:var(--ink);text-align:center}#kc .brg li:before{content:none}#kc .brg img{max-width:76%;max-height:38px;width:auto;height:auto;object-fit:contain}#kc .brn{margin:14px 0 0;font:500 11.5px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}@media(max-width:760px){#kc .brg{margin-top:28px}#kc .brg li{height:72px;padding:0 6px;font-size:21px}#kc .brg img{max-height:28px;max-width:82%}#kc .brn{font-size:11px}}</style><ul class="brg" aria-label="Appliance brands we supply"><li>Bosch</li><li>Neff</li><li>Siemens</li><li>AEG</li><li>Samsung</li><li>Rangemaster</li></ul><p class="brn">Other makes on request</p>'
 if __name__=='__main__':
     H=gen.H; meta=json.load(open(f'{H}/out/meta.json'))
     d=P['appliances']; d['rv']=('x','x','x'); a=gen.page('appliances'); a=re.sub(r'<section class="q1".*?</section>\n','',a,flags=re.S)
+    assert BR0 in a; a=a.replace(BR0,BR1)
     a=a.replace(CSS,CSS+'<style>#kc section.scd .kick{color:#D9BC82!important}</style>',1)
     for k,t,d in (('appliances',a,d),('team',team(),TD)):
         assert '—' not in t; open(f'{H}/out/{k}.html','w').write(t); assert len(d['title'])<=60 and len(d['desc'])<=160,(k,len(d['title']),len(d['desc']))
