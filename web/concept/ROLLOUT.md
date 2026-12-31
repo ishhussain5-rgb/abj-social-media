@@ -3503,3 +3503,11 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
 - onecall.js band on DEV kitchens 352648603 and shaker 381697803; wording for kitchen design and handleless is in the file.
 - HEADER FAULT (ours, since the brochure button 30 Dec): menu, phone number and "Book a design visit" wrap onto two lines at about 1366-1500 px on live pages, and at 1180 px it runs 9 px over. Fix = fix_1231.js abjTfHdFit (one line 800-1920 px, phone number hidden under 1300 px). On the DEV pages above. LIVE run over 304 pages was blocked by auto mode: needs Ish's yes. Then the guide skin (post-chrome.html on web-shared + site HEAD pin 1ce7157) needs the same.
 - After go-live: menu/footer links to the two new pages, sitemap, indexing requests, scanner checks.
+
+## 31 Dec 2026 (evening) - header fix live
+- fix_1231.js (one-line header) run over the 304 live pages, tag hdfit-20261231.
+- Guide articles: post-chrome.html @163746b on web-shared has the same header fix, plus /*qbfit*/ so the three booking form buttons fit at 1101-1440 px. Site HEAD pin 1ce7157 -> 163746b (backup 'head-20261231-hdfit'), 72969701 republished, 8/8 checked at 390-1536 px.
+- NEXT SITE UPDATE (needs a yes): the same /*qbfit*/ CSS on the main pages; the third form button pokes 8-49 px into the margin at 1180-1280 px only.
+- Appliances page (still TEST): customers may supply their own as long as they fit the measurements (appl_1231.js, FAQ and schema).
+- Scanner: health_hdfit_1231.js applied (tag hdfit-scan-20261231). No scan run.
+- One Google post and one Pinterest pin removed.
