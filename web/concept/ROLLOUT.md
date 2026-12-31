@@ -3511,3 +3511,5 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
 - Appliances page (still TEST): customers may supply their own as long as they fit the measurements (appl_1231.js, FAQ and schema).
 - Scanner: health_hdfit_1231.js applied (tag hdfit-scan-20261231). No scan run.
 - One Google post and one Pinterest pin removed.
+- Read back live: 304/304 have the fix once. The Page Not Found page (123982426, not in the sitemap) had been missed by the brochure button run: header button and one-line fix added (tag hdfit404-20261231).
+- /pl, /lt, /ru: the longer form button text causes a real sideways scroll at 1180-1280 px; same /*qbfit*/ fix, needs a yes.
