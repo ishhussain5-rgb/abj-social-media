@@ -50,6 +50,7 @@ window.LINES = {
   383065903: [[Q_F, 'We measure up and find out how you cook and what you need.']],
   383066003: [[Q_F, 'We measure the wall and ask about your TV, fire and sockets.'], ['Everything is made to your room in our own workshop.', 'Your media wall is built to size in our Peterborough workshop.']],
   343215603: [['Designed, manufactured and installed by ABJ, with no subcontracted furniture', 'ABJ from start to finish, using our own designers, workshop and fitters']],
+  74160025: [['<b>82</b><span>Projects to explore', '<b>75</b><span>Photos to explore']],
   343764303: [['New offers coming in January', 'New offers coming soon'], [/January(?:&rsquo;|’|')s offers are on their way/g, 'New offers are on their way'], [/January(?:&rsquo;|’|')s kitchen offer/g, 'The next kitchen offer'], [/January(?:&rsquo;|’|')s bedroom offer/g, 'The next bedroom offer']]
 };
 /* UP = {cab,white,med,navy,grey: {1280:[url,w,h], 720:[url,w,h]}} from the Tilda uploader */
@@ -70,7 +71,7 @@ window.abjTf0101 = (code, pid, UP) => {
   c = c.split('abj-social-media@3a7025f/brochures/').join('abj-social-media@' + PIN0101.bro + '/brochures/').replace(/abj-social-media@[0-9a-f]{7,40}(\/web\/shared\/9e32e0671c\.js)/g, 'abj-social-media@' + PIN0101.sh + '$1');
   for (const [a, b] of (LINES[pid] || [])) { const n = typeof a === 'string' ? c.split(a).join(b) : c.replace(a, b); if (n === c && !c.includes(b)) throw 'line ' + String(a).slice(0, 40); c = n; }
   if (UP) c = photosOut(c, UP);
-  if (c.includes('Skambinti 01733') && !c.includes('/*ltb*/')) { const i = c.indexOf('/*hdfit*/'); if (i < 0) throw 'lt style'; c = c.slice(0, i) + '/*ltb*/@media(max-width:760px){#kc form.qb .acts .bt.o{letter-spacing:.02em;padding-left:4px;padding-right:4px}}' + c.slice(i); }
+  if (c.includes('Skambinti 01733') && !c.includes('/*ltb*/')) { const i = c.indexOf('/*hdfit*/'); if (i < 0) throw 'lt style'; c = c.slice(0, i) + '/*ltb*/@media(max-width:760px){#kc form.qb .acts{grid-template-columns:9fr 11fr!important}#kc form.qb .acts .bt.o{font-size:10px;letter-spacing:.01em;padding-left:4px;padding-right:4px}}' + c.slice(i); }
   if (/Kings Road|Park Road|kings-road|park-road/.test(c)) throw 'street left ' + c.match(/.{25}(?:Kings Road|Park Road|kings-road|park-road).{15}/)[0];
   return c === code ? null : c;
 };
