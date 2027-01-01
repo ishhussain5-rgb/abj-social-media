@@ -3528,3 +3528,14 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
 ## 1 Jan 2027 - deep scan (read-only, nothing changed on the site)
 - 313 pages (305 + 8 guides) fetched and rendered at 390 and 1366 px; links, images, videos, schema, titles, wording, PDFs, Search Console. Clean: links, images, titles, schema, forms, header. Appliances page is already indexed (no request needed).
 - To fix, waiting for a yes: /offers still says offers are coming "in January"; Christmas opening notice on /kitchen-showroom-peterborough to come off on 4 Jan; old graphics burned into Cabinet52 (gallery, utility page) and watermarks on a few gallery photos; llms.txt and llms-full.txt lack the 30-31 Dec pages; /about has no redirect to /about-abj; /lt phone form button a little tight; about 20 cost-guide lines repeated across service pages; abjgroup.co.uk still says 80 miles; footer Cut & Edge link goes through a redirect; case study named after a street (ask Ish).
+
+## 1 Jan 2027 (12:00-14:00) - Ish: yes to the scan fixes. LIVE
+- fix_0101.js over 304 pages + the two renamed pages (tag pass-20270101), read back 305/305 plus Page Not Found: no street names, new brochure files (web-media-s @46a881f, street name out of 18 PDFs), 50 repeated cost lines each worded differently, Lithuanian phone buttons, gallery count 75.
+- Renamed: 343215603 -> /case-study-open-plan-kitchen-peterborough, 389664003 -> /project-media-walls-peterborough. Redirects 235 -> 238 (both old addresses, /about -> /about-abj). Backup abj_svc_bak 'redirects-before-20270101'.
+- /offers now says "coming soon" (still waiting for approval of the January offers).
+- Photos cropped: Cabinet52, abj-white-handleless, abj-med36, navy island, grey gloss kitchen. Share picture changed on bedrooms, Oundle, Spalding and Ely.
+- Guides: web-shared @f656421, site HEAD pin 65de0a5 -> f656421 (backup 'sitehead-before-20270101').
+- llms.txt / llms-full.txt updated in Tilda from the live text (it has an "Areas we cover" line that the repo copy lacks). Backup 'llms-before-20270101'.
+- Christmas notice on the showroom page removes itself on 4 Jan (built in).
+- Scanner: health_0101.js (tag health-20270101). No scan run.
+- NOT DONE: abjgroup.co.uk (Cloudflare, needs a sign-in OK): 80 miles on / and /commercial/, and a street name on /projects/. YouTube title of video w1kttMfvcVI also names the street. One photo file name in the page code still has the street in it.
