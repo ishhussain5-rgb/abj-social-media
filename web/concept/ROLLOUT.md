@@ -3538,4 +3538,6 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
 - llms.txt / llms-full.txt updated in Tilda from the live text (it has an "Areas we cover" line that the repo copy lacks). Backup 'llms-before-20270101'.
 - Christmas notice on the showroom page removes itself on 4 Jan (built in).
 - Scanner: health_0101.js (tag health-20270101). No scan run.
-- NOT DONE: abjgroup.co.uk (Cloudflare, needs a sign-in OK): 80 miles on / and /commercial/, and a street name on /projects/. YouTube title of video w1kttMfvcVI also names the street. One photo file name in the page code still has the street in it.
+- abjgroup.co.uk (Cloudflare Pages project abj-group, direct upload, 55 files + _headers): 100 miles on / , /commercial/ and llms.txt; street name out of / and /projects/; case study link updated; sitemap dates. Live version 7b1a9d49, previous 96d3fe3e (roll back from Deployments). To edit: copy every file from <version>.abj-group.pages.dev, keep _headers, upload a zip as Preview first, compare the file list, then Production. Form /api/enquiry is the abj-enquiry Worker on a route.
+- abjgroup.co.uk health check: 9 pages, links, images, tags, schema, 404, sitemap, email routing, form validation all fine. To ask: privacy notice says "no forms" but Trade and Commercial have one; minimum TLS is 1.0 (1.2 is better); Cut & Edge links go through a 302.
+- YouTube video w1kttMfvcVI: street name out of title and description.
