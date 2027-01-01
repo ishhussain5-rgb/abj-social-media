@@ -35,7 +35,7 @@ Tilda update method (no UI clicks except Publish): in the page editor run
 | Stamford, Oundle, Market Deeping, Bourne, Spalding, Grantham, Huntingdon, St Ives, Ely, Wisbech | /fitted-kitchens-bedrooms-<town>-dev-xxxx | 354171303, 354171403, 354171603, 354171703, 354171803, 354172003, 354172103, 354172203, 354172303, 354172403 | rec5644439903, 5644440803, 5644441703, 5644442703, 5644443703, 5649047003, 5649047603, 5649055803, 5649056903, 5649057503 | live on DEV (area-template.html filled from each old page in the editor) |
 | Oakham | /fitted-kitchens-bedrooms-oakham-dev-e4y6 | 354171903 | rec5649232103 | live on DEV (bespoke layout, landmarks added in the editor: patch only) |
 | Cambridge | /fitted-kitchens-bedrooms-cambridge-dev-s4w2 | 354172603 | rec5649232503 | live on DEV (bespoke layout, landmarks added in the editor: patch only) |
-| Case study: Kings Road | /case-study-kings-road-kitchen-peterborough-dev-c3k8 | 373659003 | rec5649275103 | live on DEV (patch only) |
+| Case study: open-plan kitchen job | /case-study-kings-road-kitchen-peterborough-dev-c3k8 | 373659003 | rec5649275103 | live on DEV (patch only) |
 | Case study: Handleless island | /case-study-handleless-island-kitchen-dev-h6w2 | 373659103 | rec5649275303 | live on DEV (patch only) |
 | Bespoke furniture near me | /near-me-peterborough-dev-n7p4 | 373659203 | rec5649275503 | live on DEV (patch only; FAQPage JSON-LD added; meta title fixed, see 404 note) |
 | Cut & Edge | none | 373659303 (unpublished copy) | | not needed: the live page is archived and 301s to cutandedgexpress.com |
@@ -258,7 +258,7 @@ Final sweep of 45 live pages: all 200, one H1 each, valid schema, no stock phras
 ## Visual review fixes (11 Nov 2026)
 From an independent visual review, agreed with Ish. `fixes_1111.js` (abjFix.projects / gallery / booking / ihTop):
 - "Projects" in the header and menu now opens /gallery on every live page (46 pages); the footer's old Projects link is now
-  "Case study" (still Kings Road). build.py NAV/MENU/footer match. Blog articles take their header from out-live/post-chrome.html
+  "Case study" (still open-plan kitchen job). build.py NAV/MENU/footer match. Blog articles take their header from out-live/post-chrome.html
   via the site HEAD pin, moved from 113f662 to 87f5b2d (same length; HEAD still 65,486 chars), and /abjfeeds republished.
 - Gallery: photos now mixed round-robin by room type (the first screen was 16 kitchens); the bordered photo with the old
   "Made by" watermark is last among the kitchens. gallery.py does the same.
@@ -371,7 +371,7 @@ but real fitted compact kitchens come out at about £2,350-£4,000; Alex/surveyo
   Kitchens FAQ (visible + FAQPage schema in the page HEAD) changed from "typically start from £5,000" to "A compact bespoke
   kitchen, made and fitted, starts from around £2,500, and a typical medium kitchen with quartz worktops comes to around
   £7,000 to £9,500..." so it matches the guide (Ish left the choice to me). Still saying "from around £5,000": homepage FAQ
-  schema, handleless and Kings Road case studies. Rollback for a page: save the backup code into its block, publish that page.
+  schema, handleless and open-plan kitchen job case studies. Rollback for a page: save the backup code into its block, publish that page.
 
 ## New gap pages (12 Nov 2026) - on Tilda DEV (private, noindex), not live
 From the AI-search gap analysis. Source: `new_pages_data.py` + `gen_new.py` (6 service pages), `towns/new_towns.py` (3 town pages), then `build.py`.
@@ -539,7 +539,7 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   - /bespoke-wardrobes: visible FAQ item "Do you offer finance for fitted wardrobes?" added (same text as the schema).
     Backup '73280437-5657532803-before-faqfin-20261112'.
   - /gallery: the two case-study cards used the same photos as the gallery grid; now other photos from the same projects
-    (Kings Road island hob, handleless waterfall island + gold pendant), same 1067x1600 size, new alt text.
+    (open-plan kitchen job island hob, handleless waterfall island + gold pendant), same 1067x1600 size, new alt text.
     Backup '74160025-5657569603-before-cardphotos-20261112'.
 - abjImgFix full run (12 Nov ~19:30-20:30): 57 live pages, no errors; pages with changes saved + published one by one.
 - 20:33-20:36: all 58 live pages republished one at a time (site HEAD X image, fb_img and /abjfeeds head changes go out).
@@ -606,7 +606,7 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
 - 12 Nov late: Bing Webmaster Tools URL Submission (Ish opened it): 68 URLs (whole sitemap + 8 blog posts) - "Success".
 - Houzz projects (Ish: "add 3-4 projects with photos"). Real ABJ photos only, from the live site (Tilda CDN originals,
   converted webp->JPEG in the browser, all >=1000px wide as Houzz needs), town only (Peterborough) as the address:
-  1. Kings Road open-plan kitchen and bar, Peterborough - 9 photos (case study), description from the case study.
+  1. open-plan kitchen job open-plan kitchen and bar, Peterborough - 9 photos (case study), description from the case study.
   2. Handleless gloss kitchen with marble-effect waterfall island - 10 photos (case study incl. study nook + media wall).
   3. Bespoke media walls with lit shelving and slatted panels - 4 photos (gallery; BespokeMediaWalls15 removed: render).
   4. Fitted wardrobes and dressing areas, Peterborough - 6 photos (gallery; abj-war92 + abj-war104 walk-in = 3D renders,
@@ -650,7 +650,7 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   film section (#kc-film, between the featured project and the review; markers ABJ KITCHEN FILM ... /ABJ KITCHEN FILM) with a
   watchable 20 s vertical film (v2 cut, silent copy, controls, preload none) + VideoObject JSON-LD. Media: branch web-media-q
   @b9c55d0 (mp4 2.4 MB, poster webp/jpg). Live pages today only have silent background loops and no VideoObject (only the
-  Kings Road case study has one). Checked: plays, 1 H1, noindex kept, JSON-LD parses, 390px no sideways scroll.
+  open-plan kitchen job case study has one). Checked: plays, 1 H1, noindex kept, JSON-LD parses, 390px no sideways scroll.
   Rollback: delete everything between the two markers in the block and publish the DEV page. NOT on the live page.
   Project names by style AND town: not done - gallery captions have style only; real towns needed from Ish (no guessing).
 - 13 Nov 19:00-20:15 FILM SECTIONS ON TEST PAGES (Ish: use the pro reels in Drive "Edited Reels", slow the film a little, make
@@ -709,7 +709,7 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   keeps its own fit); Read more bug fixed (subheadings hidden with their text) and desktop Read more after 2 paragraphs
   (det 836 at 1440x900, was 1,557); styles rail 730 (was 879), cost section 766 (was 841); journey dims to .5 not .28;
   44px tap areas (links, Menu, Read more); phone text >= 11px; FAQ lists of 7+ show 5 + "More questions (n)"; phone rails
-  get the Swipe counter + edge fade; finance small print set as a tidy note (same words); cost-guide King's Road photo
+  get the Swipe counter + edge fade; finance small print set as a tidy note (same words); cost-guide open-plan kitchen job photo
   cropped onto the kitchen on phones; buttons that point to the page you are on: bar drops it, footer offers WhatsApp.
   Tested in a preview of the live pages with the new layer (390x844, 1280x720, 1440x900, 1920x911): kitchens, home,
   media walls, wardrobes, bedrooms, cost guide, case study, booking form. No sideways scroll.
@@ -790,7 +790,7 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   ("comfortably within" = the top of our guide range is inside the budget; "possible" = the budget falls inside the range).
   It never prints a price of ours except "typically start from around" when the budget is below the lowest range.
   Photos: one real ABJ photo per size, captioned as what it is ("Shown for style").
-  - DEV page /budget-planner-dev-p6k3: Tilda 389635003, block rec5849862103 (duplicate of the Park Road DEV page), noindex,
+  - DEV page /budget-planner-dev-p6k3: Tilda 389635003, block rec5849862103 (duplicate of the media walls job DEV page), noindex,
     canonical /kitchen-cost-peterborough, single-page publish, @0ac6ed9. Deep link: `#kitchen-8000`, `#wardrobe-4000`, `#mediawall-3000`.
   - Short strips (`calc/planner_<key>.html`) inserted before "How it works" (after the cost guide) on Kitchens DEV 352648603,
     Wardrobes DEV 352674603, Media walls DEV 352685103. Old block codes: IndexedDB `abj_svc_bak`, keys
@@ -804,7 +804,7 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
 - 15 Nov (evening): budget planner hero swapped for a sharp shoot photo (the first one was a 640px image stretched to
   full width; local previews block remote images, so always check `naturalWidth` against shown width on the published
   page). Hero on branch web-media-t @553d576 (`heroes/budget-planner-hero.webp`), page @d9977c4.
-- Park Road project page LIVE (Ish: "please put it live"): /project-media-walls-park-road-peterborough, Tilda 389664003,
+- media walls job project page LIVE (Ish: "please put it live"): /project-media-walls-park-road-peterborough, Tilda 389664003,
   rec5849896303, indexable, canonical to itself, built with golive.py (`out-live/project-park-road.full.html` @fcc5846,
   layer included). Checked: one H1, no DEV links, no sideways scroll at 1920 and 390. Not yet linked from other pages.
 - Tilda catalogue: empty "FRUITS" category deleted (Ish's OK). Catalogue has no products.
@@ -847,7 +847,7 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
 - 15 Nov 21:15: "Kitchen fitters" footer link (after "Kitchen design", Rooms column) added on all 64 live pages (Ish's OK),
   add-only, single-page publishes, 0 errors. All 63 sitemap pages checked: fitters link, planner link and the .co.uk
   Cut & Edge link each present once. build.py footer now carries the fitters link and the .co.uk address for future builds.
-  Still to log in Plaky (weekly batch): project pack example, Park Road project page, budget planner + strips, footer links,
+  Still to log in Plaky (weekly batch): project pack example, media walls job project page, budget planner + strips, footer links,
   Cut & Edge link, showroom links, kitchen fitters page, FRUITS category removed.
 
 ## 16 Nov 2026 (evening): DEV footers, info@ hidden, sloping drawings, blog chrome
@@ -885,7 +885,7 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   1680 originals via srcset), not run: needs OK for live edits.
   Small source photos as full-width heroes (need bigger real photos): under-stairs UnderStair16 640 (x2.36), cabinet makers
   Cabinet48 640 (x2.34), kitchen cost guide 640 (x2.33), media wall cost guide 640 (x2.33, phone x1.96), alcove 866 (x1.73),
-  office fit-out 1300 (x1.5), sliding walnut 1080 (x1.4), utility 1080 (x1.33), showroom 1200 (x1.24); Kings Road case study
+  office fit-out 1300 (x1.5), sliding walnut 1080 (x1.4), utility 1080 (x1.33), showroom 1200 (x1.24); open-plan kitchen job case study
   photo 249 px on phones (x1.51).
 
 ## 16 Nov 2026 (later): photos, drawings live, head scripts tested
@@ -895,7 +895,7 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   (~1.2x at 1440, the landmark photo is a 1680x792 panorama) and Ely (~1.1x); needs a taller landmark photo.
 - New heroes (live), from ABJ's own shoots via the laptop link, hosted on web-media-t @1e572a4 (heroes/*-hero-d 2400x1500 for
   >480px, *-hero-m 1080x2000 for phones, in <picture>):
-  kitchen cost 383065903 = 41A King's Road IMG_2558; media wall cost 383066003 = 18 Fendale Lane DSC03530;
+  kitchen cost 383065903 = Open-plan kitchen job IMG_2558; media wall cost 383066003 = White loft job DSC03530;
   cabinet makers 377674803 = Kitchen Shoot 06.02.24 IMG_7005; under-stairs 377674303 = UnderStair2.2 (only 1365 px: 1.1x at 1440,
   1.46x at 1920, was 2.36x). Chosen so no photo repeats one already on the page: the under-stairs page's body photo UnderStair2
   (same shot as the new hero) swapped for the oak-stairs shoe pull-out (WhatsApp 10.09.14 (11)). Hero captions updated to match.
@@ -966,7 +966,7 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   booking-band kc-book-s 733 px (x1.3, media walls / kitchen cost / budget planner), sloping wardrobes abj-bed27 (x1.85),
   cabinet makers abj-cab49 (x2.1), under-stairs UnderStair21 (x1.7) and hero (x1.45), walk-in wardrobes (x1.2-1.7), sliding
   wardrobes BespokeFittedWardrob (x1.58), showroom cream island (x1.49), media wall cost (x1.28/1.49), home handleless (x1.37),
-  HMO (x1.28), Kings Road case study (x1.32), alcove abj-cab75 (x1.28), kitchen cabinets (x1.28), Huntingdon landmark (x1.22).
+  HMO (x1.28), open-plan kitchen job case study (x1.32), alcove abj-cab75 (x1.28), kitchen cabinets (x1.28), Huntingdon landmark (x1.22).
   Not fixed yet.
 
 ## 17 Nov 2026
@@ -986,7 +986,7 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   srcset candidate were checked by hand and are fine: Chrome picks the desktop copy at 1920). `img_sharp_1117.js` @fc31590,
   14 live pages, each published on its own, backups `-before-sharp1920-20261117`:
   - booking band kc-book-s (733px): srcset with kc-book-l 1200w on /media-walls, /kitchen-cost-peterborough,
-    /budget-planner, Kings Road case study.
+    /budget-planner, open-plan kitchen job case study.
   - heroes: srcset adds the 2200px originals (about kc-booth-l, handleless kc-handleless-l, kitchen cabinets kc-kr-detail-l).
   - Stamford / Bourne landmark photo 3: srcset adds the 1680 originals, sizes 783px.
   - 640px photos swapped for bigger real photos (none repeats a photo already on its page; checked by image hash):
@@ -1087,7 +1087,7 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
     one screen), kitchens 352648603 ("From board to your home" band before How it works; phones: one compact row),
     Oakham 354171903 (three real named Google reviews: Olga I., Iftikhar A., M Rich - replaced the unnamed ones).
     Google reviews don't name towns (0 of 94 with text), so true per-town reviews need a town noted when asking for them.
-  - Real jobs layout: gallery 354003003, "Real jobs, real prices" cards (Kings Road, Park Road, handleless island); cost /
+  - Real jobs layout: gallery 354003003, "Real jobs, real prices" cards (open-plan kitchen job, media walls job, handleless island); cost /
     time rows appear only when filled in `JOBS` (waiting for Ish's list); old Case studies section hidden (display:none).
   - Free door samples DEV page: 399385903 /free-door-samples-dev-s6d1 (duplicate of Booking Form DEV, noindex). 127 Egger
     decors (152 codes merged by colour) from cutandedgexpress.co.uk in 3 tabs + search, max 3, sends through the same
@@ -1132,7 +1132,7 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
 - LIVE fixes: Cloudflare rule 'Old blog posts (/tpost/<id>) -> same article in Design Journal' now targets
   https://abjkitchensandbedrooms.co.uk/abjfeeds/tpost/${2} (was /abjfeeds); all 16 known old ids land on the right
   article or service page; unknown ids 404. Search Console: /sitemapxml and /SITEMAP.XML removed (2 working sitemaps
-  left); kitchen-fitters, budget-planner, Park Road already indexed. GA4 (p475715913): event retention 2 -> 14 months,
+  left); kitchen-fitters, budget-planner, media walls job already indexed. GA4 (p475715913): event retention 2 -> 14 months,
   email_click marked key event, Business Profile 'ABJ Kitchens and Bedrooms' linked. Google tag G-NNLJJB4115 (GTM
   container 205236470, version 3): internal traffic rule 'ABJ team and website checks (Ish's connection)' = Ish's
   current IP /32 (there was no rule before, so the active Internal Traffic filter excluded nothing).
@@ -1181,7 +1181,7 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   - Checked after the run (65/65 pages saved + published, 0 errors): all 64 sitemap pages carry FOOTFIT once + the
     Aftercare link, no DEV links; /aftercare is in the sitemap; guide articles show pin 3fb4577, compact footer and
     the Aftercare link after /abjfeeds was republished. Rendered at 390/820/1280/1920 on town, case study, gap,
-    blog, aftercare and gallery pages: no footer overlap. Not ours: Kings Road case study has a 4px sideways scroll
+    blog, aftercare and gallery pages: no footer overlap. Not ours: open-plan kitchen job case study has a 4px sideways scroll
     at 1280 from absolutely-positioned images (was there before). Plaky: DEV item -> Done, new LIVE item Done.
 - 19 Nov 12:00, DEV only (Ish: footer "squished", liked it at 90% zoom; "use the actual logo icons"; "make the footer
   look seriously sexy"): foot_fit_v2.html @01c6727 on DEV kitchens 352648603 (backup 'dev-352648603-*-before-footfit-v2').
@@ -1230,9 +1230,9 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   republished. Checked: 64 sitemap pages + 404 + both llms files = 0 old links, 290 new; footer link clicked -> lands on
   cutandedgexpress.co.uk. Left as is: the Cloudflare 301 for /edgebanding-abj (goes straight to the final Cut & Edge page).
 - 19 Nov 17:05 Screaming Frog export (Ish: "resolve any of the attached issues"):
-  - Park Road 389664003, Budget planner 389698703, Kitchen fitters 389763803: 7/4/4 full-size jsDelivr photos (@74e75bd
+  - media walls job 389664003, Budget planner 389698703, Kitchen fitters 389763803: 7/4/4 full-size jsDelivr photos (@74e75bd
     media/abj-*.webp, 218-305 kB, menu + related cards) -> the lighter copies every other page uses (@f58f336 media/l/74e75bd-*,
-    86-95 kB); Park Road 2 alt texts cut to 85/82 chars; Kitchen fitters H1 73 -> 69 chars ("Peterborough kitchen fitters
+    86-95 kB); media walls job 2 alt texts cut to 85/82 chars; Kitchen fitters H1 73 -> 69 chars ("Peterborough kitchen fitters
     from the workshop that made your kitchen"); backups '*-before-sf1119'. Then abjImgFix on those 3 + /gallery 74160025:
     width/height on 18/15/23/3 images; 9 heavy images -> Tilda WebP copies under 100 kB (incl. kitchen-fitters hero 194k -> 82k
     1600w, budget-planner hero 177k -> 76k). Kitchen fitters meta/OG description 156 -> 150 chars.
@@ -1390,9 +1390,9 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
     ABJ's own designs; llms.txt not updated with the new pages.
   - Sweep of all 69 sitemap pages at 1360 and 390 (skip link, both footer link sets, no sideways scroll, no DEV links,
     one H1). Fixes from it: footer-link guard looked for any link to /design-your-room or /pl, so the gallery, 3D,
-    design and language pages missed one set (guard now checks the footer markup; those 8 pages re-run). The Kings Road
-    and Park Road case study photo rows overflowed on desktop (tiles 320px in 233px grid columns, an old bug): ABJ A11Y
-    now lets the tiles follow their column at 1101px+ (both pages re-run; Park Road checked, 5 even tiles, no overlap).
+    design and language pages missed one set (guard now checks the footer markup; those 8 pages re-run). The open-plan kitchen job
+    and media walls job case study photo rows overflowed on desktop (tiles 320px in 233px grid columns, an old bug): ABJ A11Y
+    now lets the tiles follow their column at 1101px+ (both pages re-run; media walls job checked, 5 even tiles, no overlap).
   - Plaky: one item for the round (Website, Done, Nov 20, Ish).
 - 20 Nov 22:15: Ish checked and confirmed the PL/LT/RU wording ("perfect") and that the five 3D visuals on /3d-designs are
   ABJ's own. Open question: visual 3 (white Shaker kitchen with island seating, abj-kitchen-white-sh) may be a real photo
@@ -1441,7 +1441,7 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   - All 10 pages published singly (0 errors); cache-busted check: new og:title/description/image on all 10, hreflang
     still 5 on /, /pl, /lt, /ru.
   - llms.txt + llms-full.txt (repo @568d976, then Tilda; Tilda text matched the repo before the change): + Kitchen Fitters,
-    Park Road, Budget Planner, Design Your Room, 3D Designs, Aftercare, and an "Other Languages" section (PL/LT/RU, team
+    media walls job, Budget Planner, Design Your Room, 3D Designs, Aftercare, and an "Other Languages" section (PL/LT/RU, team
     speaks all three). Live check: 0 sitemap pages missing.
   - Not changed: DEV copies of the 5 new pages still carry the Budget planner share text (noindex, not shared); twitter:title
     in the page HEADs of / and the four company pages (X shares only).
@@ -1631,7 +1631,7 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
 - GA4 90d: 1,370 sessions / 880 users; organic 734, direct 409, social 114, AI 34 (ChatGPT 36 src, 11.8% key event rate),
   paid 9 (check Ads link + auto-tagging); generate_lead 30 users, WhatsApp 30, phone 19, email 9. Cookie accept 331/880.
 - Crawl 77 URLs: all 200, 1 H1, unique titles/descs, schema everywhere. Issues: /pl /lt /ru html lang="en"; blog posts no
-  Article schema + 4-7 internal links; img sizes missing on /3d-designs, /design-your-room, language pages; 1 alt on Park Road.
+  Article schema + 4-7 internal links; img sizes missing on /3d-designs, /design-your-room, language pages; 1 alt on media walls job.
 - PageSpeed mobile: home 91 (LCP 2.2s), kitchens 92, media walls 77 (LCP 5.5s); desktop home 98.
 - SERPs (Ish's Chrome): map pack 1st "kitchens peterborough", top 3 fitted kitchens / kitchen fitters / fitted wardrobes;
   media walls map = Sixty7, Dot Green, Bespoke Media Walls (ABJ 1st organic).
@@ -1659,7 +1659,7 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   '*-before-herodefer-20261127'. Lab LCP still 2.2-5.4 s: on phones the cookie banner <p> (shown at DOMContentLoaded) is
   sometimes the LCP element - site-wide banner tweak proposed, not done.
 - No change needed: /kitchen-showroom-peterborough already live (audit wrong); blog posts have ~100 links rendered (audit's
-  4-7 was raw HTML); Park Road "missing alt" = empty lightbox placeholder; Google Ads linked to GA4 since 21 Nov, auto-tagging
+  4-7 was raw HTML); media walls job "missing alt" = empty lightbox placeholder; Google Ads linked to GA4 since 21 Nov, auto-tagging
   on; Consent Mode v2 default denied in place; GBP services: no refacing / unconfirmed prices left, TV media wall listed.
 - Gmail drafts (ishhussain5@gmail.com): ThreeBestRated correction (support@threebestrated.co.uk: 10-year warranty,
   Since 2015, Bathroom Design, email), local press pitch, supplier stockist request (recipients blank).
@@ -1800,13 +1800,13 @@ Backups: IndexedDB '<page>-before-links2-20261112'. Homepage test page first.
   - abjImgFix (backup tag before-imgfix-20261202) on /design-your-room, /3d-designs, /pl, /lt, /ru, /walk-in-wardrobes,
     /cabinet-makers-peterborough, both cost guides, /gallery: 21 heavy images -> Tilda WebP copies under 100 kB, width/height on
     83 images. /sliding-wardrobes NOT run: its hero would need WebP quality 0.54 (666 kB desktop original) - left for a better crop.
-  - Footer on 8 template pages (/design-your-room, /3d-designs, /pl, /lt, /ru, Park Road, Budget planner, Kitchen fitters) +
+  - Footer on 8 template pages (/design-your-room, /3d-designs, /pl, /lt, /ru, media walls job, Budget planner, Kitchen fitters) +
     DEV pl/lt/ru/design: column titles <h4> -> <div class="fh4" role="heading" aria-level="3"> with the same CSS/JS selectors
     (H2 -> H4 skip gone; an <h3> picked up the site-wide desktop serif rule, so not used); Aftercare link added to the legal row
     where missing. DEV /pl-dev-p1l5 compared with live at 390 and 1440: identical heading boxes, phone accordion opens.
     Backups 'before-footfh4-20261202' (DEV pl also 'before-footh3-20261202').
-  - /gallery "Real jobs" cards used the same photos as the grid: Kings Road -> kc-kr-light-s, Park Road -> park-road-5544-l
-    (was a non-Park Road media wall), Handleless -> tila3831 island seating. Cambridge alt texts cut to 89/92 chars on /gallery
+  - /gallery "Real jobs" cards used the same photos as the grid: open-plan kitchen job -> kc-kr-light-s, media walls job -> park-road-5544-l
+    (was a non-media walls job media wall), Handleless -> tila3831 island seating. Cambridge alt texts cut to 89/92 chars on /gallery
     and /fitted-kitchens-bedrooms-cambridge (DEV 354172603 too). /design-your-room file input aria-label (DEV + live).
   - Titles/descriptions: /3d-designs "3D Kitchen & Wardrobe Designs | ABJ, Peterborough" (was "... | Designed by ABJ,
     Peterborough"); /pl "... | Po polsku | ABJ" (was "Mówimy po polsku"); sloping post SEO + FB title "Fitted Wardrobes for
@@ -2204,7 +2204,7 @@ premium3.js @71e6970 on the same 6 DEV pages (backup tag premium3-dev-20261207).
   LED-framed media wall (mediawalls-A), living room media wall + fire (decors-A); 3.6 s each, 0.7 s cross-fades, same grade
   as the hero. None of these rooms appear elsewhere on the homepage. Cut/Edge/Make/Fit chapter bar hidden (premium3
   @6f7bc84 on DEV home). aria-label updated. Backup 'ws-reel-dev-20261207'.
-- 7 Dec ~18:05 (Ish: bedroom clip "boring dull"): reel replaced by films/premium/abj-rooms-reel2.mp4 @c269241 (11.6 s, 1.19 MB, 1440x810): slow Ken Burns over 4 graded stills not used elsewhere on the homepage - dark slatted bedroom with garden view, skylight kitchen-diner (Kings Road dining), oak walk-in wardrobe, skylight handleless kitchen (same kitchen as the Kitchens tile but a different photo). Backup 'ws-reel2-dev-20261207'.
+- 7 Dec ~18:05 (Ish: bedroom clip "boring dull"): reel replaced by films/premium/abj-rooms-reel2.mp4 @c269241 (11.6 s, 1.19 MB, 1440x810): slow Ken Burns over 4 graded stills not used elsewhere on the homepage - dark slatted bedroom with garden view, skylight kitchen-diner (open-plan kitchen job dining), oak walk-in wardrobe, skylight handleless kitchen (same kitchen as the Kitchens tile but a different photo). Backup 'ws-reel2-dev-20261207'.
 
 ## Premium homepage LIVE (8 Dec 2026 ~11:00; Ish: "go for it ... please make this live on the homepage")
 Live home 30601906 / rec 5657646303, targeted edits on the LIVE code (not a copy of DEV, which lacks live-only edits).
@@ -2235,7 +2235,7 @@ DEV 352648603 / rec 5644015603. Backups abj_svc_bak '...-before-kitchens-premium
 - Cost tools: budget planner (bp.mini) closed by default, opened by "Have a budget in mind? Use the budget planner" under
   the cost guide's options link.
 - Board-to-home band: machinery film -> films/premium/abj-kitchens-reel.mp4 @d52f190 (3 graded portrait stills not used
-  elsewhere on the page: pendant handleless kitchen, Kings Road sofa view, quartz sink), chapter bar hidden, Cut/Edge/Make/Fit
+  elsewhere on the page: pendant handleless kitchen, open-plan kitchen job sofa view, quartz sink), chapter bar hidden, Cut/Edge/Make/Fit
   all visible with gold ring icons (text and the products-we-use link kept).
 - How it works: icons in the gold circles. Tighter desktop spacing.
 - Scripts: premium-all.js @d39ab2a + premium-pages.js @728f041 (replaced the 3 separate premium scripts on this DEV page).
@@ -2258,7 +2258,7 @@ DEV 352648603 / rec 5644015603. Backups abj_svc_bak '...-before-kitchens-premium
 - Repo tracked size now ~50.5 MB (jsDelivr still serving). Unused abandoned heroes (navy, sunburst) could be removed to make room — needs Ish's OK.
 
 ### 8 Dec 2026 (13:50): Eye Property kitchen withdrawn; Kitchens DEV hero rebuilt from Laila's kitchen
-- Ish confirmed the Eye Property grey Shaker kitchen (31.10.24 Eye Property, IMG_1216) is the kitchen ABJ is NOT allowed to show (customer complaint to Alex). Do not use any photo of this kitchen anywhere.
+- Ish confirmed the Eye Property grey Shaker kitchen is not to be used. Do not use any photo of this kitchen anywhere.
 - Hero film rebuilt from Laila's Kitchen only (full-res originals staged from G:\My Drive via the laptop): IMG_8614 wide (waterfall island, green velvet stools, brass pendant) push-in -> IMG_8597 oven wall drift -> IMG_8612 pendant + island pull-back; 14.5 s seamless loop.
 - Files `hero/premium/abj-kitchens-cream-{wide,phone}.mp4` + posters @48e620d (wide 1.19 MB, phone 0.60 MB). Sharpness 709/815 vs homepage film 412.
 - Eye Property hero files (abj-kitchens-shaker-*) removed from the repo (also needed: tracked size had gone over jsDelivr's 50 MB, @3525b96 returned 403 for one file). Now ~50.55 MB.
@@ -2292,8 +2292,8 @@ DEV 352674603 / rec 5644232003 (/bespoke-wardrobes-dev-w4m8). Backup abj_svc_bak
 - Hero: one film only - walk-in dressing room (abj-wardrobes-A, sharpness 808-932 vs homepage 412); film B (loft dressing
   table, soft at ~300, window view) removed with its caption; data-mp dropped. Loops (checked t 8.0 -> 1.8).
 - Reviews: q1 quote band + rvx cards merged into one qt band (same as Kitchens): Iftikhar Ahmed, Daniel, James L., Tayyab A.,
-  one at a time; h2 "What our wardrobe customers say" kept; "Read all our Google reviews" link kept. Photo: Fendale Lane
-  white gloss loft dressing room (DSC03485, cropped below the loft hatch, graded) media/premium/abj-w-fendale-dressing.webp
+  one at a time; h2 "What our wardrobe customers say" kept; "Read all our Google reviews" link kept. Photo: White loft Lane
+  white gloss loft dressing room (DSC03485, cropped below the loft hatch, graded) media/premium/abj-w-white-loft-dressing.webp
   @4d2a267 - not used elsewhere on the page.
 - Film band: same stage as Kitchens with 5 chapter cards (films/premium/wardrobes-ch @70118bb). premium-pages.js @66357a6
   now holds chapters per film (kitchens + wardrobes); live Kitchens still on @c41ec34 (same behaviour there).
@@ -2321,7 +2321,7 @@ DEV 352674603 / rec 5644232003 (/bespoke-wardrobes-dev-w4m8). Backup abj_svc_bak
   - sty row: Sliding / Interiors / Woodgrain were the same black-framed walnut wardrobe. Interiors -> walnut sliding slid
     open (BespokeSlidingWardrobes47) @82becf6; Woodgrain -> walnut hinged with mirror door (BespokeFittedWardrobes16)
     @a9c0bc6. Rejected: BespokeFittedWardrobes123 (electric meter / fuse box in shot), FittedWardrobes31 (watermark).
-  - Reviews photo was the same Fendale loft room as the sty "Fitted" card -> wall-to-wall white bedroom wardrobes
+  - Reviews photo was the same White loft loft room as the sty "Fitted" card -> wall-to-wall white bedroom wardrobes
     (BespokeFittedWardrobes63) @e4eb7e5.
   - Reviews band (desktop): capped at 420 px on 695-high screens while the content needed 558-645 px (end of quote and the
     Google reviews link cut off) - also on LIVE Kitchens. premium-pages @8a8bbfc: band grows to the longest review, photo
@@ -2343,7 +2343,7 @@ budget planner and details content than DEV - kept). Backup abj_svc_bak tag 'war
 ## Bedrooms page premium on DEV (8 Dec 2026 ~15:30)
 DEV 352674703 / rec 5644237603 (/bespoke-bedrooms-dev-b3n6). Backup abj_svc_bak tag 'bedrooms-premium-dev-20261208'.
 - FOUND: the Bedrooms film (abj-bedrooms-film.mp4 @d72512b, "One bedroom, fitted wall to wall") is the arched LED
-  dressing-area home (Edited Reels/ABJ Eye Bedroom.mp4) whose owner said not to use their video. It is LIVE on the
+  dressing-area home (Edited Reels/ABJ Eye Bedroom.mp4) which is not to be used. It is LIVE on the
   homepage (/) and live /bespoke-bedrooms-abj. Flagged to Ish; homepage swap waiting for his OK.
 - New media on orphan branch web-media-v @67c3b46 (main stays under jsDelivr's 50 MiB; main tracked 49.45 MiB):
   - hero/abj-bedrooms-oak-{wide,phone}.mp4 + posters: oak headboard loft (gallery BespokeBedrooms27 push-in ->
@@ -2367,18 +2367,18 @@ DEV 352674703 / rec 5644237603 (/bespoke-bedrooms-dev-b3n6). Backup abj_svc_bak 
   film/hero references.
 - Checked 1536x695: hero plays 1600px film, film stage cards, viewer on fp photos, 0 broken images, no sideways scroll,
   height 7,974 -> 6,923 px. Phone 390: phone film 720x1280 plays, no sideways scroll.
-- Rooms on the page (one each): oak headboard loft (hero), fluted/dark/Shaker style renders (sty 1-3), Fendale loft
+- Rooms on the page (one each): oak headboard loft (hero), fluted/dark/Shaker style renders (sty 1-3), White loft loft
   (sty Loft), cabin bed room (sty Kids), Laila desk nook (sty Desk), gloss loft (fp main), LED desk room (fp thumb),
   gold-veined wardrobe room (fp thumb), Laila small bedroom (film), walnut bed room (reviews), sage loft (booking).
-- 16:45 Ish hated the oak headboard loft hero. Replaced (web-media-v @c238bfe) with the 18 Fendale Lane white gloss loft
+- 16:45 Ish hated the oak headboard loft hero. Replaced (web-media-v @c238bfe) with the White loft job white gloss loft
   dressing room (DSLR: DSC03483 wardrobes along the eaves, push-in -> DSC03498 lit mirror dressing table, drift);
-  wide 0.76 MB / phone 0.41 MB; caption "White gloss loft wardrobes and a lit dressing table". Because Fendale is now
+  wide 0.76 MB / phone 0.41 MB; caption "White gloss loft wardrobes and a lit dressing table". Because White loft is now
   the hero: sty "Loft & eaves" -> gloss loft with chandelier (BespokeBedrooms33 tall crop); fp main -> gold-veined
   wardrobe wall with TV niche (Laila's House Shoot USED/IMG_1600), fp thumb 2 -> "Brass handles" (USED/IMG_1571).
   Backup tag 'bedrooms-hero2-dev-20261208'. Headings and links unchanged.
 - Ish asked for the 3D "Design my bedroom" tool (/design-your-room-dev-d4z8, designer3d.js, three r160, canvas
   textures) to be far more realistic, a guided journey, close to photoreal. Proposal sent; waiting on his answer.
-- 17:00 Ish: the Fendale hero is "nothing really to do with bedrooms" (wardrobes, no bed). There is no real ABJ photo of a
+- 17:00 Ish: the White loft hero is "nothing really to do with bedrooms" (wardrobes, no bed). There is no real ABJ photo of a
   finished bedroom with a made bed at hero quality, so the hero is now two complete-bedroom design images from the
   Bespoke Bedrooms gallery (BespokeBedrooms57 sage fluted wall with lit niche, push-in -> BespokeBedrooms55 dark
   slatted wall by a garden window, drift), web-media-v @5083041 wide 1.15 MB, phone @c71eb71 0.89 MB (bed framed
@@ -2416,18 +2416,18 @@ Still live elsewhere: the banned bedroom film on the homepage, and the Decors fi
 
 ## Media walls page premium on DEV (8 Dec 2026 ~17:40)
 DEV 352685103 / rec 5644238303 (/media-walls-dev-m9t5). Backup 'mediawalls-premium-dev-20261208'.
-Media on web-media-v @aee957d (mediawalls/): hero = Park Road DSLR (Photos/IMG_5526 LED-framed oak-slat wall, push-in ->
+Media on web-media-v @aee957d (mediawalls/): hero = media walls job DSLR (Photos/IMG_5526 LED-framed oak-slat wall, push-in ->
 IMG_5536 LED-lit stone top close-up), 1920 HQ (wide 5.1 MB, phone 1.9 MB); caption "Oak-slat media wall with an
 LED-framed TV" (second hero video B removed). Photos (graded) from the gallery Media Walls folder, one room each:
 sty Slatted timber = Media_Wall_1; With a fire = BespokeMediaWalls16; Floating units = BMW30; Lighting = Media_Wall_11;
 Storage = Stori Pembridge Taupe Grey 4 (TV unit, ABJ supplier). fp main = Media_Wall_5 (marble surround + lit glass
 cabinets), thumbs "The detail" = BMW92, "Slats & long fire" = BMW47. Reviews band (q1 + rvx merged into qt, 4 reviews)
 = Media_Wall_10. Booking band = BMW90 (was a kitchen island photo). Intro photo = BMW5 (static figure.mix).
-Film unchanged (abj-mediawalls-film @d72512b: Laila's living room + Fendale); chapter stills mediawalls/ch/ch1-6,
+Film unchanged (abj-mediawalls-film @d72512b: Laila's living room + White loft); chapter stills mediawalls/ch/ch1-6,
 premium-pages @8742872 FILMS entry. Scripts -> premium-all @d39ab2a + premium-pages @8742872.
 Dry run: 1 H1, headings/links/JSON-LD identical. Checked desktop (hero 1920, film cards, 0 broken, no sideways scroll,
 height 7,611) and phone 390 (phone hero, no sideways scroll).
-- 17:57 Ish: hero only two images cycling too quickly. Media walls hero now four Park Road shots, ~5.4 s each, 17.8 s
+- 17:57 Ish: hero only two images cycling too quickly. Media walls hero now four media walls job shots, ~5.4 s each, 17.8 s
   loop (IMG_5526 LED wall -> IMG_5529 angled wall and long unit -> IMG_5538 push-open drawer -> IMG_5536 lit stone top),
   1920 wide 6.7 MB / phone 2.7 MB, web-media-v @5bb5574 mediawalls/hero/abj-mediawalls-4shot-*. Backup
   'mediawalls-hero4-dev-20261208'. Checked it plays at 1920 and loops.
@@ -2499,7 +2499,7 @@ Ish: make "Design it in 3D" more powerful, intuitive, a real journey, close to r
   defer 700 -> 150 ms. Kitchens and Bedrooms heroes re-rendered with linear Ken Burns motion (web-media-v @2f22bb0
   hero/abj-kitchens-lin-*, hero/abj-bedrooms-fluted-lin-*). Wardrobes hero is a real clip, markup change only.
 - 9 Dec ~11:30 Decors film replaced on DEV 352693503 and LIVE 73195791 (backups 'dev-decors-film2-20261209',
-  'live-decors-film2-20261209'): new 19 s cut from photos only (Park Road IMG_5529/5531/5540/5548, Laila's living room
+  'live-decors-film2-20261209'): new 19 s cut from photos only (media walls job IMG_5529/5531/5540/5548, Laila's living room
   IMG_8608/7486), web-media-v @a9b5c64 films/abj-decors-film.*; chapters, intro line and VideoObject JSON-LD updated.
   films/specs.py 'decors' still describes the old cut (EY footage is banned; do not rebuild from it).
 
@@ -2508,13 +2508,13 @@ DEV 352693503 / rec 5644298303 (/decors-dev-d8r4). Backups 'decors-premium-dev-2
 Media on web-media-v decors/ (@bad9800, fp main @1fedb0a). One room per slot:
 - Hero: one looped film (was two clips A/B), 3 gallery shots of the dark slatted wall with the marble-effect TV panel and
   lit display (BespokeMediaWalls29 -> 34 -> Media_Wall_5), linear motion, 15.6 s, native loop, defer 150 ms.
-  A first cut from the Fendale DSLR photos was dropped (TV and door frame filled the frame); files left on the branch
+  A first cut from the White loft DSLR photos was dropped (TV and door frame filled the frame); files left on the branch
   as decors/hero/abj-decors-hero-* (unused).
 - Intro: static figure.mix (Stori Winter Nights, lit oak headboard panel), so the random pool picker is skipped.
 - sty: Slatted timber / Slats with shelving / Accent details regraded; Dark & dramatic -> Media_Wall_2 (was the hero
   room); Painted panels -> Stori Aldana Marine 2 (was a 768 px window-seat photo). Living rooms = Decor_Style_2 (kept).
-- fp: main -> Fendale DSC03522 (oak slats + gloss panels; was the hero room), thumbs -> "Slats behind a desk"
-  (Stori Zola Cashmere 1A) and "Panelled headboard" (BespokeBedrooms52). Before: thumb 1 was the film's Park Road room
+- fp: main -> White loft DSC03522 (oak slats + gloss panels; was the hero room), thumbs -> "Slats behind a desk"
+  (Stori Zola Cashmere 1A) and "Panelled headboard" (BespokeBedrooms52). Before: thumb 1 was the film's media walls job room
   and thumb 2 the same render room as the Living rooms card.
 - Reviews: q1 -> qt band with photo (BespokeMediaWalls31) and the one existing review (MRM Rich). No panelling-specific
   Google reviews on file, so only one quote; h2 "What our customers say" added.
@@ -2531,19 +2531,19 @@ in shared code. Removing them means republishing every page; asked Ish.
   graphite panelled walls"; sty Dark & dramatic -> abj-dc-dark-slat (regraded original), Painted panels -> navy
   panelled bedroom (BespokeBedrooms45, watermark cropped out); fp main -> arched upholstered headboard
   (BespokeBedrooms16); reviews band -> sage panelled loft (Stori Aldana Reed Green 2); film -> new 17 s panelling-only
-  cut (slat meets stone, Fendale DSC03540 oak + gloss, Laila hallway IMG_5455 lit panel, fluted doors, fluted slope),
+  cut (slat meets stone, White loft DSC03540 oak + gloss, Laila hallway IMG_5455 lit panel, fluted doors, fluted slope),
   decors/film2 + decors/ch2, premium-pages @ec5e218, JSON-LD updated; fp copy "media space ... media wall" ->
   "seating ... bedroom or kitchen"; brochure link no longer offers the media wall catalogue on this page (inline
   ABJ MOBILE rule /media-wall|alcove|decors/ -> /media-wall|alcove/, so it offers the main ABJ brochure).
   LIVE /bespoke-decors-peterborough still has the 19 s film from earlier today, which has 3 TV shots.
 - 9 Dec ~11:45 Ish: "now it's showing bedrooms ... we need to show decors only". DEV page now shows walls only, no beds,
   no TVs (backups 'decors-premium-dev-wallsonly-20261209', 'decors-dev-mediaw-20261209'):
-  hero = Park Road IMG_5540 (oak meets lit stone) -> Fendale DSC03544 (oak slats above a door, gloss panels) -> hallway
+  hero = media walls job IMG_5540 (oak meets lit stone) -> White loft DSC03544 (oak slats above a door, gloss panels) -> hallway
   oak slat coat wall (GBP December 2026 Drive photo), caption "Oak slats, stone and gloss panels"; intro = oak slats with
   coat hooks; sty: Painted panels card removed (no panelling photo without a bed), Dark & dramatic -> woodgrain panels
   with a lit oak niche (Laila WhatsApp 2024-11-04 16.34.28 (1)); fp main -> slatted wall with lit glass cabinets
   (original abj-dc-lit-display, regraded), thumbs "Slats over a desk" (WhatsApp 16.25.56 (1)) and "A lit panel edge"
-  (IMG_5541); reviews band -> Laila hallway lit arch panel (IMG_5454); film -> 11 s, 3 chapters (Fendale DSC03540,
+  (IMG_5541); reviews band -> Laila hallway lit arch panel (IMG_5454); film -> 11 s, 3 chapters (White loft DSC03540,
   Laila IMG_8608 fluted doors, IMG_7486 fluted slope); premium-pages @670756a.
   Drive Feature_Wall_1-9 images were looked at and NOT used: parametric art panels from the web, not ABJ work.
 - 9 Dec ~11:50 jsDelivr 50 MB limit: web-media-v passed 50 MB at a9b5c64 (52.8 MB), so new files there return 403
@@ -2756,7 +2756,7 @@ messages; PageSpeed mobile (cache-busted URL) 95/100/100/100.
 
 ## HMO premium on DEV (9 Dec 2026 ~17:50)
 DEV 352714603 / rec 5644319403 (/hmo-makeover-dev-m2x5), backup 'hmo-premium-dev-20261209'. web-media-x @201ef77 hmo/.
-- No HMO photo originals found (Drive has none named HMO; 18 Fendale Lane is a family home, not an HMO; the old C clip's
+- No HMO photo originals found (Drive has none named HMO; White loft job is a family home, not an HMO; the old C clip's
   stills are not on disk). Hero = 15 s glide from two sharp stills of the real HMO clip abj-hmo-B (shared kitchen, gloss
   handleless units, marble-effect splashback, LED strip, bar stools), upscaled 1.5x + sharpened + graded, pull-back
   framing. Desk (iMac) and pull-out larder shots tried for shot 2 and dropped (computer-dominant / blue cast, tins).
@@ -2787,7 +2787,7 @@ DEV 354002803 / rec 5644393503 (/about-abj-dev-a5b9). Media web-media-x @aac4460
 
 ## Finance premium on DEV (9 Dec 2026 ~19:05)
 DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @82a5d09 finance/.
-- Text header section "ih" (kick, H1, intro line, Apply online / Calculate payments, 0% side panel) became a glide hero (class "hero hm sm"): Laila's kitchen IMG_8614 (25.09.24) -> Park Road lit slatted media wall IMG_5529. Caption "A kitchen and a media wall by ABJ". H1, text and both Ideal4Finance buttons unchanged. Encoded crf 29/28 (2.9 MB / 1.5 MB).
+- Text header section "ih" (kick, H1, intro line, Apply online / Calculate payments, 0% side panel) became a glide hero (class "hero hm sm"): Laila's kitchen IMG_8614 (25.09.24) -> media walls job lit slatted media wall IMG_5529. Caption "A kitchen and a media wall by ABJ". H1, text and both Ideal4Finance buttons unchanged. Encoded crf 29/28 (2.9 MB / 1.5 MB).
 - New intro section (kick "Interest-free credit", photo BespokeBedrooms57 sage fluted wardrobes with niche) carries every condition from the old side panel: 0% over 12 months, £6,000 minimum spend, 50% deposit, online decision subject to status.
 - Premium block + ABJ FOOTER COMPACT added (no FOOTFIT block on this page); banned BespokeBedrooms19 removed from the photo pool.
 - Checks 1920/1366/1024/390: hero plays, no broken/duplicate images, no sideways scroll, footer 305/354/536/799, 1 H1, H2/links/JSON-LD counts unchanged.
@@ -2820,7 +2820,7 @@ DEV 354002603 / rec 5644398003 (/flexible-finance-dev-f3n7). Media web-media-x @
   (First attempt stopped after / and /abjfeeds when the laptop battery died; checked in Tilda that nothing was left saved-but-unpublished.)
   Still to do (20 + booking page): kitchen design, kitchen cabinets, supply-only kitchens, utility/boot rooms, kitchen showroom,
   bespoke vs off-the-shelf, St Neots, Corby, Kettering, shaker kitchens, handleless kitchens, March/Whittlesey/Chatteris, King's Lynn,
-  kitchen cost, media wall cost, Park Road media walls project, budget planner, kitchen fitters, design your room, 3D designs; then
+  kitchen cost, media wall cost, media walls job media walls project, budget planner, kitchen fitters, design your room, 3D designs; then
   /bookingform (distance check + #room tick). Then full checks on all 62.
 - 10 Dec ~13:00 (Ish back at the factory): remaining 20 pages + /bookingform done, all published, no errors.
 - Fix found on a 768px-wide laptop window: three fields in a narrow column were cramped ("e.g. Sarah Jc", "Postcode (optional)" on two lines).
@@ -3385,7 +3385,7 @@ Ish: "yes please" to tightening the booking section and the tall photo / "your h
 
 ## 28 Dec 2026: last pages premium on the TEST site and two case-study drafts
 - NOTHING LIVE; needs Ish's sign-off. Built from the LIVE code with `premium/last_pages_1228.js` (`lp.build(kind, live, financeDev, aboutLive)`), so go-live = the same build saved to the live id.
-  Gallery DEV 354003003, FAQ DEV 354003103, Kings Road DEV 373659003, Handleless DEV 373659103, Booking DEV 354003303. Backup tags `premium-dev-20261228`, `premium-dev2-20261228`.
+  Gallery DEV 354003003, FAQ DEV 354003103, open-plan kitchen job DEV 373659003, Handleless DEV 373659103, Booking DEV 354003303. Backup tags `premium-dev-20261228`, `premium-dev2-20261228`.
   Hero films on web-media-x @6b072b1 (`premium/glide_hero.py`). FAQ: 8 new questions (20 in total), two columns on desktop, tap-to-open topics on phones.
 - Case-study drafts (`premium/cases_1228.js`): 510504303 and 510504403, noindex. Yellow [brackets] are for Ish to fill in. HEAD still has the source page's breadcrumb: replace at go-live.
 

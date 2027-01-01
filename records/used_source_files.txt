@@ -1,30 +1,30 @@
 # Shoot photos used in Nov 2026 TikTok carousels/photo tours (paths relative to Drive ABJ/Content)
-SMM Content/18 Fendale Lane/DSC03482.jpg
-SMM Content/18 Fendale Lane/DSC03485.jpg
-SMM Content/18 Fendale Lane/DSC03489.jpg
-SMM Content/18 Fendale Lane/DSC03492.jpg
-SMM Content/18 Fendale Lane/DSC03502.jpg
-SMM Content/18 Fendale Lane/DSC03505.jpg
-SMM Content/18 Fendale Lane/DSC03516.jpg
-SMM Content/18 Fendale Lane/DSC03522.jpg
-SMM Content/18 Fendale Lane/DSC03537.jpg
-SMM Content/41A King's Road Shoot/0.USED/IMG_2537.jpg
-SMM Content/41A King's Road Shoot/0.USED/IMG_2539.jpg
-SMM Content/41A King's Road Shoot/0.USED/IMG_2543.jpg
-SMM Content/41A King's Road Shoot/0.USED/IMG_2549.jpg
-SMM Content/41A King's Road Shoot/0.USED/IMG_2551-Enhanced-NR.jpg
-SMM Content/41A King's Road Shoot/0.USED/IMG_2554.jpg
-SMM Content/41A King's Road Shoot/0.USED/IMG_2557.jpg
-SMM Content/41A King's Road Shoot/0.USED/IMG_2560.jpg
-SMM Content/41A King's Road Shoot/0.USED/IMG_2565.jpg
-SMM Content/41A King's Road Shoot/0.USED/IMG_2571.jpg
-SMM Content/41A King's Road Shoot/0.USED/IMG_2579.jpg
-SMM Content/41A King's Road Shoot/0.USED/IMG_2584.jpg
-SMM Content/41A King's Road Shoot/0.USED/IMG_2593.jpg
-SMM Content/41A King's Road Shoot/0.USED/IMG_2609.jpg
-SMM Content/41A King's Road Shoot/0.USED/IMG_2613.jpg
-SMM Content/41A King's Road Shoot/0.USED/IMG_2617.jpg
-SMM Content/41A King's Road Shoot/0.USED/IMG_2619.jpg
+SMM Content/White loft job/DSC03482.jpg
+SMM Content/White loft job/DSC03485.jpg
+SMM Content/White loft job/DSC03489.jpg
+SMM Content/White loft job/DSC03492.jpg
+SMM Content/White loft job/DSC03502.jpg
+SMM Content/White loft job/DSC03505.jpg
+SMM Content/White loft job/DSC03516.jpg
+SMM Content/White loft job/DSC03522.jpg
+SMM Content/White loft job/DSC03537.jpg
+SMM Content/Open-plan kitchen job Shoot/0.USED/IMG_2537.jpg
+SMM Content/Open-plan kitchen job Shoot/0.USED/IMG_2539.jpg
+SMM Content/Open-plan kitchen job Shoot/0.USED/IMG_2543.jpg
+SMM Content/Open-plan kitchen job Shoot/0.USED/IMG_2549.jpg
+SMM Content/Open-plan kitchen job Shoot/0.USED/IMG_2551-Enhanced-NR.jpg
+SMM Content/Open-plan kitchen job Shoot/0.USED/IMG_2554.jpg
+SMM Content/Open-plan kitchen job Shoot/0.USED/IMG_2557.jpg
+SMM Content/Open-plan kitchen job Shoot/0.USED/IMG_2560.jpg
+SMM Content/Open-plan kitchen job Shoot/0.USED/IMG_2565.jpg
+SMM Content/Open-plan kitchen job Shoot/0.USED/IMG_2571.jpg
+SMM Content/Open-plan kitchen job Shoot/0.USED/IMG_2579.jpg
+SMM Content/Open-plan kitchen job Shoot/0.USED/IMG_2584.jpg
+SMM Content/Open-plan kitchen job Shoot/0.USED/IMG_2593.jpg
+SMM Content/Open-plan kitchen job Shoot/0.USED/IMG_2609.jpg
+SMM Content/Open-plan kitchen job Shoot/0.USED/IMG_2613.jpg
+SMM Content/Open-plan kitchen job Shoot/0.USED/IMG_2617.jpg
+SMM Content/Open-plan kitchen job Shoot/0.USED/IMG_2619.jpg
 SMM Content/Kitchen Shoot 06.02.24/Photos/IMG_6981.jpg
 SMM Content/Kitchen Shoot 06.02.24/Photos/IMG_6982.jpg
 SMM Content/Kitchen Shoot 06.02.24/Photos/IMG_6984.jpg
@@ -55,14 +55,14 @@ SMM Content/Laila's House Shoot/USED/IMG_1570.jpg
 SMM Content/Laila's House Shoot/USED/IMG_1575.jpg
 SMM Content/Laila's House Shoot/USED/IMG_1591.jpg
 SMM Content/Laila's House Shoot/USED/IMG_1600.jpg
-SMM Content/Park Road, Peterborough/Photos/IMG_5526.jpg
-SMM Content/Park Road, Peterborough/Photos/IMG_5528.jpg
-SMM Content/Park Road, Peterborough/Photos/IMG_5532.jpg
-SMM Content/Park Road, Peterborough/Photos/IMG_5534.jpg
-SMM Content/Park Road, Peterborough/Photos/IMG_5536.jpg
-SMM Content/Park Road, Peterborough/Photos/IMG_5540.jpg
-SMM Content/Park Road, Peterborough/Photos/IMG_5544.jpg
-SMM Content/Park Road, Peterborough/Photos/IMG_5549.jpg
+SMM Content/media walls job, Peterborough/Photos/IMG_5526.jpg
+SMM Content/media walls job, Peterborough/Photos/IMG_5528.jpg
+SMM Content/media walls job, Peterborough/Photos/IMG_5532.jpg
+SMM Content/media walls job, Peterborough/Photos/IMG_5534.jpg
+SMM Content/media walls job, Peterborough/Photos/IMG_5536.jpg
+SMM Content/media walls job, Peterborough/Photos/IMG_5540.jpg
+SMM Content/media walls job, Peterborough/Photos/IMG_5544.jpg
+SMM Content/media walls job, Peterborough/Photos/IMG_5549.jpg
 ABJ Kitchens & Bedrooms Gallery/Bespoke Bedrooms/BespokeBedrooms27.jpg
 ABJ Kitchens & Bedrooms Gallery/Bespoke Cabinetry/Cabinet36.jpg
 ABJ Kitchens & Bedrooms Gallery/Bespoke Cabinetry/IMG_1064.jpg
@@ -134,8 +134,8 @@ arched headboard by a window; hallway bench with oak panelling; oak slatted coat
 showroom pull-out larder
 
 # Pinterest pins 9–18 Dec 2026 (see records/2026-12_pinterest_pins.json; paths relative to Drive ABJ/Content)
-SMM Content/Park Road, Peterborough/Photos/IMG_5529.jpg
-SMM Content/18 Fendale Lane/DSC03498.jpg
+SMM Content/media walls job, Peterborough/Photos/IMG_5529.jpg
+SMM Content/White loft job/DSC03498.jpg
 SMM Content/25.09.24 Laila's Kitchen/IMG_8615.jpg
 ABJ Kitchens & Bedrooms Gallery/Bespoke Under-Stair Solutions/UnderStair17.jpg
 SMM Content/Laila's House Shoot/IMG_1560.jpg
@@ -152,11 +152,11 @@ abj_tt_n13_dressing_room.mp4
 
 # Pinterest pins 22-28 Dec 2026 (plus 31 Dec; see records/2026-12_pinterest_pins.json; paths relative to Drive ABJ/Content)
 ABJ Kitchens & Bedrooms Gallery/Bespoke Hallways/BespokeHallways3.jpg
-SMM Content/41A King's Road Shoot/IMG_2610.jpg
+SMM Content/Open-plan kitchen job Shoot/IMG_2610.jpg
 SMM Content/31.10.24 Eye Property/IMG_1216.jpg
 ABJ Kitchens & Bedrooms Gallery/Bespoke Bedrooms/BespokeBedrooms23.jpg
-SMM Content/41A King's Road Shoot/IMG_2616.jpg
-SMM Content/18 Fendale Lane/DSC03530.jpg
+SMM Content/Open-plan kitchen job Shoot/IMG_2616.jpg
+SMM Content/White loft job/DSC03530.jpg
 ABJ Kitchens & Bedrooms Gallery/Bespoke Under-Stair Solutions/UnderStair19.jpg
 ABJ Kitchens & Bedrooms Gallery/Bespoke Bedrooms/BespokeBedrooms27.jpg
 
