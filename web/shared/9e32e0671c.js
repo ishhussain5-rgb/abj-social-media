@@ -73,7 +73,7 @@ function G(){if(!DK)return;var wh=innerHeight-86;var GR=k.querySelectorAll(".thr
 window.addEventListener("load",function(){setTimeout(function(){G();RLF()},400)});
 
 /* brochures: every page offers a PDF (its town brochure, a product catalogue or the main ABJ brochure) */
-var BRB="https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@3a7025f/brochures/";
+var BRB="https://cdn.jsdelivr.net/gh/ishhussain5-rgb/abj-social-media@46a881f/brochures/";
 function BR(){if(k.querySelector(".brc"))return;var lp=location.pathname;try{var c5=document.querySelector("link[rel=canonical]");if(c5)lp+=" "+new URL(c5.href).pathname}catch(er){}lp=lp.toLowerCase();
 if(/terms|privacy|payment-terms|bookingform/.test(lp))return;
 var T={"stamford":"Stamford","oundle":"Oundle","market-deeping":"Market Deeping","bourne":"Bourne","spalding":"Spalding","grantham":"Grantham","huntingdon":"Huntingdon","st-ives":"St Ives","ely":"Ely","wisbech":"Wisbech","oakham":"Oakham","cambridge":"Cambridge","st-neots":"St Neots","corby":"Corby","kettering":"Kettering","kings-lynn":"King’s Lynn","fenland":"Fenland","march-whittlesey-chatteris":"Fenland"};
