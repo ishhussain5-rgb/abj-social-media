@@ -364,7 +364,7 @@ def build(s):
         ('kc-inframe-l', '50% 40%', 'In-frame', 'Furniture-quality detailing for period and country homes.')], 44)
         + '<span class="tag">Free design visit and 3D design</span>', 4, L))
     P.append(p_split('kc-kr-island-l', '50% 50%', '''<div class="k">Featured project</div><h2>An open-plan kitchen, bar &amp; dining space</h2>
-<p style="margin-top:6mm">A handleless light grey kitchen with a hob island, a dark bar wall with lit shelving and a dining table for ten, all designed around one long, bright room at Kings Road, Peterborough.</p>%s
+<p style="margin-top:6mm">A handleless light grey kitchen with a hob island, a dark bar wall with lit shelving and a dining table for ten, all designed around one long, bright room in Peterborough.</p>%s
 <div class="g2" style="margin-top:8mm">%s%s</div>''' % (ul([
         ('Induction hob island', 'With a pop-up downdraft extractor and an illuminated breakfast bar'),
         ('Bar wall with lit shelving', 'Dark woodgrain units, made and fitted by our own team'),
